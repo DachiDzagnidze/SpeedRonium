@@ -1,0 +1,1562 @@
+[
+  {
+    "id": "004",
+    "name": "Afghanistan",
+    "region": "Asia",
+    "lng": 65.926,
+    "lat": 33.819,
+    "hasPoly": true
+  },
+  {
+    "id": "008",
+    "name": "Albania",
+    "region": "Europe",
+    "lng": 20.052,
+    "lat": 41.135,
+    "hasPoly": true
+  },
+  {
+    "id": "012",
+    "name": "Algeria",
+    "region": "Africa",
+    "lng": 2.631,
+    "lat": 28.056,
+    "hasPoly": true
+  },
+  {
+    "id": "020",
+    "name": "Andorra",
+    "region": "Europe",
+    "lng": 1.561,
+    "lat": 42.542,
+    "hasPoly": true
+  },
+  {
+    "id": "024",
+    "name": "Angola",
+    "region": "Africa",
+    "lng": 17.532,
+    "lat": -12.271,
+    "hasPoly": true
+  },
+  {
+    "id": "028",
+    "name": "Antigua and Barbuda",
+    "region": "North America",
+    "lng": -61.794,
+    "lat": 17.276,
+    "hasPoly": true
+  },
+  {
+    "id": "032",
+    "name": "Argentina",
+    "region": "South America",
+    "lng": -64.763,
+    "lat": -34.684,
+    "hasPoly": true
+  },
+  {
+    "id": "051",
+    "name": "Armenia",
+    "region": "Asia",
+    "lng": 44.938,
+    "lat": 40.288,
+    "hasPoly": true
+  },
+  {
+    "id": "036",
+    "name": "Australia",
+    "region": "Oceania",
+    "lng": 123.584,
+    "lat": -12.43,
+    "hasPoly": true
+  },
+  {
+    "id": "040",
+    "name": "Austria",
+    "region": "Europe",
+    "lng": 14.11,
+    "lat": 47.592,
+    "hasPoly": true
+  },
+  {
+    "id": "031",
+    "name": "Azerbaijan",
+    "region": "Asia",
+    "lng": 47.548,
+    "lat": 40.287,
+    "hasPoly": true
+  },
+  {
+    "id": "044",
+    "name": "Bahamas",
+    "region": "North America",
+    "lng": -76.591,
+    "lat": 24.279,
+    "hasPoly": true
+  },
+  {
+    "id": "048",
+    "name": "Bahrain",
+    "region": "Asia",
+    "lng": 50.542,
+    "lat": 26.042,
+    "hasPoly": true
+  },
+  {
+    "id": "050",
+    "name": "Bangladesh",
+    "region": "Asia",
+    "lng": 90.247,
+    "lat": 23.861,
+    "hasPoly": true
+  },
+  {
+    "id": "052",
+    "name": "Barbados",
+    "region": "North America",
+    "lng": -59.56,
+    "lat": 13.181,
+    "hasPoly": true
+  },
+  {
+    "id": "112",
+    "name": "Belarus",
+    "region": "Europe",
+    "lng": 28.016,
+    "lat": 53.519,
+    "hasPoly": true
+  },
+  {
+    "id": "056",
+    "name": "Belgium",
+    "region": "Europe",
+    "lng": 4.646,
+    "lat": 50.639,
+    "hasPoly": true
+  },
+  {
+    "id": "084",
+    "name": "Belize",
+    "region": "North America",
+    "lng": -88.711,
+    "lat": 17.199,
+    "hasPoly": true
+  },
+  {
+    "id": "204",
+    "name": "Benin",
+    "region": "Africa",
+    "lng": 2.327,
+    "lat": 9.636,
+    "hasPoly": true
+  },
+  {
+    "id": "064",
+    "name": "Bhutan",
+    "region": "Asia",
+    "lng": 90.402,
+    "lat": 27.412,
+    "hasPoly": true
+  },
+  {
+    "id": "068",
+    "name": "Bolivia",
+    "region": "South America",
+    "lng": -64.698,
+    "lat": -16.682,
+    "hasPoly": true
+  },
+  {
+    "id": "070",
+    "name": "Bosnia and Herzegovina",
+    "region": "Europe",
+    "lng": 17.775,
+    "lat": 44.171,
+    "hasPoly": true
+  },
+  {
+    "id": "072",
+    "name": "Botswana",
+    "region": "Africa",
+    "lng": 23.809,
+    "lat": -22.166,
+    "hasPoly": true
+  },
+  {
+    "id": "076",
+    "name": "Brazil",
+    "region": "South America",
+    "lng": -53.216,
+    "lat": -10.639,
+    "hasPoly": true
+  },
+  {
+    "id": "096",
+    "name": "Brunei",
+    "region": "Asia",
+    "lng": 114.722,
+    "lat": 4.52,
+    "hasPoly": true
+  },
+  {
+    "id": "100",
+    "name": "Bulgaria",
+    "region": "Europe",
+    "lng": 25.209,
+    "lat": 42.771,
+    "hasPoly": true
+  },
+  {
+    "id": "854",
+    "name": "Burkina Faso",
+    "region": "Africa",
+    "lng": -1.761,
+    "lat": 12.271,
+    "hasPoly": true
+  },
+  {
+    "id": "108",
+    "name": "Burundi",
+    "region": "Africa",
+    "lng": 29.875,
+    "lat": -3.359,
+    "hasPoly": true
+  },
+  {
+    "id": "132",
+    "name": "Cabo Verde",
+    "region": "Africa",
+    "lng": -23.958,
+    "lat": 15.955,
+    "hasPoly": true
+  },
+  {
+    "id": "116",
+    "name": "Cambodia",
+    "region": "Asia",
+    "lng": 104.905,
+    "lat": 12.719,
+    "hasPoly": true
+  },
+  {
+    "id": "120",
+    "name": "Cameroon",
+    "region": "Africa",
+    "lng": 12.734,
+    "lat": 5.681,
+    "hasPoly": true
+  },
+  {
+    "id": "124",
+    "name": "Canada",
+    "region": "North America",
+    "lng": -96.549,
+    "lat": 60.417,
+    "hasPoly": true
+  },
+  {
+    "id": "140",
+    "name": "Central African Republic",
+    "region": "Africa",
+    "lng": 20.462,
+    "lat": 6.572,
+    "hasPoly": true
+  },
+  {
+    "id": "148",
+    "name": "Chad",
+    "region": "Africa",
+    "lng": 18.635,
+    "lat": 15.275,
+    "hasPoly": true
+  },
+  {
+    "id": "152",
+    "name": "Chile",
+    "region": "South America",
+    "lng": -71.056,
+    "lat": -36.075,
+    "hasPoly": true
+  },
+  {
+    "id": "156",
+    "name": "China",
+    "region": "Asia",
+    "lng": 103.378,
+    "lat": 36.691,
+    "hasPoly": true
+  },
+  {
+    "id": "170",
+    "name": "Colombia",
+    "region": "South America",
+    "lng": -73.077,
+    "lat": 3.903,
+    "hasPoly": true
+  },
+  {
+    "id": "174",
+    "name": "Comoros",
+    "region": "Africa",
+    "lng": 43.684,
+    "lat": -11.879,
+    "hasPoly": true
+  },
+  {
+    "id": "178",
+    "name": "Congo",
+    "region": "Africa",
+    "lng": 15.221,
+    "lat": -0.837,
+    "hasPoly": true
+  },
+  {
+    "id": "180",
+    "name": "DR Congo",
+    "region": "Africa",
+    "lng": 23.638,
+    "lat": -2.865,
+    "hasPoly": true
+  },
+  {
+    "id": "188",
+    "name": "Costa Rica",
+    "region": "North America",
+    "lng": -84.19,
+    "lat": 9.976,
+    "hasPoly": true
+  },
+  {
+    "id": "384",
+    "name": "Cote dIvoire",
+    "region": "Africa",
+    "lng": -5.569,
+    "lat": 7.626,
+    "hasPoly": true
+  },
+  {
+    "id": "191",
+    "name": "Croatia",
+    "region": "Europe",
+    "lng": 16.401,
+    "lat": 45.076,
+    "hasPoly": true
+  },
+  {
+    "id": "192",
+    "name": "Cuba",
+    "region": "North America",
+    "lng": -78.987,
+    "lat": 21.638,
+    "hasPoly": true
+  },
+  {
+    "id": "196",
+    "name": "Cyprus",
+    "region": "Europe",
+    "lng": 33.006,
+    "lat": 34.917,
+    "hasPoly": true
+  },
+  {
+    "id": "203",
+    "name": "Czechia",
+    "region": "Europe",
+    "lng": 15.319,
+    "lat": 49.738,
+    "hasPoly": true
+  },
+  {
+    "id": "208",
+    "name": "Denmark",
+    "region": "Europe",
+    "lng": 10.042,
+    "lat": 55.975,
+    "hasPoly": true
+  },
+  {
+    "id": "262",
+    "name": "Djibouti",
+    "region": "Africa",
+    "lng": 42.56,
+    "lat": 11.749,
+    "hasPoly": true
+  },
+  {
+    "id": "212",
+    "name": "Dominica",
+    "region": "North America",
+    "lng": -61.358,
+    "lat": 15.439,
+    "hasPoly": true
+  },
+  {
+    "id": "214",
+    "name": "Dominican Republic",
+    "region": "North America",
+    "lng": -70.505,
+    "lat": 18.895,
+    "hasPoly": true
+  },
+  {
+    "id": "218",
+    "name": "Ecuador",
+    "region": "South America",
+    "lng": -78.749,
+    "lat": -1.424,
+    "hasPoly": true
+  },
+  {
+    "id": "818",
+    "name": "Egypt",
+    "region": "Africa",
+    "lng": 29.878,
+    "lat": 26.46,
+    "hasPoly": true
+  },
+  {
+    "id": "222",
+    "name": "El Salvador",
+    "region": "North America",
+    "lng": -88.871,
+    "lat": 13.74,
+    "hasPoly": true
+  },
+  {
+    "id": "226",
+    "name": "Equatorial Guinea",
+    "region": "Africa",
+    "lng": 10.342,
+    "lat": 1.706,
+    "hasPoly": true
+  },
+  {
+    "id": "232",
+    "name": "Eritrea",
+    "region": "Africa",
+    "lng": 38.857,
+    "lat": 15.361,
+    "hasPoly": true
+  },
+  {
+    "id": "233",
+    "name": "Estonia",
+    "region": "Europe",
+    "lng": 25.545,
+    "lat": 58.673,
+    "hasPoly": true
+  },
+  {
+    "id": "748",
+    "name": "Eswatini",
+    "region": "Africa",
+    "lng": 31.482,
+    "lat": -26.558,
+    "hasPoly": true
+  },
+  {
+    "id": "231",
+    "name": "Ethiopia",
+    "region": "Africa",
+    "lng": 39.61,
+    "lat": 8.614,
+    "hasPoly": true
+  },
+  {
+    "id": "242",
+    "name": "Fiji",
+    "region": "Oceania",
+    "lng": 178.512,
+    "lat": -17.428,
+    "hasPoly": true
+  },
+  {
+    "id": "246",
+    "name": "Finland",
+    "region": "Europe",
+    "lng": 26.195,
+    "lat": 64.255,
+    "hasPoly": true
+  },
+  {
+    "id": "250",
+    "name": "France",
+    "region": "Europe",
+    "lng": -6.677,
+    "lat": 42.955,
+    "hasPoly": true
+  },
+  {
+    "id": "266",
+    "name": "Gabon",
+    "region": "Africa",
+    "lng": 11.788,
+    "lat": -0.586,
+    "hasPoly": true
+  },
+  {
+    "id": "270",
+    "name": "Gambia",
+    "region": "Africa",
+    "lng": -15.396,
+    "lat": 13.451,
+    "hasPoly": true
+  },
+  {
+    "id": "268",
+    "name": "Georgia",
+    "region": "Asia",
+    "lng": 43.524,
+    "lat": 42.173,
+    "hasPoly": true
+  },
+  {
+    "id": "276",
+    "name": "Germany",
+    "region": "Europe",
+    "lng": 10.364,
+    "lat": 51.051,
+    "hasPoly": true
+  },
+  {
+    "id": "288",
+    "name": "Ghana",
+    "region": "Africa",
+    "lng": -1.217,
+    "lat": 7.948,
+    "hasPoly": true
+  },
+  {
+    "id": "300",
+    "name": "Greece",
+    "region": "Europe",
+    "lng": 22.965,
+    "lat": 39.048,
+    "hasPoly": true
+  },
+  {
+    "id": "308",
+    "name": "Grenada",
+    "region": "North America",
+    "lng": -61.682,
+    "lat": 12.117,
+    "hasPoly": true
+  },
+  {
+    "id": "320",
+    "name": "Guatemala",
+    "region": "North America",
+    "lng": -90.367,
+    "lat": 15.69,
+    "hasPoly": true
+  },
+  {
+    "id": "324",
+    "name": "Guinea",
+    "region": "Africa",
+    "lng": -10.935,
+    "lat": 10.437,
+    "hasPoly": true
+  },
+  {
+    "id": "624",
+    "name": "Guinea-Bissau",
+    "region": "Africa",
+    "lng": -14.95,
+    "lat": 12.048,
+    "hasPoly": true
+  },
+  {
+    "id": "328",
+    "name": "Guyana",
+    "region": "South America",
+    "lng": -58.98,
+    "lat": 4.79,
+    "hasPoly": true
+  },
+  {
+    "id": "332",
+    "name": "Haiti",
+    "region": "North America",
+    "lng": -72.687,
+    "lat": 18.935,
+    "hasPoly": true
+  },
+  {
+    "id": "340",
+    "name": "Honduras",
+    "region": "North America",
+    "lng": -86.618,
+    "lat": 14.829,
+    "hasPoly": true
+  },
+  {
+    "id": "348",
+    "name": "Hungary",
+    "region": "Europe",
+    "lng": 19.379,
+    "lat": 47.166,
+    "hasPoly": true
+  },
+  {
+    "id": "352",
+    "name": "Iceland",
+    "region": "Europe",
+    "lng": -18.58,
+    "lat": 64.998,
+    "hasPoly": true
+  },
+  {
+    "id": "356",
+    "name": "India",
+    "region": "Asia",
+    "lng": 79.564,
+    "lat": 22.777,
+    "hasPoly": true
+  },
+  {
+    "id": "360",
+    "name": "Indonesia",
+    "region": "Asia",
+    "lng": 117.181,
+    "lat": -2.264,
+    "hasPoly": true
+  },
+  {
+    "id": "364",
+    "name": "Iran",
+    "region": "Asia",
+    "lng": 54.441,
+    "lat": 32.527,
+    "hasPoly": true
+  },
+  {
+    "id": "368",
+    "name": "Iraq",
+    "region": "Asia",
+    "lng": 43.774,
+    "lat": 33.01,
+    "hasPoly": true
+  },
+  {
+    "id": "372",
+    "name": "Ireland",
+    "region": "Europe",
+    "lng": -8.146,
+    "lat": 53.162,
+    "hasPoly": true
+  },
+  {
+    "id": "376",
+    "name": "Israel",
+    "region": "Asia",
+    "lng": 35,
+    "lat": 31.452,
+    "hasPoly": true
+  },
+  {
+    "id": "380",
+    "name": "Italy",
+    "region": "Europe",
+    "lng": 12.201,
+    "lat": 42.716,
+    "hasPoly": true
+  },
+  {
+    "id": "388",
+    "name": "Jamaica",
+    "region": "North America",
+    "lng": -77.315,
+    "lat": 18.157,
+    "hasPoly": true
+  },
+  {
+    "id": "392",
+    "name": "Japan",
+    "region": "Asia",
+    "lng": 137.66,
+    "lat": 37.461,
+    "hasPoly": true
+  },
+  {
+    "id": "400",
+    "name": "Jordan",
+    "region": "Asia",
+    "lng": 36.757,
+    "lat": 31.239,
+    "hasPoly": true
+  },
+  {
+    "id": "398",
+    "name": "Kazakhstan",
+    "region": "Asia",
+    "lng": 67.246,
+    "lat": 48.362,
+    "hasPoly": true
+  },
+  {
+    "id": "404",
+    "name": "Kenya",
+    "region": "Africa",
+    "lng": 37.796,
+    "lat": 0.6,
+    "hasPoly": true
+  },
+  {
+    "id": "296",
+    "name": "Kiribati",
+    "region": "Oceania",
+    "lng": -167.922,
+    "lat": 0.893,
+    "hasPoly": true
+  },
+  {
+    "id": "408",
+    "name": "North Korea",
+    "region": "Asia",
+    "lng": 127.159,
+    "lat": 40.14,
+    "hasPoly": true
+  },
+  {
+    "id": "410",
+    "name": "South Korea",
+    "region": "Asia",
+    "lng": 127.835,
+    "lat": 36.373,
+    "hasPoly": true
+  },
+  {
+    "id": "414",
+    "name": "Kuwait",
+    "region": "Asia",
+    "lng": 47.588,
+    "lat": 29.333,
+    "hasPoly": true
+  },
+  {
+    "id": "417",
+    "name": "Kyrgyzstan",
+    "region": "Asia",
+    "lng": 74.509,
+    "lat": 41.474,
+    "hasPoly": true
+  },
+  {
+    "id": "418",
+    "name": "Laos",
+    "region": "Asia",
+    "lng": 103.775,
+    "lat": 18.487,
+    "hasPoly": true
+  },
+  {
+    "id": "428",
+    "name": "Latvia",
+    "region": "Europe",
+    "lng": 24.92,
+    "lat": 56.86,
+    "hasPoly": true
+  },
+  {
+    "id": "422",
+    "name": "Lebanon",
+    "region": "Asia",
+    "lng": 35.878,
+    "lat": 33.921,
+    "hasPoly": true
+  },
+  {
+    "id": "426",
+    "name": "Lesotho",
+    "region": "Africa",
+    "lng": 28.229,
+    "lat": -29.579,
+    "hasPoly": true
+  },
+  {
+    "id": "430",
+    "name": "Liberia",
+    "region": "Africa",
+    "lng": -9.32,
+    "lat": 6.452,
+    "hasPoly": true
+  },
+  {
+    "id": "434",
+    "name": "Libya",
+    "region": "Africa",
+    "lng": 18.066,
+    "lat": 27.017,
+    "hasPoly": true
+  },
+  {
+    "id": "438",
+    "name": "Liechtenstein",
+    "region": "Europe",
+    "lng": 9.536,
+    "lat": 47.137,
+    "hasPoly": true
+  },
+  {
+    "id": "440",
+    "name": "Lithuania",
+    "region": "Europe",
+    "lng": 23.897,
+    "lat": 55.324,
+    "hasPoly": true
+  },
+  {
+    "id": "442",
+    "name": "Luxembourg",
+    "region": "Europe",
+    "lng": 6.072,
+    "lat": 49.767,
+    "hasPoly": true
+  },
+  {
+    "id": "450",
+    "name": "Madagascar",
+    "region": "Africa",
+    "lng": 46.743,
+    "lat": -19.317,
+    "hasPoly": true
+  },
+  {
+    "id": "454",
+    "name": "Malawi",
+    "region": "Africa",
+    "lng": 34.283,
+    "lat": -13.204,
+    "hasPoly": true
+  },
+  {
+    "id": "458",
+    "name": "Malaysia",
+    "region": "Asia",
+    "lng": 109.7,
+    "lat": 3.811,
+    "hasPoly": true
+  },
+  {
+    "id": "462",
+    "name": "Maldives",
+    "region": "Asia",
+    "lng": 73.457,
+    "lat": 3.732,
+    "hasPoly": true
+  },
+  {
+    "id": "466",
+    "name": "Mali",
+    "region": "Africa",
+    "lng": -3.59,
+    "lat": 17.315,
+    "hasPoly": true
+  },
+  {
+    "id": "470",
+    "name": "Malta",
+    "region": "Europe",
+    "lng": 14.405,
+    "lat": 35.922,
+    "hasPoly": true
+  },
+  {
+    "id": "584",
+    "name": "Marshall Islands",
+    "region": "Oceania",
+    "lng": 170.331,
+    "lat": 7.015,
+    "hasPoly": true
+  },
+  {
+    "id": "478",
+    "name": "Mauritania",
+    "region": "Africa",
+    "lng": -10.37,
+    "lat": 20.22,
+    "hasPoly": true
+  },
+  {
+    "id": "480",
+    "name": "Mauritius",
+    "region": "Africa",
+    "lng": 57.571,
+    "lat": -20.278,
+    "hasPoly": true
+  },
+  {
+    "id": "484",
+    "name": "Mexico",
+    "region": "North America",
+    "lng": -102.171,
+    "lat": 23.924,
+    "hasPoly": true
+  },
+  {
+    "id": "583",
+    "name": "Micronesia",
+    "region": "Oceania",
+    "lng": 153.297,
+    "lat": 7.536,
+    "hasPoly": true
+  },
+  {
+    "id": "498",
+    "name": "Moldova",
+    "region": "Europe",
+    "lng": 28.466,
+    "lat": 47.187,
+    "hasPoly": true
+  },
+  {
+    "id": "492",
+    "name": "Monaco",
+    "region": "Europe",
+    "lng": 7.407,
+    "lat": 43.753,
+    "hasPoly": true
+  },
+  {
+    "id": "496",
+    "name": "Mongolia",
+    "region": "Asia",
+    "lng": 103.124,
+    "lat": 46.956,
+    "hasPoly": true
+  },
+  {
+    "id": "499",
+    "name": "Montenegro",
+    "region": "Europe",
+    "lng": 19.239,
+    "lat": 42.788,
+    "hasPoly": true
+  },
+  {
+    "id": "504",
+    "name": "Morocco",
+    "region": "Africa",
+    "lng": -8.728,
+    "lat": 29.767,
+    "hasPoly": true
+  },
+  {
+    "id": "508",
+    "name": "Mozambique",
+    "region": "Africa",
+    "lng": 35.603,
+    "lat": -17.196,
+    "hasPoly": true
+  },
+  {
+    "id": "104",
+    "name": "Myanmar",
+    "region": "Asia",
+    "lng": 96.495,
+    "lat": 21.113,
+    "hasPoly": true
+  },
+  {
+    "id": "516",
+    "name": "Namibia",
+    "region": "Africa",
+    "lng": 17.195,
+    "lat": -22.07,
+    "hasPoly": true
+  },
+  {
+    "id": "520",
+    "name": "Nauru",
+    "region": "Oceania",
+    "lng": 166.933,
+    "lat": -0.519,
+    "hasPoly": true
+  },
+  {
+    "id": "524",
+    "name": "Nepal",
+    "region": "Asia",
+    "lng": 83.947,
+    "lat": 28.258,
+    "hasPoly": true
+  },
+  {
+    "id": "528",
+    "name": "Netherlands",
+    "region": "Europe",
+    "lng": 4.983,
+    "lat": 52.226,
+    "hasPoly": true
+  },
+  {
+    "id": "554",
+    "name": "New Zealand",
+    "region": "Oceania",
+    "lng": 172.922,
+    "lat": -41.702,
+    "hasPoly": true
+  },
+  {
+    "id": "558",
+    "name": "Nicaragua",
+    "region": "North America",
+    "lng": -85.032,
+    "lat": 12.845,
+    "hasPoly": true
+  },
+  {
+    "id": "562",
+    "name": "Niger",
+    "region": "Africa",
+    "lng": 9.332,
+    "lat": 17.412,
+    "hasPoly": true
+  },
+  {
+    "id": "566",
+    "name": "Nigeria",
+    "region": "Africa",
+    "lng": 8.08,
+    "lat": 9.591,
+    "hasPoly": true
+  },
+  {
+    "id": "807",
+    "name": "North Macedonia",
+    "region": "Europe",
+    "lng": 21.681,
+    "lat": 41.595,
+    "hasPoly": true
+  },
+  {
+    "id": "578",
+    "name": "Norway",
+    "region": "Europe",
+    "lng": 12.746,
+    "lat": 66.361,
+    "hasPoly": true
+  },
+  {
+    "id": "512",
+    "name": "Oman",
+    "region": "Asia",
+    "lng": 56.062,
+    "lat": 20.586,
+    "hasPoly": true
+  },
+  {
+    "id": "586",
+    "name": "Pakistan",
+    "region": "Asia",
+    "lng": 69.168,
+    "lat": 29.884,
+    "hasPoly": true
+  },
+  {
+    "id": "585",
+    "name": "Palau",
+    "region": "Oceania",
+    "lng": 134.406,
+    "lat": 7.286,
+    "hasPoly": true
+  },
+  {
+    "id": "275",
+    "name": "Palestine",
+    "region": "Asia",
+    "lng": 35.195,
+    "lat": 31.915,
+    "hasPoly": true
+  },
+  {
+    "id": "591",
+    "name": "Panama",
+    "region": "North America",
+    "lng": -80.119,
+    "lat": 8.52,
+    "hasPoly": true
+  },
+  {
+    "id": "598",
+    "name": "Papua New Guinea",
+    "region": "Oceania",
+    "lng": 145.201,
+    "lat": -6.469,
+    "hasPoly": true
+  },
+  {
+    "id": "600",
+    "name": "Paraguay",
+    "region": "South America",
+    "lng": -58.443,
+    "lat": -23.209,
+    "hasPoly": true
+  },
+  {
+    "id": "604",
+    "name": "Peru",
+    "region": "South America",
+    "lng": -74.421,
+    "lat": -9.107,
+    "hasPoly": true
+  },
+  {
+    "id": "608",
+    "name": "Philippines",
+    "region": "Asia",
+    "lng": 122.919,
+    "lat": 11.729,
+    "hasPoly": true
+  },
+  {
+    "id": "616",
+    "name": "Poland",
+    "region": "Europe",
+    "lng": 19.42,
+    "lat": 52.112,
+    "hasPoly": true
+  },
+  {
+    "id": "620",
+    "name": "Portugal",
+    "region": "Europe",
+    "lng": -8.529,
+    "lat": 39.606,
+    "hasPoly": true
+  },
+  {
+    "id": "634",
+    "name": "Qatar",
+    "region": "Asia",
+    "lng": 51.184,
+    "lat": 25.305,
+    "hasPoly": true
+  },
+  {
+    "id": "642",
+    "name": "Romania",
+    "region": "Europe",
+    "lng": 24.983,
+    "lat": 45.849,
+    "hasPoly": true
+  },
+  {
+    "id": "643",
+    "name": "Russia",
+    "region": "Europe",
+    "lng": 95.642,
+    "lat": 66.032,
+    "hasPoly": true
+  },
+  {
+    "id": "646",
+    "name": "Rwanda",
+    "region": "Africa",
+    "lng": 29.92,
+    "lat": -1.99,
+    "hasPoly": true
+  },
+  {
+    "id": "659",
+    "name": "Saint Kitts and Nevis",
+    "region": "North America",
+    "lng": -62.687,
+    "lat": 17.265,
+    "hasPoly": true
+  },
+  {
+    "id": "662",
+    "name": "Saint Lucia",
+    "region": "North America",
+    "lng": -60.97,
+    "lat": 13.895,
+    "hasPoly": true
+  },
+  {
+    "id": "670",
+    "name": "Saint Vincent and the Grenadines",
+    "region": "North America",
+    "lng": -61.201,
+    "lat": 13.225,
+    "hasPoly": true
+  },
+  {
+    "id": "882",
+    "name": "Samoa",
+    "region": "Oceania",
+    "lng": -172.165,
+    "lat": -13.754,
+    "hasPoly": true
+  },
+  {
+    "id": "674",
+    "name": "San Marino",
+    "region": "Europe",
+    "lng": 12.459,
+    "lat": 43.942,
+    "hasPoly": true
+  },
+  {
+    "id": "678",
+    "name": "Sao Tome and Principe",
+    "region": "Africa",
+    "lng": 6.723,
+    "lat": 0.443,
+    "hasPoly": true
+  },
+  {
+    "id": "682",
+    "name": "Saudi Arabia",
+    "region": "Asia",
+    "lng": 44.663,
+    "lat": 24.087,
+    "hasPoly": true
+  },
+  {
+    "id": "686",
+    "name": "Senegal",
+    "region": "Africa",
+    "lng": -14.469,
+    "lat": 14.365,
+    "hasPoly": true
+  },
+  {
+    "id": "688",
+    "name": "Serbia",
+    "region": "Europe",
+    "lng": 20.806,
+    "lat": 44.211,
+    "hasPoly": true
+  },
+  {
+    "id": "690",
+    "name": "Seychelles",
+    "region": "Africa",
+    "lng": 55.476,
+    "lat": -4.66,
+    "hasPoly": true
+  },
+  {
+    "id": "694",
+    "name": "Sierra Leone",
+    "region": "Africa",
+    "lng": -11.793,
+    "lat": 8.562,
+    "hasPoly": true
+  },
+  {
+    "id": "702",
+    "name": "Singapore",
+    "region": "Asia",
+    "lng": 103.817,
+    "lat": 1.359,
+    "hasPoly": true
+  },
+  {
+    "id": "703",
+    "name": "Slovakia",
+    "region": "Europe",
+    "lng": 19.469,
+    "lat": 48.711,
+    "hasPoly": true
+  },
+  {
+    "id": "705",
+    "name": "Slovenia",
+    "region": "Europe",
+    "lng": 14.801,
+    "lat": 46.116,
+    "hasPoly": true
+  },
+  {
+    "id": "090",
+    "name": "Solomon Islands",
+    "region": "Oceania",
+    "lng": 159.62,
+    "lat": -8.922,
+    "hasPoly": true
+  },
+  {
+    "id": "706",
+    "name": "Somalia",
+    "region": "Africa",
+    "lng": 45.68,
+    "lat": 4.74,
+    "hasPoly": true
+  },
+  {
+    "id": "710",
+    "name": "South Africa",
+    "region": "Africa",
+    "lng": 25.194,
+    "lat": -28.974,
+    "hasPoly": true
+  },
+  {
+    "id": "728",
+    "name": "South Sudan",
+    "region": "Africa",
+    "lng": 30.251,
+    "lat": 7.309,
+    "hasPoly": true
+  },
+  {
+    "id": "724",
+    "name": "Spain",
+    "region": "Europe",
+    "lng": -3.704,
+    "lat": 40.207,
+    "hasPoly": true
+  },
+  {
+    "id": "144",
+    "name": "Sri Lanka",
+    "region": "Asia",
+    "lng": 80.702,
+    "lat": 7.611,
+    "hasPoly": true
+  },
+  {
+    "id": "729",
+    "name": "Sudan",
+    "region": "Africa",
+    "lng": 29.907,
+    "lat": 15.968,
+    "hasPoly": true
+  },
+  {
+    "id": "740",
+    "name": "Suriname",
+    "region": "South America",
+    "lng": -55.913,
+    "lat": 4.13,
+    "hasPoly": true
+  },
+  {
+    "id": "752",
+    "name": "Sweden",
+    "region": "Europe",
+    "lng": 16.267,
+    "lat": 62.383,
+    "hasPoly": true
+  },
+  {
+    "id": "756",
+    "name": "Switzerland",
+    "region": "Europe",
+    "lng": 8.206,
+    "lat": 46.799,
+    "hasPoly": true
+  },
+  {
+    "id": "760",
+    "name": "Syria",
+    "region": "Asia",
+    "lng": 38.488,
+    "lat": 35.019,
+    "hasPoly": true
+  },
+  {
+    "id": "762",
+    "name": "Tajikistan",
+    "region": "Asia",
+    "lng": 71.027,
+    "lat": 38.537,
+    "hasPoly": true
+  },
+  {
+    "id": "834",
+    "name": "Tanzania",
+    "region": "Africa",
+    "lng": 34.802,
+    "lat": -6.268,
+    "hasPoly": true
+  },
+  {
+    "id": "764",
+    "name": "Thailand",
+    "region": "Asia",
+    "lng": 101.001,
+    "lat": 15.083,
+    "hasPoly": true
+  },
+  {
+    "id": "626",
+    "name": "Timor-Leste",
+    "region": "Asia",
+    "lng": 125.846,
+    "lat": -8.829,
+    "hasPoly": true
+  },
+  {
+    "id": "768",
+    "name": "Togo",
+    "region": "Africa",
+    "lng": 0.964,
+    "lat": 8.521,
+    "hasPoly": true
+  },
+  {
+    "id": "776",
+    "name": "Tonga",
+    "region": "Oceania",
+    "lng": -174.8,
+    "lat": -20.416,
+    "hasPoly": true
+  },
+  {
+    "id": "780",
+    "name": "Trinidad and Tobago",
+    "region": "North America",
+    "lng": -61.266,
+    "lat": 10.457,
+    "hasPoly": true
+  },
+  {
+    "id": "788",
+    "name": "Tunisia",
+    "region": "Africa",
+    "lng": 9.556,
+    "lat": 34.089,
+    "hasPoly": true
+  },
+  {
+    "id": "792",
+    "name": "Turkey",
+    "region": "Asia",
+    "lng": 35.173,
+    "lat": 39.137,
+    "hasPoly": true
+  },
+  {
+    "id": "795",
+    "name": "Turkmenistan",
+    "region": "Asia",
+    "lng": 59.447,
+    "lat": 39.125,
+    "hasPoly": true
+  },
+  {
+    "id": "798",
+    "name": "Tuvalu",
+    "region": "Oceania",
+    "lng": 179.1,
+    "lat": -8.5,
+    "hasPoly": false
+  },
+  {
+    "id": "800",
+    "name": "Uganda",
+    "region": "Africa",
+    "lng": 32.369,
+    "lat": 1.274,
+    "hasPoly": true
+  },
+  {
+    "id": "804",
+    "name": "Ukraine",
+    "region": "Europe",
+    "lng": 31.316,
+    "lat": 49.196,
+    "hasPoly": true
+  },
+  {
+    "id": "784",
+    "name": "United Arab Emirates",
+    "region": "Asia",
+    "lng": 54.293,
+    "lat": 23.905,
+    "hasPoly": true
+  },
+  {
+    "id": "826",
+    "name": "United Kingdom",
+    "region": "Europe",
+    "lng": -2.758,
+    "lat": 54.011,
+    "hasPoly": true
+  },
+  {
+    "id": "840",
+    "name": "United States",
+    "region": "North America",
+    "lng": -103.63,
+    "lat": 44.744,
+    "hasPoly": true
+  },
+  {
+    "id": "858",
+    "name": "Uruguay",
+    "region": "South America",
+    "lng": -56.025,
+    "lat": -32.791,
+    "hasPoly": true
+  },
+  {
+    "id": "860",
+    "name": "Uzbekistan",
+    "region": "Asia",
+    "lng": 63.303,
+    "lat": 41.776,
+    "hasPoly": true
+  },
+  {
+    "id": "548",
+    "name": "Vanuatu",
+    "region": "Oceania",
+    "lng": 167.675,
+    "lat": -16.217,
+    "hasPoly": true
+  },
+  {
+    "id": "336",
+    "name": "Vatican City",
+    "region": "Europe",
+    "lng": 12.434,
+    "lat": 41.902,
+    "hasPoly": true
+  },
+  {
+    "id": "862",
+    "name": "Venezuela",
+    "region": "South America",
+    "lng": -66.171,
+    "lat": 7.122,
+    "hasPoly": true
+  },
+  {
+    "id": "704",
+    "name": "Vietnam",
+    "region": "Asia",
+    "lng": 106.346,
+    "lat": 16.544,
+    "hasPoly": true
+  },
+  {
+    "id": "887",
+    "name": "Yemen",
+    "region": "Asia",
+    "lng": 47.568,
+    "lat": 15.917,
+    "hasPoly": true
+  },
+  {
+    "id": "894",
+    "name": "Zambia",
+    "region": "Africa",
+    "lng": 27.809,
+    "lat": -13.455,
+    "hasPoly": true
+  },
+  {
+    "id": "716",
+    "name": "Zimbabwe",
+    "region": "Africa",
+    "lng": 29.851,
+    "lat": -18.997,
+    "hasPoly": true
+  }
+]

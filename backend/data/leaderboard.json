@@ -1,0 +1,98 @@
+[
+  {
+    "id": "seed-1",
+    "playerName": "გიგა",
+    "region": "Georgia",
+    "totalScore": 982,
+    "totalTimeSec": 130,
+    "totalRank": "S+",
+    "games": {
+      "eraly": "S+",
+      "wordle": "S+",
+      "globle": "S",
+      "chess": "S+",
+      "wikitrivia": "S+"
+    },
+    "createdAt": "2026-12-16T10:00:00Z"
+  },
+  {
+    "id": "seed-2",
+    "playerName": "ნიკა",
+    "region": "Georgia",
+    "totalScore": 974,
+    "totalTimeSec": 141,
+    "totalRank": "S+",
+    "games": {
+      "eraly": "S+",
+      "wordle": "S",
+      "globle": "S+",
+      "chess": "S+",
+      "wikitrivia": "S"
+    },
+    "createdAt": "2026-12-16T10:15:00Z"
+  },
+  {
+    "id": "seed-3",
+    "playerName": "Elena_V",
+    "region": "Europe",
+    "totalScore": 918,
+    "totalTimeSec": 165,
+    "totalRank": "S",
+    "games": {
+      "eraly": "S",
+      "wordle": "S+",
+      "globle": "A",
+      "chess": "S",
+      "wikitrivia": "S"
+    },
+    "createdAt": "2026-12-16T11:00:00Z"
+  },
+  {
+    "id": "seed-4",
+    "playerName": "Marcus_K",
+    "region": "North America",
+    "totalScore": 865,
+    "totalTimeSec": 188,
+    "totalRank": "S",
+    "games": {
+      "eraly": "A",
+      "wordle": "S",
+      "globle": "S",
+      "chess": "A",
+      "wikitrivia": "S"
+    },
+    "createdAt": "2026-12-16T11:30:00Z"
+  },
+  {
+    "id": "seed-5",
+    "playerName": "Sora_T",
+    "region": "Asia",
+    "totalScore": 795,
+    "totalTimeSec": 212,
+    "totalRank": "A",
+    "games": {
+      "eraly": "A",
+      "wordle": "B",
+      "globle": "S",
+      "chess": "S+",
+      "wikitrivia": "C"
+    },
+    "createdAt": "2026-12-16T12:00:00Z"
+  },
+  {
+    "id": "seed-6",
+    "playerName": "ლუკა",
+    "region": "Georgia",
+    "totalScore": 740,
+    "totalTimeSec": 245,
+    "totalRank": "A",
+    "games": {
+      "eraly": "B",
+      "wordle": "A",
+      "globle": "A",
+      "chess": "B",
+      "wikitrivia": "A"
+    },
+    "createdAt": "2026-12-16T12:20:00Z"
+  }
+]

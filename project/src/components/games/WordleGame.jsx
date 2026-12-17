@@ -7,12 +7,24 @@ const KEY_ROWS = [
   ['ENTER', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', 'BACK'],
 ];
 
+const WORDLE_ATTEMPT_SCORES = [300, 300, 200, 150, 100, 50];
+const MAX_TIMER_SCORE = 200;
+
 export default function WordleGame({ runId, wordleData, onComplete, onSkip }) {
   const [guesses, setGuesses] = useState([]); // [{ word, result }]
   const [current, setCurrent] = useState('');
+  const [elapsed, setElapsed] = useState(0);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [finished, setFinished] = useState(null); // { won, target, score }
+  const [finished, setFinished] = useState(null); // { won, target, attemptScore }
+
+  useEffect(() => {
+    if (finished) return;
+    const id = setInterval(() => {
+      setElapsed((t) => t + 1);
+    }, 1000);
+    return () => clearInterval(id);
+  }, [finished]);
 
   const keyStates = {};
   const priority = { correct: 3, present: 2, absent: 1 };
@@ -52,11 +64,10 @@ export default function WordleGame({ runId, wordleData, onComplete, onSkip }) {
       setCurrent('');
 
       if (data.won) {
-        // 1st try = 100, each wrong attempt = -15
-        const score = Math.max(0, 100 - (nextGuesses.length - 1) * 15);
-        setFinished({ won: true, target: data.target, score });
+        const attemptScore = WORDLE_ATTEMPT_SCORES[nextGuesses.length - 1] ?? 50;
+        setFinished({ won: true, target: data.target, attemptScore });
       } else if (nextGuesses.length >= 6) {
-        setFinished({ won: false, target: data.target, score: 0 });
+        setFinished({ won: false, target: data.target, attemptScore: 0 });
       }
     } catch (err) {
       setError(err.message);
@@ -93,6 +104,12 @@ export default function WordleGame({ runId, wordleData, onComplete, onSkip }) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [handleKey]);
 
+  const timerScore = Math.max(0, MAX_TIMER_SCORE - elapsed);
+  const attemptScore = finished ? finished.attemptScore : 0;
+  const rawTotal = attemptScore + timerScore; // max 500 (300 + 200)
+  const normalizedGauntletScore = Math.round((rawTotal / 500) * 100);
+  const potentialAttemptScore = WORDLE_ATTEMPT_SCORES[Math.min(guesses.length, 5)];
+
   return (
     <div className="panel">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, flexWrap: 'wrap', gap: 10 }}>
@@ -107,6 +124,11 @@ export default function WordleGame({ runId, wordleData, onComplete, onSkip }) {
             <SkipForward size={16} /> Skip (F)
           </button>
         )}
+      </div>
+
+      <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginBottom: 10, fontSize: '0.86rem', color: 'var(--text-muted)' }}>
+        <span>Word Score: <strong style={{ color: 'var(--text)' }}>{finished ? attemptScore : potentialAttemptScore} / 300</strong></span>
+        <span>Timer (-1/s): <strong style={{ color: timerScore < 80 ? '#fb923c' : '#4ade80' }}>{timerScore} / {MAX_TIMER_SCORE}</strong></span>
       </div>
 
       <div className="wordle-grid">
@@ -166,14 +188,18 @@ export default function WordleGame({ runId, wordleData, onComplete, onSkip }) {
                 {finished.won ? `Solved in ${guesses.length} / 6 attempts!` : `Out of attempts! Word was ${finished.target}`}
               </div>
               <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: 4 }}>
-                Penalty: -15 pts per wrong attempt
+                Wordle Total: <strong>{attemptScore}</strong> (Attempt) + <strong>{timerScore}</strong> (Timer) ={' '}
+                <strong style={{ color: '#4ade80' }}>{rawTotal} / 500</strong>
               </div>
             </div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, fontFamily: 'var(--font-mono)', color: '#4ade80' }}>
-              +{finished.score} / 100
+            <div style={{ textAlign: 'right' }}>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Gauntlet</div>
+              <div style={{ fontSize: '1.6rem', fontWeight: 800, fontFamily: 'var(--font-mono)', color: '#4ade80' }}>
+                +{normalizedGauntletScore} / 100
+              </div>
             </div>
           </div>
-          <button className="btn btn-primary" style={{ width: '100%', marginTop: 14 }} onClick={() => onComplete(finished.score)}>
+          <button className="btn btn-primary" style={{ width: '100%', marginTop: 14 }} onClick={() => onComplete(normalizedGauntletScore)}>
             <CheckCircle2 size={18} /> Continue to Next Trivia
           </button>
         </div>

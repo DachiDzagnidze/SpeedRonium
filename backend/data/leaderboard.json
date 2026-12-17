@@ -94,5 +94,37 @@
       "wikitrivia": "A"
     },
     "createdAt": "2026-12-16T12:20:00Z"
+  },
+  {
+    "id": "66432568-2dbe-4e35-b98b-bd8bcd5c59b7",
+    "playerName": "lukito",
+    "region": "Georgia",
+    "totalScore": 250,
+    "totalTimeSec": 416,
+    "totalRank": "D",
+    "games": {
+      "wikitrivia": "D",
+      "chess": "F",
+      "globle": "F",
+      "wordle": "A",
+      "eraly": "S+"
+    },
+    "createdAt": "2026-12-17T15:21:40.290Z"
+  },
+  {
+    "id": "2102bd96-33f7-4cc2-8d06-757de36e96d2",
+    "playerName": "luka",
+    "region": "Georgia",
+    "totalScore": 500,
+    "totalTimeSec": 15,
+    "totalRank": "C",
+    "games": {
+      "globle": "F",
+      "chess": "F",
+      "wikitrivia": "F",
+      "wordle": "F",
+      "eraly": "F"
+    },
+    "createdAt": "2026-12-17T15:49:28.635Z"
   }
 ]

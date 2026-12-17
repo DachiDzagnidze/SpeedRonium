@@ -4,23 +4,23 @@ export const GAME_META = {
   eraly: {
     id: 'eraly',
     name: 'Eraly',
-    subtitle: 'Historical Year Guess',
-    timeRate: 3, // -3 pts/sec
-    maxAttempts: 1,
-    penaltyLabel: '1s = -3 ქულა',
+    subtitle: '3 Historical Questions (30s each)',
+    timeRate: 0, // Eraly has its own 200-pt timer pool (-2 pts/sec, max 90s)
+    maxAttempts: 3,
+    penaltyLabel: '30s/კითხვა | 1s = -2 ქულა (200-დან)',
   },
   wordle: {
     id: 'wordle',
     name: 'Wordle',
     subtitle: '5-Letter Word (10,500+)',
-    timeRate: 1, // -1 pt/sec
+    timeRate: 0, // Wordle has its own 200-pt timer pool (-1 pt/sec)
     maxAttempts: 6,
-    penaltyLabel: '1s = -1 ქულა | -15 / შეცდომა',
+    penaltyLabel: '300→50 ქულა | 1s = -1 ქულა (200-დან)',
   },
   chess: {
     id: 'chess',
     name: 'Chess Puzzle',
-    subtitle: 'Find Checkmate (Lichess)',
+    subtitle: '3 Tactical Puzzles (Lichess DB)',
     timeRate: 2, // -2 pts/sec
     maxAttempts: 5,
     penaltyLabel: '1s = -2 ქულა | -20 / შეცდომა',
@@ -29,17 +29,17 @@ export const GAME_META = {
     id: 'wikitrivia',
     name: 'WikiTrivia',
     subtitle: 'Chronological Timeline',
-    timeRate: 1, // -1 pt/sec
+    timeRate: 0, // WikiTrivia has its own 200-pt timer pool (-2 pts/sec)
     maxAttempts: 4,
-    penaltyLabel: '1s = -1 ქულა | -25 / შეცდომა',
+    penaltyLabel: '300-დან -50 / შეცდომა | 1s = -2 (200-დან)',
   },
   globle: {
     id: 'globle',
     name: 'Globle',
     subtitle: '195 Countries Map',
-    timeRate: 1, // -1 pt/sec
+    timeRate: 0, // Globle has its own 200-pt timer pool (-1 pt/sec)
     maxAttempts: Infinity,
-    penaltyLabel: '1s = -1 ქულა | -3 / შეცდომა',
+    penaltyLabel: '300-დან -1 / მცდარი | 1s = -1 (200-დან)',
   },
 };
 

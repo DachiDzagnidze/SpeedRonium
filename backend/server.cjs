@@ -73,9 +73,89 @@ const COMMON_TARGETS = [
 
 const eralyEvents = loadJson('eraly_events.json');
 const wikiCases = loadJson('wikitrivia_cases.json');
-const chessPuzzles = loadJson('chess_puzzles.json');
+const fallbackChessPuzzles = loadJson('chess_puzzles.json');
 const countries = loadJson('countries.json');
 const countryById = new Map(countries.map((c) => [c.id, c]));
+
+const LICHESS_CSV_PATH = path.join(__dirname, 'lichess_db_puzzle.csv');
+const LICHESS_CSV_SIZE = fs.existsSync(LICHESS_CSV_PATH)
+  ? fs.statSync(LICHESS_CSV_PATH).size
+  : 0;
+
+function formatChessTheme(themesStr) {
+  const raw = String(themesStr || '').trim().split(/\s+/).filter(Boolean);
+  if (raw.length === 0) return 'Tactics';
+  return raw
+    .slice(0, 3)
+    .map((t) =>
+      t
+        .replace(/([A-Z0-9])/g, ' $1')
+        .replace(/^./, (c) => c.toUpperCase())
+        .trim()
+    )
+    .join(' • ');
+}
+
+function pickRandomLichessPuzzle() {
+  if (LICHESS_CSV_SIZE > 0) {
+    const CHUNK_SIZE = 16384;
+    const fd = fs.openSync(LICHESS_CSV_PATH, 'r');
+    try {
+      const buf = Buffer.allocUnsafe(CHUNK_SIZE);
+      for (let attempt = 0; attempt < 8; attempt++) {
+        const offset = Math.floor(Math.random() * Math.max(1, LICHESS_CSV_SIZE - CHUNK_SIZE));
+        const bytesRead = fs.readSync(fd, buf, 0, CHUNK_SIZE, offset);
+        const lines = buf.toString('utf8', 0, bytesRead).split(/\r?\n/).slice(1, -1);
+        const valid = [];
+        for (const line of lines) {
+          if (!line) continue;
+          const cols = line.split(',');
+          if (cols.length < 8) continue;
+          const [puzzleId, fen, movesStr, ratingStr, , , , themesStr] = cols;
+          if (!puzzleId || puzzleId === 'PuzzleId') continue;
+          if (!fen || fen.split(' ').length < 4) continue;
+          const moves = (movesStr || '').trim().split(/\s+/);
+          if (moves.length < 2) continue;
+          const rating = Number(ratingStr);
+          if (!Number.isFinite(rating)) continue;
+          valid.push({ puzzleId, fen, moves, rating, themesStr });
+        }
+        if (valid.length > 0) {
+          const picked = valid[Math.floor(Math.random() * valid.length)];
+          const setupMove = picked.moves[0];
+          const solution = [];
+          const opponentReplies = [];
+          for (let i = 1; i < picked.moves.length; i += 2) {
+            solution.push(picked.moves[i]);
+            if (i + 1 < picked.moves.length) opponentReplies.push(picked.moves[i + 1]);
+          }
+          const isMate = String(picked.themesStr || '').toLowerCase().includes('mate');
+          return {
+            id: picked.puzzleId,
+            title: `Lichess #${picked.puzzleId}`,
+            theme: formatChessTheme(picked.themesStr),
+            rating: picked.rating,
+            fen: picked.fen,
+            setupMove,
+            solution,
+            opponentReplies,
+            isMate,
+          };
+        }
+      }
+    } finally {
+      fs.closeSync(fd);
+    }
+  }
+
+  const fb = pickRandom(fallbackChessPuzzles);
+  return {
+    ...fb,
+    setupMove: null,
+    opponentReplies: [],
+    isMate: true,
+  };
+}
 
 const LEADERBOARD_PATH = path.join(DATA_DIR, 'leaderboard.json');
 
@@ -230,9 +310,17 @@ app.get('/api/run/new', (_req, res) => {
   const runId = crypto.randomUUID();
   const gameOrder = shuffle(['eraly', 'wordle', 'chess', 'wikitrivia', 'globle']);
 
-  const eralyEvent = pickRandom(eralyEvents);
+  const eralySelection = shuffle(eralyEvents).slice(0, 3);
   const wordleTarget = pickRandom(COMMON_TARGETS);
-  const chessPuzzle = pickRandom(chessPuzzles);
+  const chessPuzzles = [];
+  const seenChessIds = new Set();
+  while (chessPuzzles.length < 3) {
+    const p = pickRandomLichessPuzzle();
+    if (!seenChessIds.has(p.id) || seenChessIds.size >= 3) {
+      seenChessIds.add(p.id);
+      chessPuzzles.push(p);
+    }
+  }
   const globleTarget = pickRandom(countries);
 
   const wikiShuffled = shuffle(wikiCases).slice(0, 5);
@@ -241,9 +329,9 @@ app.get('/api/run/new', (_req, res) => {
 
   activeRuns.set(runId, {
     createdAt: Date.now(),
-    eralyEvent,
+    eralyEvents: new Map(eralySelection.map((e) => [e.id, e])),
     wordleTarget,
-    chessPuzzle,
+    chessPuzzles,
     globleTarget,
     wikiCases: new Map(wikiShuffled.map((c) => [c.id, c])),
   });
@@ -259,11 +347,16 @@ app.get('/api/run/new', (_req, res) => {
     runId,
     gameOrder,
     eraly: {
-      id: eralyEvent.id,
-      title: eralyEvent.title,
-      description: eralyEvent.description,
-      era: eralyEvent.era,
-      hint: eralyEvent.hint,
+      events: eralySelection.map(({ id, title, description, era, hint }) => ({
+        id,
+        title,
+        description,
+        era,
+        hint,
+      })),
+      timePerQuestionSec: 30,
+      maxTimerScore: 200,
+      timerPenaltyPerSec: 2,
     },
     wordle: {
       length: 5,
@@ -271,11 +364,16 @@ app.get('/api/run/new', (_req, res) => {
       dictionarySize: wordleWords.length,
     },
     chess: {
-      id: chessPuzzle.id,
-      title: chessPuzzle.title,
-      theme: chessPuzzle.theme,
-      rating: chessPuzzle.rating,
-      fen: chessPuzzle.fen,
+      puzzles: chessPuzzles.map((p) => ({
+        id: p.id,
+        title: p.title,
+        theme: p.theme,
+        rating: p.rating,
+        fen: p.fen,
+        setupMove: p.setupMove,
+        totalMoves: p.solution.length,
+        isMate: p.isMate,
+      })),
       maxAttempts: 5,
     },
     wikitrivia: {
@@ -295,21 +393,46 @@ app.get('/api/run/new', (_req, res) => {
 });
 
 app.post('/api/eraly/guess', (req, res) => {
-  const { runId, year } = req.body;
+  const { runId, eventId, year, timedOut } = req.body;
   const run = activeRuns.get(runId);
   if (!run) return res.status(404).json({ error: 'Run not found' });
+
+  const event = run.eralyEvents.get(eventId);
+  if (!event) return res.status(404).json({ error: 'Event not found' });
+
+  const actualYear = event.year;
+
+  if (timedOut) {
+    return res.json({
+      guessedYear: null,
+      actualYear,
+      diff: null,
+      score: 0,
+      tier: 'Time Out',
+    });
+  }
 
   const guessedYear = Number(year);
   if (!Number.isFinite(guessedYear)) {
     return res.status(400).json({ error: 'Invalid year' });
   }
 
-  const actualYear = run.eralyEvent.year;
   const diff = Math.abs(actualYear - guessedYear);
 
-  let score = 100;
-  if (diff > 0) {
-    score = Math.max(10, Math.round(100 - (diff / 450) * 90));
+  let score = 10;
+  let tier = '3rd grader';
+  if (diff === 0) {
+    score = 100;
+    tier = 'Time traveler';
+  } else if (diff <= 5) {
+    score = 85;
+    tier = 'StoryTeller';
+  } else if (diff <= 15) {
+    score = 60;
+    tier = 'Adventurer';
+  } else if (diff <= 40) {
+    score = 30;
+    tier = 'Traveler';
   }
 
   res.json({
@@ -317,6 +440,7 @@ app.post('/api/eraly/guess', (req, res) => {
     actualYear,
     diff,
     score,
+    tier,
   });
 });
 
@@ -365,17 +489,40 @@ app.post('/api/wordle/guess', (req, res) => {
 });
 
 app.post('/api/chess/guess', (req, res) => {
-  const { runId, from, to, promotion, attempt } = req.body;
+  const { runId, from, to, promotion, attempt, step = 0, puzzleIndex = 0 } = req.body;
   const run = activeRuns.get(runId);
   if (!run) return res.status(404).json({ error: 'Run not found' });
 
+  const idx = Number(puzzleIndex) || 0;
+  const puzzle = run.chessPuzzles?.[idx];
+  if (!puzzle) return res.status(404).json({ error: 'Puzzle not found' });
+  const stepIdx = Number(step) || 0;
+  const expected = (puzzle.solution[stepIdx] || '').toLowerCase();
   const uci = `${from}${to}${promotion || ''}`.toLowerCase();
-  const expected = run.chessPuzzle.solution[0].toLowerCase();
-  const correct = uci === expected || uci.slice(0, 4) === expected.slice(0, 4);
+  const correct = Boolean(expected) && (uci === expected || uci.slice(0, 4) === expected.slice(0, 4));
 
+  if (correct) {
+    const isLastStep = stepIdx + 1 >= puzzle.solution.length;
+    if (isLastStep) {
+      return res.json({
+        correct: true,
+        completed: true,
+        solution: puzzle.solution,
+      });
+    }
+    return res.json({
+      correct: true,
+      completed: false,
+      opponentMove: puzzle.opponentReplies[stepIdx],
+      nextStep: stepIdx + 1,
+    });
+  }
+
+  const outOfAttempts = Number(attempt) >= 5;
   res.json({
-    correct,
-    solution: correct || Number(attempt) >= 5 ? run.chessPuzzle.solution[0] : undefined,
+    correct: false,
+    completed: outOfAttempts,
+    solution: outOfAttempts ? puzzle.solution : undefined,
   });
 });
 

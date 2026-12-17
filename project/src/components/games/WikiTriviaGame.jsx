@@ -1,14 +1,24 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SkipForward, CheckCircle2, ArrowDown, History } from 'lucide-react';
+
+const MAX_TRIVIA_SCORE = 300;
+const MAX_TIMER_SCORE = 200;
 
 export default function WikiTriviaGame({ runId, wikiData, onComplete, onSkip }) {
   const [timeline, setTimeline] = useState([wikiData.anchor]); // sorted by year
   const [queue, setQueue] = useState(wikiData.queue);
   const [attemptsLeft, setAttemptsLeft] = useState(wikiData.maxAttempts || 4);
   const [wrongCount, setWrongCount] = useState(0);
+  const [elapsed, setElapsed] = useState(0);
   const [feedback, setFeedback] = useState(null);
-  const [finished, setFinished] = useState(null); // { won, score }
+  const [finished, setFinished] = useState(null); // { won, triviaScore }
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (finished) return;
+    const id = setInterval(() => setElapsed((t) => t + 1), 1000);
+    return () => clearInterval(id);
+  }, [finished]);
 
   const currentCard = queue[0] || null;
 
@@ -47,15 +57,15 @@ export default function WikiTriviaGame({ runId, wikiData, onComplete, onSkip }) 
         setAttemptsLeft(nextLeft);
         setFeedback({
           ok: false,
-          text: `Wrong slot! "${data.card.title}" happened in ${data.card.year} (-25 pts).`,
+          text: `Wrong slot! "${data.card.title}" happened in ${data.card.year} (-50 pts).`,
         });
       }
 
       if (nextLeft <= 0) {
-        setFinished({ won: false, score: 0 });
+        setFinished({ won: false, triviaScore: 0 });
       } else if (nextQueue.length === 0) {
-        const score = Math.max(0, 100 - nextWrong * 25);
-        setFinished({ won: true, score });
+        const triviaScore = Math.max(0, MAX_TRIVIA_SCORE - nextWrong * 50);
+        setFinished({ won: true, triviaScore });
       }
     } catch (err) {
       setFeedback({ ok: false, text: err.message });
@@ -64,14 +74,19 @@ export default function WikiTriviaGame({ runId, wikiData, onComplete, onSkip }) 
     }
   }
 
+  const triviaScore = finished ? finished.triviaScore : Math.max(0, MAX_TRIVIA_SCORE - wrongCount * 50);
+  const timerScore = Math.max(0, MAX_TIMER_SCORE - elapsed * 2);
+  const rawTotal = triviaScore + timerScore;
+  const normalizedGauntletScore = Math.round((rawTotal / 500) * 100);
+
   return (
     <div className="panel">
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, flexWrap: 'wrap', gap: 10 }}>
         <div>
           <span style={{ color: 'var(--accent)', fontSize: '0.82rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-            WikiTrivia • Chronological Comparison
+            WikiTrivia • {queue.length} Cards Left
           </span>
-          <h2 style={{ margin: '4px 0 0', fontSize: '1.45rem' }}>Place Events on the Timeline</h2>
+          <h2 style={{ margin: '4px 0 0', fontSize: '1.4rem' }}>Place Events on the Timeline</h2>
         </div>
         {!finished && (
           <button className="btn btn-skip" onClick={onSkip} type="button">
@@ -80,9 +95,12 @@ export default function WikiTriviaGame({ runId, wikiData, onComplete, onSkip }) 
         )}
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, fontSize: '0.9rem', color: 'var(--text-muted)' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, fontSize: '0.86rem', color: 'var(--text-muted)', flexWrap: 'wrap', gap: 10 }}>
         <span>Lives: <strong style={{ color: attemptsLeft <= 1 ? '#f87171' : '#4ade80' }}>{attemptsLeft} / 4</strong></span>
-        <span>Cards left: <strong>{queue.length}</strong> • Wrong placement: <strong>-25 pts</strong></span>
+        <div style={{ display: 'flex', gap: 14 }}>
+          <span>Trivia (-50/err): <strong style={{ color: 'var(--text)' }}>{triviaScore} / 300</strong></span>
+          <span>Timer (-2/s): <strong style={{ color: timerScore < 80 ? '#fb923c' : '#4ade80' }}>{timerScore} / 200</strong></span>
+        </div>
       </div>
 
       {currentCard && !finished && (
@@ -163,14 +181,18 @@ export default function WikiTriviaGame({ runId, wikiData, onComplete, onSkip }) 
                 <History size={18} /> {finished.won ? 'Timeline Completed!' : 'Out of Lives!'}
               </div>
               <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: 4 }}>
-                Wrong placements: {wrongCount} (-{wrongCount * 25} pts)
+                WikiTrivia Total: <strong>{triviaScore}</strong> (Trivia) + <strong>{timerScore}</strong> (Timer) ={' '}
+                <strong style={{ color: '#4ade80' }}>{rawTotal} / 500</strong>
               </div>
             </div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, fontFamily: 'var(--font-mono)', color: '#4ade80' }}>
-              +{finished.score} / 100
+            <div style={{ textAlign: 'right' }}>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Gauntlet</div>
+              <div style={{ fontSize: '1.6rem', fontWeight: 800, fontFamily: 'var(--font-mono)', color: '#4ade80' }}>
+                +{normalizedGauntletScore} / 100
+              </div>
             </div>
           </div>
-          <button className="btn btn-primary" style={{ width: '100%', marginTop: 14 }} onClick={() => onComplete(finished.score)}>
+          <button className="btn btn-primary" style={{ width: '100%', marginTop: 14 }} onClick={() => onComplete(normalizedGauntletScore)}>
             <CheckCircle2 size={18} /> Continue to Next Trivia
           </button>
         </div>

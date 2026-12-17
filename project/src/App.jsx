@@ -72,7 +72,8 @@ export default function App() {
   const tension = getTensionStage(gameSeconds);
 
   function recordAndAdvance(earned, skipped = false) {
-    const timePenalty = skipped ? 0 : gameSeconds * currentMeta.timeRate;
+    // Each game represents 100 pts of the 500 starting time-pool; skipping forfeits that 100-pt share.
+    const timePenalty = skipped ? 100 : gameSeconds * currentMeta.timeRate;
     const rank = computeGameRank(earned, skipped);
     const entry = {
       gameId: currentGameId,
@@ -123,7 +124,7 @@ export default function App() {
               {tension === 'critical' ? <ShieldAlert size={18} /> : tension === 'urgent' ? <Flame size={18} /> : <Timer size={18} />}
               <span>{formatTime(gameSeconds)}</span>
               <span style={{ fontSize: '0.72rem', opacity: 0.85 }}>
-                (-{currentMeta?.timeRate}/s)
+                {currentMeta?.timeRate ? `(-${currentMeta.timeRate}/s)` : '(200-pt pool)'}
               </span>
             </div>
 

@@ -78,7 +78,7 @@ export default function SummaryView({ results, totalScore, totalTimeSec, totalRa
                 <span className={`rank-badge ${getRankColorClass(r.rank)}`}>{r.rank}</span>
               </div>
               <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
-                {r.skipped ? 'Skipped (0 pts)' : `+${r.earned} pts • ${formatTime(r.timeSec)} (-${r.timePenalty}t)`}
+                {r.skipped ? 'Skipped (-100 base)' : `+${r.earned} pts • ${formatTime(r.timeSec)} (-${r.timePenalty}t)`}
               </div>
             </div>
           ))}

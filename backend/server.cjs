@@ -12,10 +12,13 @@ app.use(express.json());
 
 const DATA_DIR = path.join(__dirname, 'data');
 
-const loadJson = (filename) =>
-  JSON.parse(fs.readFileSync(path.join(DATA_DIR, filename), 'utf8'));
+const loadJson = (filename, fallback = null) => {
+  const filePath = path.join(DATA_DIR, filename);
+  if (!fs.existsSync(filePath) && fallback !== null) return fallback;
+  return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+};
 
-let wordleWords = loadJson('wordle_words.json');
+let wordleWords = loadJson('wordle_words.json', []);
 let wordleSet = new Set(wordleWords);
 const { fetchWordleWords } = require('./data/wordle_words.js');
 
@@ -74,9 +77,10 @@ const COMMON_TARGETS = [
 
 let wordleTargets = COMMON_TARGETS;
 
-let eralyEvents = loadJson('eraly_events.json');
+let eralyEvents = loadJson('eraly_events.json', []);
 const { fetchWikiEralyEvents } = require('./data/eraly_events.js');
-const wikiCases = loadJson('wikitrivia_cases.json');
+let wikiCases = loadJson('wikitrivia_cases.json', []);
+const { fetchWikiTriviaCases } = require('./data/wikitrivia_cases.js');
 const fallbackChessPuzzles = loadJson('chess_puzzles.json');
 const countries = loadJson('countries.json');
 const countryById = new Map(countries.map((c) => [c.id, c]));
@@ -327,7 +331,15 @@ app.get('/api/run/new', (_req, res) => {
   }
   const globleTarget = pickRandom(countries);
 
-  const wikiShuffled = shuffle(wikiCases).slice(0, 5);
+  const wikiShuffled = [];
+  const usedWikiYears = new Set();
+  for (const c of shuffle(wikiCases)) {
+    if (!usedWikiYears.has(c.year)) {
+      usedWikiYears.add(c.year);
+      wikiShuffled.push(c);
+      if (wikiShuffled.length >= 5) break;
+    }
+  }
   const wikiAnchor = wikiShuffled[0];
   const wikiQueue = wikiShuffled.slice(1);
 
@@ -641,6 +653,17 @@ app.listen(PORT, () => {
     })
     .catch((err) => {
       console.warn('Using cached eraly_events.json (Wikipedia fetch failed):', err.message);
+    });
+
+  fetchWikiTriviaCases({ sampleDays: 10, saveToFile: true })
+    .then((cases) => {
+      if (cases.length > 0) {
+        wikiCases = cases;
+        console.log(`Loaded ${cases.length} WikiTrivia cases from Wikipedia`);
+      }
+    })
+    .catch((err) => {
+      console.warn('Using cached wikitrivia_cases.json (Wikipedia fetch failed):', err.message);
     });
 
   fetchWordleWords({ saveToFile: true })

@@ -15,8 +15,9 @@ const DATA_DIR = path.join(__dirname, 'data');
 const loadJson = (filename) =>
   JSON.parse(fs.readFileSync(path.join(DATA_DIR, filename), 'utf8'));
 
-const wordleWords = loadJson('wordle_words.json');
-const wordleSet = new Set(wordleWords);
+let wordleWords = loadJson('wordle_words.json');
+let wordleSet = new Set(wordleWords);
+const { fetchWordleWords } = require('./data/wordle_words.js');
 
 // Curated recognizable 5-letter target words (all verified in wordleSet)
 const COMMON_TARGETS = [
@@ -71,7 +72,10 @@ const COMMON_TARGETS = [
   'WOUND', 'WRITE', 'WRONG', 'WROTE', 'YIELD', 'YOUNG', 'YOUTH'
 ].filter((w) => wordleSet.has(w));
 
-const eralyEvents = loadJson('eraly_events.json');
+let wordleTargets = COMMON_TARGETS;
+
+let eralyEvents = loadJson('eraly_events.json');
+const { fetchWikiEralyEvents } = require('./data/eraly_events.js');
 const wikiCases = loadJson('wikitrivia_cases.json');
 const fallbackChessPuzzles = loadJson('chess_puzzles.json');
 const countries = loadJson('countries.json');
@@ -311,7 +315,7 @@ app.get('/api/run/new', (_req, res) => {
   const gameOrder = shuffle(['eraly', 'wordle', 'chess', 'wikitrivia', 'globle']);
 
   const eralySelection = shuffle(eralyEvents).slice(0, 3);
-  const wordleTarget = pickRandom(COMMON_TARGETS);
+  const wordleTarget = pickRandom(wordleTargets);
   const chessPuzzles = [];
   const seenChessIds = new Set();
   while (chessPuzzles.length < 3) {
@@ -347,12 +351,10 @@ app.get('/api/run/new', (_req, res) => {
     runId,
     gameOrder,
     eraly: {
-      events: eralySelection.map(({ id, title, description, era, hint }) => ({
+      events: eralySelection.map(({ id, title, description }) => ({
         id,
         title,
         description,
-        era,
-        hint,
       })),
       timePerQuestionSec: 30,
       maxTimerScore: 200,
@@ -630,4 +632,27 @@ app.post('/api/leaderboard', (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`Daily Trivia backend running on http://localhost:${PORT}`);
+  fetchWikiEralyEvents({ sampleDays: 10, saveToFile: true })
+    .then((wikiEvents) => {
+      if (wikiEvents.length > 0) {
+        eralyEvents = wikiEvents;
+        console.log(`Loaded ${wikiEvents.length} Eraly events from Wikipedia`);
+      }
+    })
+    .catch((err) => {
+      console.warn('Using cached eraly_events.json (Wikipedia fetch failed):', err.message);
+    });
+
+  fetchWordleWords({ saveToFile: true })
+    .then(({ words, targets }) => {
+      if (words.length > 0) {
+        wordleWords = words;
+        wordleSet = new Set(words);
+        wordleTargets = targets.length > 0 ? targets : words;
+        console.log(`Loaded ${words.length} Wordle words (${wordleTargets.length} targets)`);
+      }
+    })
+    .catch((err) => {
+      console.warn('Using cached wordle_words.json:', err.message);
+    });
 });

@@ -128,12 +128,7 @@ export default function EralyGame({ runId, eventData, onComplete, onSkip }) {
       </div>
 
       <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 14, padding: 18, marginBottom: 18 }}>
-        <p style={{ margin: '0 0 10px', fontSize: '1.04rem', lineHeight: 1.55 }}>{currentEvent.description}</p>
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-          <span>Era: <strong style={{ color: 'var(--text)' }}>{currentEvent.era}</strong></span>
-          <span>•</span>
-          <span>Hint: <strong style={{ color: 'var(--accent)' }}>{currentEvent.hint}</strong></span>
-        </div>
+        <p style={{ margin: 0, fontSize: '1.04rem', lineHeight: 1.55 }}>{currentEvent.description}</p>
       </div>
 
       {!questionResult ? (

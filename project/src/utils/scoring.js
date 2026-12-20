@@ -12,7 +12,7 @@ export const GAME_META = {
   wordle: {
     id: 'wordle',
     name: 'Wordle',
-    subtitle: '5-Letter Word (10,500+)',
+    subtitle: '5-Letter Word (20,000+)',
     timeRate: 0, // Wordle has its own 200-pt timer pool (-1 pt/sec)
     maxAttempts: 6,
     penaltyLabel: '300→50 ქულა | 1s = -1 ქულა (200-დან)',

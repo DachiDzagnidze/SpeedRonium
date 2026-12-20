@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "chrono-trivia",
+  "main": "src/index.js",
+  // Set this to today's date when you create the file
+  "compatibility_date": "2026-12-09",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // The built frontend (npm run build inside /project creates project/dist)
+  "assets": {
+    "directory": "../project/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "chrono-trivia-db",
+      "database_id": "PASTE_THE_ID_FROM_wrangler_d1_create_HERE"
+    }
+  ]
+}

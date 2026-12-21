@@ -15,7 +15,8 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
   const [attemptsLeft, setAttemptsLeft] = useState(chessData.maxAttempts || 5);
   const [wrongMoves, setWrongMoves] = useState(0);
   const [statusMsg, setStatusMsg] = useState('');
-  const [finished, setFinished] = useState(null); // { won, score, solution }
+  const [submitting, setSubmitting] = useState(false);
+  const [finished, setFinished] = useState(null); // { won, score, solution, timeSec, timePenalty }
 
   const chess = useMemo(() => new Chess(chessData.fen), [chessData.fen]);
   const turn = chess.turn() === 'w' ? 'White' : 'Black';
@@ -27,40 +28,49 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
   }, [chess, selected, finished]);
 
   async function handleSquareClick(sq) {
-    if (finished) return;
+    if (finished || submitting) return;
 
     if (selected && legalTargets.has(sq)) {
       const from = selected;
       const to = sq;
       setSelected(null);
+      setSubmitting(true);
 
       try {
-        const usedAttempts = wrongMoves + 1;
+        // The server counts the attempts and calculates the score, so we only send the move.
         const res = await fetch('/api/chess/guess', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ runId, from, to, promotion: 'q', attempt: usedAttempts }),
+          body: JSON.stringify({ runId, from, to, promotion: 'q' }),
         });
         const data = await res.json();
 
-        if (data.correct) {
-          const score = Math.max(0, 100 - wrongMoves * 20);
-          setFinished({ won: true, score, solution: data.solution });
-          setStatusMsg('Checkmate found!');
+        if (!res.ok) {
+          setStatusMsg(data.error || 'Move failed');
+          return;
+        }
+
+        if (!data.correct) {
+          setWrongMoves((w) => w + 1);
+          setAttemptsLeft((n) => n - 1);
+        }
+
+        if (data.finished) {
+          setFinished({
+            won: data.correct,
+            score: data.score,
+            solution: data.solution,
+            timeSec: data.timeSec,
+            timePenalty: data.timePenalty,
+          });
+          setStatusMsg(data.correct ? 'Checkmate found!' : `Out of chances! Solution: ${data.solution}`);
         } else {
-          const nextWrong = wrongMoves + 1;
-          const nextLeft = attemptsLeft - 1;
-          setWrongMoves(nextWrong);
-          setAttemptsLeft(nextLeft);
-          if (nextLeft <= 0) {
-            setFinished({ won: false, score: 0, solution: data.solution });
-            setStatusMsg(`Out of chances! Solution: ${data.solution}`);
-          } else {
-            setStatusMsg(`Not checkmate! -20 pts penalty (${nextLeft} chances left)`);
-          }
+          setStatusMsg(`Not checkmate! -20 pts penalty (${attemptsLeft - 1} chances left)`);
         }
       } catch (err) {
         setStatusMsg(err.message);
+      } finally {
+        setSubmitting(false);
       }
       return;
     }
@@ -148,7 +158,7 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
               +{finished.score} / 100
             </div>
           </div>
-          <button className="btn btn-primary" style={{ width: '100%', marginTop: 14 }} onClick={() => onComplete(finished.score)}>
+          <button className="btn btn-primary" style={{ width: '100%', marginTop: 14 }} onClick={() => onComplete(finished)}>
             <CheckCircle2 size={18} /> Continue to Next Trivia
           </button>
         </div>

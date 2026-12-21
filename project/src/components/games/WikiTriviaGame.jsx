@@ -7,7 +7,7 @@ export default function WikiTriviaGame({ runId, wikiData, onComplete, onSkip }) 
   const [attemptsLeft, setAttemptsLeft] = useState(wikiData.maxAttempts || 4);
   const [wrongCount, setWrongCount] = useState(0);
   const [feedback, setFeedback] = useState(null);
-  const [finished, setFinished] = useState(null); // { won, score }
+  const [finished, setFinished] = useState(null); // { won, score, timeSec, timePenalty }
   const [submitting, setSubmitting] = useState(false);
 
   const currentCard = queue[0] || null;
@@ -17,15 +17,12 @@ export default function WikiTriviaGame({ runId, wikiData, onComplete, onSkip }) 
     setSubmitting(true);
     setFeedback(null);
     try {
+      // The server knows which card is next and what the timeline looks like,
+      // so we only send the chosen position.
       const res = await fetch('/api/wikitrivia/place', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          runId,
-          cardId: currentCard.id,
-          positionIndex,
-          timelineIds: timeline.map((c) => c.id),
-        }),
+        body: JSON.stringify({ runId, positionIndex }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Placement failed');
@@ -51,11 +48,14 @@ export default function WikiTriviaGame({ runId, wikiData, onComplete, onSkip }) 
         });
       }
 
-      if (nextLeft <= 0) {
-        setFinished({ won: false, score: 0 });
-      } else if (nextQueue.length === 0) {
-        const score = Math.max(0, 100 - nextWrong * 25);
-        setFinished({ won: true, score });
+      // The server decides when the game is over and what the score is.
+      if (data.finished) {
+        setFinished({
+          won: nextLeft > 0,
+          score: data.score,
+          timeSec: data.timeSec,
+          timePenalty: data.timePenalty,
+        });
       }
     } catch (err) {
       setFeedback({ ok: false, text: err.message });
@@ -170,7 +170,7 @@ export default function WikiTriviaGame({ runId, wikiData, onComplete, onSkip }) 
               +{finished.score} / 100
             </div>
           </div>
-          <button className="btn btn-primary" style={{ width: '100%', marginTop: 14 }} onClick={() => onComplete(finished.score)}>
+          <button className="btn btn-primary" style={{ width: '100%', marginTop: 14 }} onClick={() => onComplete(finished)}>
             <CheckCircle2 size={18} /> Continue to Next Trivia
           </button>
         </div>

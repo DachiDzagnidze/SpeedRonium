@@ -19,7 +19,7 @@ export default function GlobleGame({ runId, onComplete, onSkip }) {
   const [countries, setCountries] = useState([]);
   const [query, setQuery] = useState('');
   const [guesses, setGuesses] = useState([]); // [{ country, won, distanceKm, bearing, closeness }]
-  const [finished, setFinished] = useState(null); // { target, score }
+  const [finished, setFinished] = useState(null); // { target, score, timeSec, timePenalty }
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -75,10 +75,14 @@ export default function GlobleGame({ runId, onComplete, onSkip }) {
       setGuesses(nextGuesses);
       setQuery('');
 
-      if (data.won) {
-        const wrongCount = nextGuesses.length - 1;
-        const score = Math.max(0, 100 - wrongCount * 3);
-        setFinished({ target: data.country, score });
+      // The server decides when the game is over and what the score is.
+      if (data.finished) {
+        setFinished({
+          target: data.country,
+          score: data.score,
+          timeSec: data.timeSec,
+          timePenalty: data.timePenalty,
+        });
       }
     } finally {
       setSubmitting(false);
@@ -196,7 +200,7 @@ export default function GlobleGame({ runId, onComplete, onSkip }) {
               +{finished.score} / 100
             </div>
           </div>
-          <button className="btn btn-primary" style={{ width: '100%', marginTop: 14 }} onClick={() => onComplete(finished.score)}>
+          <button className="btn btn-primary" style={{ width: '100%', marginTop: 14 }} onClick={() => onComplete(finished)}>
             <CheckCircle2 size={18} /> Continue to Next Trivia
           </button>
         </div>

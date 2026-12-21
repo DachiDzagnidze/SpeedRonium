@@ -5,10 +5,11 @@ import LeaderboardPanel from './LeaderboardPanel';
 
 const REGIONS = ['Georgia', 'Europe', 'North America', 'Asia', 'South America', 'Africa', 'Oceania'];
 
-export default function SummaryView({ results, totalScore, totalTimeSec, totalRank, onPlayAgain }) {
+export default function SummaryView({ runId, results, totalScore, totalTimeSec, totalRank, onPlayAgain }) {
   const [playerName, setPlayerName] = useState('');
   const [region, setRegion] = useState('Georgia');
   const [submittedPos, setSubmittedPos] = useState(null);
+  const [savedEntry, setSavedEntry] = useState(null); // what the server actually saved
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [refreshKey, setRefreshKey] = useState(0);
@@ -19,23 +20,20 @@ export default function SummaryView({ results, totalScore, totalTimeSec, totalRa
     setSubmitting(true);
     setError('');
     try {
-      const gamesMap = {};
-      for (const r of results) gamesMap[r.gameId] = r.rank;
-
+      // We only send WHO is submitting. The server already knows the score and time of this run.
       const res = await fetch('/api/leaderboard', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          runId,
           playerName: playerName.trim(),
           region,
-          totalScore,
-          totalTimeSec,
-          games: gamesMap,
         }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to save');
       setSubmittedPos(data.position);
+      setSavedEntry(data.entry);
       setRefreshKey((k) => k + 1);
     } catch (err) {
       setError(err.message);
@@ -116,6 +114,11 @@ export default function SummaryView({ results, totalScore, totalTimeSec, totalRa
         ) : (
           <div style={{ padding: '12px 16px', borderRadius: 12, background: 'rgba(34, 197, 94, 0.14)', border: '1px solid rgba(34, 197, 94, 0.4)', color: '#4ade80', fontWeight: 700 }}>
             Saved! You are currently Global Rank N{submittedPos}!
+            {savedEntry && savedEntry.totalScore !== totalScore && (
+              <div style={{ fontSize: '0.85rem', fontWeight: 600, marginTop: 4 }}>
+                Verified score: {savedEntry.totalScore} • {formatTime(savedEntry.totalTimeSec)}
+              </div>
+            )}
           </div>
         )}
         {error && <p style={{ color: 'var(--red)', marginTop: 8 }}>{error}</p>}

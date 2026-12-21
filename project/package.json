@@ -13,6 +13,7 @@
     "chess.js": "^1.4.0",
     "d3-geo": "^3.1.2",
     "lucide-react": "^1.93.0",
+    "obscenity": "^0.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "topojson-client": "^3.1.0",

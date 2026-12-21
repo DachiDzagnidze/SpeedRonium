@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Flame, Play, ShieldAlert, Timer, Zap } from 'lucide-react';
 import {
   BASE_SCORE,
@@ -21,13 +21,14 @@ export default function App() {
   const [phase, setPhase] = useState('home'); // 'home' | 'playing' | 'summary'
   const [runData, setRunData] = useState(null);
   const [currentIdx, setCurrentIdx] = useState(0);
-  const [results, setResults] = useState([]); // [{ gameId, earned, timeSec, timePenalty, netScore, rank, skipped }]
+  const [results, setResults] = useState([]); // [{ gameId, earned, timeSec, timePenalty, rank, skipped }]
   const [gameSeconds, setGameSeconds] = useState(0);
   const [totalSeconds, setTotalSeconds] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const advancingRef = useRef(false); // stops double-clicks from sending two "next" requests
 
-  // Active stopwatch during gameplay
+  // Active stopwatch during gameplay (display only, the SERVER keeps the real clock)
   useEffect(() => {
     if (phase !== 'playing') return;
     const id = setInterval(() => {
@@ -60,7 +61,7 @@ export default function App() {
   const currentGameId = runData?.gameOrder?.[currentIdx] || null;
   const currentMeta = currentGameId ? GAME_META[currentGameId] : null;
 
-  // Live score calculation
+  // Live score (an estimate for the HUD; the final score is calculated by the server)
   const completedEarned = results.reduce((sum, r) => sum + r.earned, 0);
   const completedTimePenalty = results.reduce((sum, r) => sum + r.timePenalty, 0);
   const activeTimePenalty = currentMeta ? gameSeconds * currentMeta.timeRate : 0;
@@ -71,25 +72,44 @@ export default function App() {
   const liveRank = computeTotalRank(liveScore);
   const tension = getTensionStage(gameSeconds);
 
-  function recordAndAdvance(earned, skipped = false) {
-    const timePenalty = skipped ? 0 : gameSeconds * currentMeta.timeRate;
-    const rank = computeGameRank(earned, skipped);
-    const entry = {
-      gameId: currentGameId,
-      earned: skipped ? 0 : earned,
-      timeSec: gameSeconds,
-      timePenalty,
-      rank,
-      skipped,
-    };
-    const nextResults = [...results, entry];
-    setResults(nextResults);
-    setGameSeconds(0);
+  // Called when a game ends.
+  //  - finished game: `result` is what the server sent back ({ score, timeSec, timePenalty, ... })
+  //  - skipped game:  `result` is null and skipped is true
+  // We tell the server first (it starts the next game's clock), then update the screen.
+  async function recordAndAdvance(result, skipped = false) {
+    if (advancingRef.current) return;
+    advancingRef.current = true;
+    setError('');
+    try {
+      const res = await fetch(skipped ? '/api/run/skip' : '/api/run/next', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ runId: runData.runId }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Could not move to the next game');
 
-    if (currentIdx + 1 >= runData.gameOrder.length) {
-      setPhase('summary');
-    } else {
-      setCurrentIdx((i) => i + 1);
+      const earned = skipped ? 0 : result.score;
+      const entry = {
+        gameId: currentGameId,
+        earned,
+        timeSec: skipped ? gameSeconds : result.timeSec,
+        timePenalty: skipped ? 0 : result.timePenalty,
+        rank: computeGameRank(earned, skipped),
+        skipped,
+      };
+      setResults([...results, entry]);
+      setGameSeconds(0);
+
+      if (currentIdx + 1 >= runData.gameOrder.length) {
+        setPhase('summary');
+      } else {
+        setCurrentIdx((i) => i + 1);
+      }
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      advancingRef.current = false;
     }
   }
 
@@ -191,43 +211,45 @@ export default function App() {
             })}
           </div>
 
+          {error && <p style={{ color: 'var(--red)', margin: '0 0 12px' }}>{error}</p>}
+
           {currentGameId === 'eraly' && (
             <EralyGame
               runId={runData.runId}
               eventData={runData.eraly}
-              onComplete={(score) => recordAndAdvance(score, false)}
-              onSkip={() => recordAndAdvance(0, true)}
+              onComplete={(result) => recordAndAdvance(result, false)}
+              onSkip={() => recordAndAdvance(null, true)}
             />
           )}
           {currentGameId === 'wordle' && (
             <WordleGame
               runId={runData.runId}
               wordleData={runData.wordle}
-              onComplete={(score) => recordAndAdvance(score, false)}
-              onSkip={() => recordAndAdvance(0, true)}
+              onComplete={(result) => recordAndAdvance(result, false)}
+              onSkip={() => recordAndAdvance(null, true)}
             />
           )}
           {currentGameId === 'chess' && (
             <ChessGame
               runId={runData.runId}
               chessData={runData.chess}
-              onComplete={(score) => recordAndAdvance(score, false)}
-              onSkip={() => recordAndAdvance(0, true)}
+              onComplete={(result) => recordAndAdvance(result, false)}
+              onSkip={() => recordAndAdvance(null, true)}
             />
           )}
           {currentGameId === 'wikitrivia' && (
             <WikiTriviaGame
               runId={runData.runId}
               wikiData={runData.wikitrivia}
-              onComplete={(score) => recordAndAdvance(score, false)}
-              onSkip={() => recordAndAdvance(0, true)}
+              onComplete={(result) => recordAndAdvance(result, false)}
+              onSkip={() => recordAndAdvance(null, true)}
             />
           )}
           {currentGameId === 'globle' && (
             <GlobleGame
               runId={runData.runId}
-              onComplete={(score) => recordAndAdvance(score, false)}
-              onSkip={() => recordAndAdvance(0, true)}
+              onComplete={(result) => recordAndAdvance(result, false)}
+              onSkip={() => recordAndAdvance(null, true)}
             />
           )}
         </div>
@@ -236,9 +258,10 @@ export default function App() {
       {/* Summary Screen */}
       {phase === 'summary' && (
         <SummaryView
+          runId={runData.runId}
           results={results}
           totalScore={finalTotalScore}
-          totalTimeSec={totalSeconds}
+          totalTimeSec={results.reduce((s, r) => s + r.timeSec, 0)}
           totalRank={finalTotalRank}
           onPlayAgain={startNewRun}
         />

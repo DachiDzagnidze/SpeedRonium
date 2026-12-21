@@ -10,6 +10,7 @@ import { env } from 'cloudflare:workers';
 import { httpServerHandler } from 'cloudflare:node';
 import express from 'express';
 import { Chess } from 'chess.js';
+import { RegExpMatcher, englishDataset, englishRecommendedTransformers } from 'obscenity';
 
 import wordleWords from '../data/wordle_words.json';
 import commonTargets from '../data/common_targets.json';
@@ -116,6 +117,35 @@ function getBearing(lat1, lon1, lat2, lon2) {
   const brng = (toDeg(Math.atan2(y, x)) + 360) % 360;
   const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
   return dirs[Math.round(brng / 45) % 8];
+}
+
+
+// ---------------------------------------------------------------------------
+// Nickname rules. The leaderboard is public, so the SERVER checks every name.
+// ---------------------------------------------------------------------------
+const profanityMatcher = new RegExpMatcher({ ...englishDataset.build(), ...englishRecommendedTransformers });
+
+// Add words from other languages here (for example Georgian). Lowercase, no spaces.
+// A name is rejected if it CONTAINS any of these.
+const EXTRA_BLOCKED_WORDS = [];
+
+function validateNickname(raw) {
+  const name = String(raw ?? '').normalize('NFC').trim().replace(/\s+/g, ' ');
+  const length = [...name].length; // counts real characters, not bytes
+  if (length < 2 || length > 24) throw httpError(400, 'Nickname must be 2 to 24 characters');
+  // letters (any language), numbers, spaces and _ . - '
+  if (!/^[\p{L}\p{N}][\p{L}\p{N} _.'-]*$/u.test(name)) {
+    throw httpError(400, "Nickname can only use letters, numbers, spaces and _ . - '");
+  }
+  if (/https?|www\.|\.(com|net|org|io|ge|ru|me)\b/i.test(name)) {
+    throw httpError(400, 'Nicknames cannot contain links');
+  }
+  const squashed = name.toLowerCase().replace(/[\s_.'-]/g, '');
+  // also check with spaces and punctuation removed, so 'f u c k' and 'f_u_c_k' are caught
+  if (profanityMatcher.hasMatch(name) || profanityMatcher.hasMatch(squashed) || EXTRA_BLOCKED_WORDS.some((w) => squashed.includes(w))) {
+    throw httpError(400, "That nickname isn't allowed");
+  }
+  return name;
 }
 
 // ---------------------------------------------------------------------------
@@ -483,8 +513,7 @@ app.post('/api/leaderboard', async (req, res) => {
   const run = await loadRun(req.body.runId);
   const { state } = run;
 
-  const name = String(req.body.playerName || '').trim().slice(0, 24);
-  if (!name) throw httpError(400, 'Player name is required');
+  const name = validateNickname(req.body.playerName); // rejected names do NOT use up the run
   const region = REGIONS.includes(req.body.region) ? req.body.region : 'Georgia';
 
   if (run.submitted) throw httpError(409, 'This run was already submitted');

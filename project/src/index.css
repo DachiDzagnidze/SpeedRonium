@@ -333,7 +333,8 @@ body {
 /* Chessboard */
 .chess-board {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
   width: min(440px, 92vw);
   aspect-ratio: 1;
   border-radius: 12px;

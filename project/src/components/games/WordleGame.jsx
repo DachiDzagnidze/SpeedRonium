@@ -12,7 +12,7 @@ export default function WordleGame({ runId, wordleData, onComplete, onSkip }) {
   const [current, setCurrent] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const [finished, setFinished] = useState(null); // { won, target, score }
+  const [finished, setFinished] = useState(null); // { won, target, score, timeSec, timePenalty }
 
   const keyStates = {};
   const priority = { correct: 3, present: 2, absent: 1 };
@@ -34,11 +34,11 @@ export default function WordleGame({ runId, wordleData, onComplete, onSkip }) {
     setSubmitting(true);
     setError('');
     try {
-      const attemptNum = guesses.length + 1;
+      // The server counts the attempts itself, so we only send the word.
       const res = await fetch('/api/wordle/guess', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ runId, guess: current, attempt: attemptNum }),
+        body: JSON.stringify({ runId, guess: current }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -51,12 +51,15 @@ export default function WordleGame({ runId, wordleData, onComplete, onSkip }) {
       setGuesses(nextGuesses);
       setCurrent('');
 
-      if (data.won) {
-        // 1st try = 100, each wrong attempt = -15
-        const score = Math.max(0, 100 - (nextGuesses.length - 1) * 15);
-        setFinished({ won: true, target: data.target, score });
-      } else if (nextGuesses.length >= 6) {
-        setFinished({ won: false, target: data.target, score: 0 });
+      // The server decides when the game is over and what the score is.
+      if (data.finished) {
+        setFinished({
+          won: data.won,
+          target: data.target,
+          score: data.score,
+          timeSec: data.timeSec,
+          timePenalty: data.timePenalty,
+        });
       }
     } catch (err) {
       setError(err.message);
@@ -173,7 +176,7 @@ export default function WordleGame({ runId, wordleData, onComplete, onSkip }) {
               +{finished.score} / 100
             </div>
           </div>
-          <button className="btn btn-primary" style={{ width: '100%', marginTop: 14 }} onClick={() => onComplete(finished.score)}>
+          <button className="btn btn-primary" style={{ width: '100%', marginTop: 14 }} onClick={() => onComplete(finished)}>
             <CheckCircle2 size={18} /> Continue to Next Trivia
           </button>
         </div>

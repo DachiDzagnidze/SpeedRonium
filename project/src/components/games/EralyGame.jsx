@@ -113,7 +113,7 @@ export default function EralyGame({ runId, eventData, onComplete, onSkip }) {
           <button
             className="btn btn-primary"
             style={{ width: '100%', marginTop: 16 }}
-            onClick={() => onComplete(result.score)}
+            onClick={() => onComplete(result)}
           >
             <CheckCircle2 size={18} /> Continue to Next Trivia
           </button>

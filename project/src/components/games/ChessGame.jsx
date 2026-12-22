@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Chess } from 'chess.js';
 import { SkipForward, CheckCircle2, Crown } from 'lucide-react';
 import ChessPiece from './ChessPiece';
@@ -9,10 +9,12 @@ const RANKS = ['8', '7', '6', '5', '4', '3', '2', '1'];
 const RATING_ORDER = [
   'brilliant',
   'great',
+  'tricky',
   'best',
   'excellent',
   'good',
-  'inconsistency',
+  'miss',
+  'inaccuracy',
   'mistake',
   'blunder',
 ];
@@ -20,10 +22,12 @@ const RATING_ORDER = [
 const RATING_STYLE = {
   brilliant: { label: 'Brilliant', symbol: '!!', color: '#22d3ee', bg: 'rgba(34, 211, 238, 0.16)' },
   great: { label: 'Great', symbol: '!', color: '#3b82f6', bg: 'rgba(59, 130, 246, 0.16)' },
+  tricky: { label: 'Tricky', symbol: '!?', color: '#a855f7', bg: 'rgba(168, 85, 247, 0.16)' },
   best: { label: 'Best Move', symbol: '★', color: '#81b64c', bg: 'rgba(129, 182, 76, 0.16)' },
   excellent: { label: 'Excellent', symbol: '✓', color: '#96bc4b', bg: 'rgba(150, 188, 75, 0.16)' },
   good: { label: 'Good', symbol: '○', color: '#95b776', bg: 'rgba(149, 183, 118, 0.14)' },
-  inconsistency: { label: 'Inconsistency', symbol: '?!', color: '#f7c045', bg: 'rgba(247, 192, 69, 0.16)' },
+  miss: { label: 'Miss', symbol: '×', color: '#ff7769', bg: 'rgba(255, 119, 105, 0.16)' },
+  inaccuracy: { label: 'Inaccuracy', symbol: '?!', color: '#f7c045', bg: 'rgba(247, 192, 69, 0.16)' },
   mistake: { label: 'Mistake', symbol: '?', color: '#e58f2a', bg: 'rgba(229, 143, 42, 0.16)' },
   blunder: { label: 'Blunder', symbol: '??', color: '#ca3431', bg: 'rgba(202, 52, 49, 0.18)' },
 };
@@ -64,6 +68,7 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
   const [attemptsLeft, setAttemptsLeft] = useState(chessData.maxAttempts || 5);
   const [wrongMoves, setWrongMoves] = useState(0);
   const [step, setStep] = useState(0);
+  const [submitting, setSubmitting] = useState(false);
   const [waitingOpponent, setWaitingOpponent] = useState(false);
   const [boardShake, setBoardShake] = useState(false);
   const [wrongSquare, setWrongSquare] = useState(null);
@@ -73,6 +78,48 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
   const [evalInfo, setEvalInfo] = useState(null); // { display, winProbWhite }
   const [puzzleReview, setPuzzleReview] = useState(null); // { accuracy, counts, moves }
   const [finished, setFinished] = useState(null); // { won, score, solution }
+
+  const timersRef = useRef([]);
+  const wrongRewindRef = useRef(null); // { timerId, prevFen, prevLastMove, prevEvalInfo }
+
+  function clearAllTimers() {
+    for (const id of timersRef.current) clearTimeout(id);
+    timersRef.current = [];
+    if (wrongRewindRef.current?.timerId) {
+      clearTimeout(wrongRewindRef.current.timerId);
+    }
+    wrongRewindRef.current = null;
+  }
+
+  function scheduleTimeout(fn, ms) {
+    const id = setTimeout(() => {
+      timersRef.current = timersRef.current.filter((t) => t !== id);
+      fn();
+    }, ms);
+    timersRef.current.push(id);
+    return id;
+  }
+
+  function applyPendingRewind() {
+    const pending = wrongRewindRef.current;
+    if (!pending) return null;
+    if (pending.timerId) {
+      clearTimeout(pending.timerId);
+      timersRef.current = timersRef.current.filter((t) => t !== pending.timerId);
+    }
+    wrongRewindRef.current = null;
+    setCurrentFen(pending.prevFen);
+    setLastMove(pending.prevLastMove);
+    setEvalInfo(pending.prevEvalInfo);
+    setMoveBadge(null);
+    setWrongSquare(null);
+    setBoardShake(false);
+    return pending.prevFen;
+  }
+
+  useEffect(() => {
+    return () => clearAllTimers();
+  }, []);
 
   const chess = useMemo(() => new Chess(currentFen), [currentFen]);
   const playerColor = useMemo(() => new Chess(initialFen).turn(), [initialFen]);
@@ -86,6 +133,7 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
   function handleNextPuzzle() {
     const nextIdx = puzzleIdx + 1;
     if (nextIdx >= puzzles.length) return;
+    clearAllTimers();
     const nextPuz = puzzles[nextIdx];
     const nextFen = buildInitialFen(nextPuz.fen, nextPuz.setupMove);
     setPuzzleIdx(nextIdx);
@@ -95,6 +143,7 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
     setAttemptsLeft(chessData.maxAttempts || 5);
     setWrongMoves(0);
     setStep(0);
+    setSubmitting(false);
     setWaitingOpponent(false);
     setBoardShake(false);
     setWrongSquare(null);
@@ -107,25 +156,80 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
   }
 
   const legalTargets = useMemo(() => {
-    if (!selected || finished || waitingOpponent) return new Set();
+    if (!selected || finished || waitingOpponent || submitting) return new Set();
     const moves = chess.moves({ square: selected, verbose: true });
     return new Set(moves.map((m) => m.to));
-  }, [chess, selected, finished, waitingOpponent]);
+  }, [chess, selected, finished, waitingOpponent, submitting]);
 
   async function handleSquareClick(sq) {
-    if (finished || waitingOpponent) return;
+    if (finished || waitingOpponent || submitting) return;
+
+    // If a wrong move is temporarily displayed, clicking any square snaps back
+    // immediately so speedrunners don't have to wait for the rewind timer.
+    let activeFen = currentFen;
+    let activeBoard = chess;
+    if (wrongRewindRef.current) {
+      const rewoundFen = applyPendingRewind();
+      if (rewoundFen) {
+        activeFen = rewoundFen;
+        activeBoard = new Chess(rewoundFen);
+      }
+      const clickedPiece = activeBoard.get(sq);
+      if (clickedPiece && clickedPiece.color === playerColor && activeBoard.turn() === playerColor) {
+        setSelected(sq);
+      } else {
+        setSelected(null);
+      }
+      return;
+    }
 
     if (selected && legalTargets.has(sq)) {
       const from = selected;
       const to = sq;
+      const prevFen = activeFen;
+      const prevLastMove = lastMove;
+      const prevEvalInfo = evalInfo;
+      const movingPiece = activeBoard.get(from);
+      const isPromotion =
+        movingPiece?.type === 'p' && (to[1] === '8' || to[1] === '1');
+      const moveOpts = isPromotion ? { from, to, promotion: 'q' } : { from, to };
+
+      // Move the piece optimistically so it immediately follows the clicked square
+      const nextBoard = new Chess(prevFen);
+      let appliedMove = null;
+      try {
+        appliedMove = nextBoard.move(moveOpts);
+      } catch {
+        appliedMove = null;
+      }
+      if (!appliedMove) {
+        setSelected(null);
+        return;
+      }
+
+      const afterPlayerFen = nextBoard.fen();
       setSelected(null);
+      setSubmitting(true);
+      setMoveBadge(null);
+      setWrongSquare(null);
+      setBoardShake(false);
+      setCurrentFen(afterPlayerFen);
+      setLastMove({ from, to });
 
       try {
         const usedAttempts = wrongMoves + 1;
         const res = await fetch('/api/chess/guess', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ runId, from, to, promotion: 'q', attempt: usedAttempts, step, puzzleIndex: puzzleIdx }),
+          body: JSON.stringify({
+            runId,
+            from,
+            to,
+            promotion: isPromotion ? 'q' : undefined,
+            attempt: usedAttempts,
+            step,
+            puzzleIndex: puzzleIdx,
+          }),
         });
         const data = await res.json();
         if (!res.ok) {
@@ -149,12 +253,7 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
         }
 
         if (data.correct) {
-          const nextBoard = new Chess(currentFen);
-          nextBoard.move({ from, to, promotion: 'q' });
-          const afterPlayerFen = nextBoard.fen();
-          setCurrentFen(afterPlayerFen);
-          setLastMove({ from, to });
-
+          setSubmitting(false);
           if (data.completed) {
             const score = Math.max(0, 100 - wrongMoves * 20);
             setPuzzleScores((prev) => [...prev, score]);
@@ -164,7 +263,7 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
             setStep(data.nextStep);
             setWaitingOpponent(true);
             setStatusMsg('Good move! Opponent responding...');
-            setTimeout(() => {
+            scheduleTimeout(() => {
               const replyBoard = new Chess(afterPlayerFen);
               if (data.opponentMove && data.opponentMove.length >= 4) {
                 replyBoard.move({
@@ -173,6 +272,8 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
                   promotion: data.opponentMove[4] || undefined,
                 });
                 setLastMove(parseUciSquares(data.opponentMove));
+                // Clear player's badge so it doesn't linger on an old/captured square
+                setMoveBadge(null);
               }
               setCurrentFen(replyBoard.fen());
               setWaitingOpponent(false);
@@ -186,27 +287,50 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
           setAttemptsLeft(nextLeft);
           setWrongSquare(to);
           setBoardShake(true);
-          setTimeout(() => {
+          setSubmitting(false);
+
+          scheduleTimeout(() => {
             setBoardShake(false);
             setWrongSquare(null);
           }, 420);
+
           if (nextLeft <= 0) {
             const solText = Array.isArray(data.solution) ? data.solution.join(' ') : data.solution;
             setPuzzleScores((prev) => [...prev, 0]);
             setFinished({ won: false, score: 0, solution: solText });
             setStatusMsg(`Out of chances! Solution: ${solText}`);
           } else {
-            setStatusMsg(`Incorrect move! -20 pts penalty (${nextLeft} chances left)`);
+            setStatusMsg(`Incorrect move! -20 pts penalty (${nextLeft} chances left) — click to retry`);
+            const timerId = scheduleTimeout(() => {
+              if (wrongRewindRef.current?.timerId !== timerId) return;
+              wrongRewindRef.current = null;
+              setCurrentFen(prevFen);
+              setLastMove(prevLastMove);
+              setEvalInfo(prevEvalInfo);
+              setMoveBadge(null);
+            }, 950);
+            wrongRewindRef.current = {
+              timerId,
+              prevFen,
+              prevLastMove,
+              prevEvalInfo,
+            };
           }
         }
       } catch (err) {
+        // Roll back the optimistic move if the request failed
+        setCurrentFen(prevFen);
+        setLastMove(prevLastMove);
+        setEvalInfo(prevEvalInfo);
+        setMoveBadge(null);
+        setSubmitting(false);
         setStatusMsg(err.message);
       }
       return;
     }
 
-    const piece = chess.get(sq);
-    if (piece && piece.color === playerColor && chess.turn() === playerColor) {
+    const piece = activeBoard.get(sq);
+    if (piece && piece.color === playerColor && activeBoard.turn() === playerColor) {
       setSelected(sq === selected ? null : sq);
     } else {
       setSelected(null);
@@ -276,7 +400,7 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
               const isLegal = legalTargets.has(sq);
               const isLastMove = lastMove && (lastMove.from === sq || lastMove.to === sq);
               const isCheckedKing = isInCheck && piece?.type === 'k' && piece?.color === checkedTurn;
-              const isOwnPiece = piece && piece.color === playerColor && !finished && !waitingOpponent;
+              const isOwnPiece = piece && piece.color === playerColor && !finished && !waitingOpponent && !submitting;
               const showRankCoord = fIdx === 0;
               const showFileCoord = rIdx === 7;
               const badge = moveBadge && moveBadge.square === sq ? moveBadge : null;

@@ -26,6 +26,13 @@ const RATING_META = {
     color: '#3b82f6',
     bg: 'rgba(59, 130, 246, 0.16)',
   },
+  tricky: {
+    rating: 'tricky',
+    label: 'Tricky',
+    symbol: '!?',
+    color: '#a855f7',
+    bg: 'rgba(168, 85, 247, 0.16)',
+  },
   best: {
     rating: 'best',
     label: 'Best Move',
@@ -47,9 +54,16 @@ const RATING_META = {
     color: '#95b776',
     bg: 'rgba(149, 183, 118, 0.14)',
   },
-  inconsistency: {
-    rating: 'inconsistency',
-    label: 'Inconsistency',
+  miss: {
+    rating: 'miss',
+    label: 'Miss',
+    symbol: '×',
+    color: '#ff7769',
+    bg: 'rgba(255, 119, 105, 0.16)',
+  },
+  inaccuracy: {
+    rating: 'inaccuracy',
+    label: 'Inaccuracy',
     symbol: '?!',
     color: '#f7c045',
     bg: 'rgba(247, 192, 69, 0.16)',
@@ -455,6 +469,7 @@ function classifyMove({
   playedMatchesBest,
   matchesExpected,
   isSacrifice,
+  isCheck,
   isCheckmate,
   bestEval,
   afterEval,
@@ -468,15 +483,18 @@ function classifyMove({
   const afterIsMateForMover = afterEval.type === 'mate' && afterEval.value >= 0;
   const afterIsMateForOpp = afterEval.type === 'mate' && afterEval.value < 0;
   const bestIsMateForOpp = bestEval.type === 'mate' && bestEval.value < 0;
+  const missedMateIn1 = bestIsMateForMover && bestEval.value === 1 && !isCheckmate;
 
   const isTopMove =
-    isCheckmate || playedMatchesBest || (winProbLoss <= 2.0 && cpLoss <= 15);
+    !missedMateIn1 &&
+    (isCheckmate || playedMatchesBest || (winProbLoss <= 2.0 && cpLoss <= 15));
 
   const bestWinProb = cpToWinProb(bestEval.type, bestEval.value);
-  const afterWinProb = cpToWinProb(afterEval.type, afterEval.value);
+  const afterWinProb = isCheckmate ? 100 : cpToWinProb(afterEval.type, afterEval.value);
 
-  // 1. Brilliant (!!): Top move with a real material sacrifice that isn't trivially winning otherwise
+  // 1. Brilliant (!!): Top move with a real material sacrifice
   if (
+    !missedMateIn1 &&
     isSacrifice &&
     (isTopMove || (winProbLoss <= 2.5 && cpLoss <= 20)) &&
     (isCheckmate ||
@@ -494,7 +512,7 @@ function classifyMove({
     return { ...RATING_META.brilliant, explanation: reason };
   }
 
-  // 2. Great (!): Only good move (large gap between PV1 and PV2)
+  // 2. Great (!): Only strong move (large gap between PV1 and PV2)
   const pv2MissesMate =
     bestIsMateForMover && (!pv2Eval || pv2Eval.type !== 'mate' || pv2Eval.value <= 0);
   if (
@@ -510,13 +528,29 @@ function classifyMove({
     return { ...RATING_META.great, explanation: reason };
   }
 
-  // 3. Best Move (★)
+  // 3. Tricky (!?): Sharp, forcing top move posing tough tactical problems
   if (
-    isCheckmate ||
-    playedMatchesBest ||
-    winProbLoss <= 1.0 ||
-    cpLoss <= 10 ||
-    (matchesExpected && winProbLoss <= 2.5)
+    !missedMateIn1 &&
+    !isCheckmate &&
+    (isTopMove || (winProbLoss <= 2.5 && cpLoss <= 25)) &&
+    (isCheck ||
+      isSacrifice ||
+      (pv2Eval && (secondGapWinProb >= 8 || secondGapCp >= 100)))
+  ) {
+    const reason = isCheck
+      ? 'Sharp check that keeps maximum pressure!'
+      : 'Tricky move — asks tough tactical questions.';
+    return { ...RATING_META.tricky, explanation: reason };
+  }
+
+  // 4. Best Move (★)
+  if (
+    !missedMateIn1 &&
+    (isCheckmate ||
+      playedMatchesBest ||
+      winProbLoss <= 1.0 ||
+      cpLoss <= 10 ||
+      (matchesExpected && winProbLoss <= 2.5))
   ) {
     const reason = isCheckmate
       ? 'Checkmate!'
@@ -534,27 +568,47 @@ function classifyMove({
     };
   }
 
-  // Missing a forced mate drops at least to Inconsistency (or worse depending on eval)
+  // 7. Miss (×): Missed immediate mate in 1, forced mate, or a unique winning tactical shot
+  if (missedMateIn1) {
+    if (afterIsMateForMover) {
+      return {
+        ...RATING_META.miss,
+        explanation: 'Missed immediate checkmate in 1 — still mates next move.',
+      };
+    }
+    if (afterWinProb < 45) {
+      return {
+        ...RATING_META.blunder,
+        explanation: 'Missed mate in 1 and lost the advantage.',
+      };
+    }
+    return {
+      ...RATING_META.miss,
+      explanation: 'Missed immediate checkmate in 1!',
+    };
+  }
+
   if (bestIsMateForMover && !afterIsMateForMover) {
-    if (afterWinProb < 50) {
+    if (afterWinProb < 45) {
       return {
         ...RATING_META.blunder,
         explanation: 'Missed a forced mate and lost the advantage.',
       };
     }
-    if (afterWinProb < 75) {
-      return {
-        ...RATING_META.mistake,
-        explanation: 'Missed a forced mate and gave back major play.',
-      };
-    }
     return {
-      ...RATING_META.inconsistency,
-      explanation: `Missed mate in ${bestEval.value}, though still better.`,
+      ...RATING_META.miss,
+      explanation: `Missed forced mate in ${bestEval.value}.`,
     };
   }
 
-  // 4. Excellent (✓)
+  if (pv2Eval && secondGapWinProb >= 15 && winProbLoss >= 10 && afterWinProb >= 40) {
+    return {
+      ...RATING_META.miss,
+      explanation: 'Missed a key winning tactical chance.',
+    };
+  }
+
+  // 5. Excellent (✓)
   if (winProbLoss <= 3.0 && cpLoss <= 30) {
     return {
       ...RATING_META.excellent,
@@ -562,7 +616,7 @@ function classifyMove({
     };
   }
 
-  // 5. Good (○)
+  // 6. Good (○)
   if (winProbLoss <= 6.0 && cpLoss <= 65) {
     return {
       ...RATING_META.good,
@@ -570,15 +624,15 @@ function classifyMove({
     };
   }
 
-  // 6. Inconsistency (?!)
+  // 8. Inaccuracy (?!)
   if (winProbLoss <= 12.0 && cpLoss <= 140) {
     return {
-      ...RATING_META.inconsistency,
-      explanation: `Slightly inaccurate (~${(cpLoss / 100).toFixed(1)} pawns lost).`,
+      ...RATING_META.inaccuracy,
+      explanation: `Inaccurate (~${(cpLoss / 100).toFixed(1)} pawns lost).`,
     };
   }
 
-  // 7. Mistake (?)
+  // 9. Mistake (?)
   if (winProbLoss <= 22.0 && cpLoss <= 300) {
     return {
       ...RATING_META.mistake,
@@ -586,14 +640,14 @@ function classifyMove({
     };
   }
 
-  // 8. Blunder (??)
   if (afterWinProb >= 90 && winProbLoss <= 12) {
     return {
-      ...RATING_META.inconsistency,
+      ...RATING_META.inaccuracy,
       explanation: 'Less accurate, though the position remains winning.',
     };
   }
 
+  // 10. Blunder (??)
   return {
     ...RATING_META.blunder,
     explanation: `Major blunder — loses about ${(cpLoss / 100).toFixed(1)} pawns.`,
@@ -627,6 +681,7 @@ async function rateMove({
   const playedUci = `${move.from}${move.to}${move.promotion || ''}`.toLowerCase();
   const afterFen = afterChess.fen();
   const isCheckmate = afterChess.isCheckmate();
+  const isCheck = afterChess.inCheck();
   const isDraw = afterChess.isDraw();
   const isSacrifice = isMoveSacrifice(beforeChess, afterChess, move);
 
@@ -677,6 +732,7 @@ async function rateMove({
     playedMatchesBest,
     matchesExpected,
     isSacrifice,
+    isCheck,
     isCheckmate,
     bestEval,
     afterEval,
@@ -705,6 +761,11 @@ async function rateMove({
     winProbWhite: Number((moverColor === 'w' ? afterWinProb : 100 - afterWinProb).toFixed(1)),
   };
 
+  let accuracy = moveAccuracyFromWinProbLoss(winProbLoss);
+  if (classification.rating === 'miss' && bestEval.type === 'mate' && bestEval.value === 1 && !isCheckmate) {
+    accuracy = Math.min(accuracy, 70);
+  }
+
   return {
     ...classification,
     engine: 'Stockfish 19 Lite',
@@ -720,7 +781,7 @@ async function rateMove({
     bestMoveSan: uciToSan(fen, bestMove),
     cpLoss,
     winProbLoss,
-    accuracy: moveAccuracyFromWinProbLoss(winProbLoss),
+    accuracy,
     evalBefore: evalBeforeWhite,
     evalAfter: evalAfterWhite,
     materialBefore: getMaterialTotal(beforeChess, moverColor) - getMaterialTotal(beforeChess, moverColor === 'w' ? 'b' : 'w'),

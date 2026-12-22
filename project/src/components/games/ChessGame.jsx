@@ -6,6 +6,28 @@ import ChessPiece from './ChessPiece';
 const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 const RANKS = ['8', '7', '6', '5', '4', '3', '2', '1'];
 
+const RATING_ORDER = [
+  'brilliant',
+  'great',
+  'best',
+  'excellent',
+  'good',
+  'inconsistency',
+  'mistake',
+  'blunder',
+];
+
+const RATING_STYLE = {
+  brilliant: { label: 'Brilliant', symbol: '!!', color: '#22d3ee', bg: 'rgba(34, 211, 238, 0.16)' },
+  great: { label: 'Great', symbol: '!', color: '#3b82f6', bg: 'rgba(59, 130, 246, 0.16)' },
+  best: { label: 'Best Move', symbol: '★', color: '#81b64c', bg: 'rgba(129, 182, 76, 0.16)' },
+  excellent: { label: 'Excellent', symbol: '✓', color: '#96bc4b', bg: 'rgba(150, 188, 75, 0.16)' },
+  good: { label: 'Good', symbol: '○', color: '#95b776', bg: 'rgba(149, 183, 118, 0.14)' },
+  inconsistency: { label: 'Inconsistency', symbol: '?!', color: '#f7c045', bg: 'rgba(247, 192, 69, 0.16)' },
+  mistake: { label: 'Mistake', symbol: '?', color: '#e58f2a', bg: 'rgba(229, 143, 42, 0.16)' },
+  blunder: { label: 'Blunder', symbol: '??', color: '#ca3431', bg: 'rgba(202, 52, 49, 0.18)' },
+};
+
 function buildInitialFen(rawFen, setupMove) {
   const c = new Chess(rawFen);
   if (setupMove && setupMove.length >= 4) {
@@ -46,6 +68,10 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
   const [boardShake, setBoardShake] = useState(false);
   const [wrongSquare, setWrongSquare] = useState(null);
   const [statusMsg, setStatusMsg] = useState('');
+  const [lastAnalysis, setLastAnalysis] = useState(null);
+  const [moveBadge, setMoveBadge] = useState(null); // { square, symbol, color, label }
+  const [evalInfo, setEvalInfo] = useState(null); // { display, winProbWhite }
+  const [puzzleReview, setPuzzleReview] = useState(null); // { accuracy, counts, moves }
   const [finished, setFinished] = useState(null); // { won, score, solution }
 
   const chess = useMemo(() => new Chess(currentFen), [currentFen]);
@@ -73,6 +99,10 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
     setBoardShake(false);
     setWrongSquare(null);
     setStatusMsg('');
+    setLastAnalysis(null);
+    setMoveBadge(null);
+    setEvalInfo(null);
+    setPuzzleReview(null);
     setFinished(null);
   }
 
@@ -100,6 +130,22 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
         const data = await res.json();
         if (!res.ok) {
           throw new Error(data.error || 'Failed to check move (start a new run if server restarted)');
+        }
+
+        if (data.analysis) {
+          setLastAnalysis(data.analysis);
+          if (data.analysis.evalAfter) {
+            setEvalInfo(data.analysis.evalAfter);
+          }
+          setMoveBadge({
+            square: to,
+            symbol: data.analysis.symbol,
+            color: data.analysis.color,
+            label: data.analysis.label,
+          });
+        }
+        if (data.review) {
+          setPuzzleReview(data.review);
         }
 
         if (data.correct) {
@@ -196,52 +242,134 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
         <span>Wrong move penalty: <strong>-20 pts</strong></span>
       </div>
 
-      <div className={`chess-board ${boardShake ? 'board-shake' : ''} ${finished?.won ? 'board-solved' : ''}`}>
-        {ranks.map((rank, rIdx) =>
-          files.map((file, fIdx) => {
-            const sq = `${file}${rank}`;
-            const isLight = (FILES.indexOf(file) + RANKS.indexOf(rank)) % 2 === 0;
-            const piece = chess.get(sq);
-            const isSelected = selected === sq;
-            const isLegal = legalTargets.has(sq);
-            const isLastMove = lastMove && (lastMove.from === sq || lastMove.to === sq);
-            const isCheckedKing = isInCheck && piece?.type === 'k' && piece?.color === checkedTurn;
-            const isOwnPiece = piece && piece.color === playerColor && !finished && !waitingOpponent;
-            const showRankCoord = fIdx === 0;
-            const showFileCoord = rIdx === 7;
-
+      <div className="chess-board-wrap">
+        <div
+          className={`chess-eval-bar ${playerColor === 'b' ? 'flipped' : ''}`}
+          title={evalInfo ? `Stockfish 19 Lite eval: ${evalInfo.display}` : 'Evaluation bar'}
+        >
+          <div
+            className="chess-eval-fill-white"
+            style={{ height: `${Math.max(4, Math.min(96, evalInfo?.winProbWhite ?? 50))}%` }}
+          />
+          {evalInfo && (() => {
+            const whiteAhead = (evalInfo.winProbWhite ?? 50) >= 50;
+            const isFlipped = playerColor === 'b';
+            const placeTop = whiteAhead ? isFlipped : !isFlipped;
+            const onWhite = whiteAhead;
             return (
-              <div
-                key={sq}
-                className={[
-                  'chess-square',
-                  isLight ? 'light' : 'dark',
-                  isLastMove ? 'last-move' : '',
-                  isSelected ? 'selected' : '',
-                  isLegal ? (piece ? 'legal-capture' : 'legal') : '',
-                  isCheckedKing ? 'in-check' : '',
-                  wrongSquare === sq ? 'wrong-flash' : '',
-                  isOwnPiece ? 'own-piece' : '',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
-                onClick={() => handleSquareClick(sq)}
-                title={sq}
+              <span
+                className={`chess-eval-label ${placeTop ? 'top' : 'bottom'} ${onWhite ? 'on-white' : 'on-dark'}`}
               >
-                {showRankCoord && <span className="chess-coord rank">{rank}</span>}
-                {showFileCoord && <span className="chess-coord file">{file}</span>}
-                {piece && (
-                  <ChessPiece
-                    type={piece.type}
-                    color={piece.color}
-                    isMoving={lastMove?.to === sq}
-                  />
-                )}
-              </div>
+                {evalInfo.display}
+              </span>
             );
-          })
-        )}
+          })()}
+        </div>
+
+        <div className={`chess-board ${boardShake ? 'board-shake' : ''} ${finished?.won ? 'board-solved' : ''}`}>
+          {ranks.map((rank, rIdx) =>
+            files.map((file, fIdx) => {
+              const sq = `${file}${rank}`;
+              const isLight = (FILES.indexOf(file) + RANKS.indexOf(rank)) % 2 === 0;
+              const piece = chess.get(sq);
+              const isSelected = selected === sq;
+              const isLegal = legalTargets.has(sq);
+              const isLastMove = lastMove && (lastMove.from === sq || lastMove.to === sq);
+              const isCheckedKing = isInCheck && piece?.type === 'k' && piece?.color === checkedTurn;
+              const isOwnPiece = piece && piece.color === playerColor && !finished && !waitingOpponent;
+              const showRankCoord = fIdx === 0;
+              const showFileCoord = rIdx === 7;
+              const badge = moveBadge && moveBadge.square === sq ? moveBadge : null;
+
+              return (
+                <div
+                  key={sq}
+                  className={[
+                    'chess-square',
+                    isLight ? 'light' : 'dark',
+                    isLastMove ? 'last-move' : '',
+                    isSelected ? 'selected' : '',
+                    isLegal ? (piece ? 'legal-capture' : 'legal') : '',
+                    isCheckedKing ? 'in-check' : '',
+                    wrongSquare === sq ? 'wrong-flash' : '',
+                    isOwnPiece ? 'own-piece' : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                  onClick={() => handleSquareClick(sq)}
+                  title={sq}
+                >
+                  {showRankCoord && <span className="chess-coord rank">{rank}</span>}
+                  {showFileCoord && <span className="chess-coord file">{file}</span>}
+                  {badge && (
+                    <span
+                      className="chess-move-badge"
+                      style={{ background: badge.color }}
+                      title={badge.label}
+                    >
+                      {badge.symbol}
+                    </span>
+                  )}
+                  {piece && (
+                    <ChessPiece
+                      type={piece.type}
+                      color={piece.color}
+                      isMoving={lastMove?.to === sq}
+                    />
+                  )}
+                </div>
+              );
+            })
+          )}
+        </div>
       </div>
+
+      {lastAnalysis && (
+        <div
+          className="chess-rating-banner"
+          style={{
+            background: lastAnalysis.bg || 'var(--bg-card)',
+            borderColor: lastAnalysis.color || 'var(--border)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <span
+              style={{
+                width: 28,
+                height: 28,
+                borderRadius: '50%',
+                background: lastAnalysis.color,
+                color: '#0b1120',
+                fontFamily: 'var(--font-mono)',
+                fontWeight: 900,
+                fontSize: '0.82rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+              }}
+            >
+              {lastAnalysis.symbol}
+            </span>
+            <div>
+              <div style={{ fontWeight: 800, color: lastAnalysis.color, fontSize: '0.94rem' }}>
+                {lastAnalysis.playedMoveSan} is {lastAnalysis.label}
+              </div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                {lastAnalysis.explanation}
+              </div>
+            </div>
+          </div>
+          <div style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: '0.8rem' }}>
+            <div style={{ fontWeight: 800, color: 'var(--text)' }}>
+              {lastAnalysis.evalAfter?.display || '0.00'}
+            </div>
+            <div style={{ color: 'var(--text-muted)' }}>
+              {lastAnalysis.accuracy}% acc
+            </div>
+          </div>
+        </div>
+      )}
 
       {statusMsg && !finished && (
         <p style={{ textAlign: 'center', color: '#fb923c', fontWeight: 600, marginTop: 12 }}>{statusMsg}</p>
@@ -261,12 +389,74 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
               </div>
               <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: 4 }}>
                 Wrong attempts: {wrongMoves} (-{wrongMoves * 20} pts)
+                {puzzleReview ? ` • Stockfish 19 Lite Accuracy: ${puzzleReview.accuracy}%` : ''}
               </div>
             </div>
             <div style={{ fontSize: '1.6rem', fontWeight: 800, fontFamily: 'var(--font-mono)', color: finished.won ? '#4ade80' : '#f87171' }}>
               +{finished.score} / 100
             </div>
           </div>
+
+          {puzzleReview && (
+            <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid rgba(148,163,184,0.16)' }}>
+              <div className="chess-review-grid">
+                {RATING_ORDER.filter((key) => puzzleReview.counts?.[key] > 0).map((key) => {
+                  const meta = RATING_STYLE[key];
+                  return (
+                    <span
+                      key={key}
+                      className="chess-rating-chip"
+                      style={{
+                        background: meta.bg,
+                        color: meta.color,
+                        border: `1px solid ${meta.color}`,
+                      }}
+                    >
+                      <span>{meta.symbol}</span>
+                      <span>{puzzleReview.counts[key]}× {meta.label}</span>
+                    </span>
+                  );
+                })}
+              </div>
+
+              <div className="chess-review-list">
+                {puzzleReview.moves.map((m, i) => (
+                  <div className="chess-review-row" key={`${m.step}-${m.playedMove}-${i}`}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <span
+                        style={{
+                          minWidth: 22,
+                          height: 20,
+                          borderRadius: 999,
+                          background: m.color,
+                          color: '#0b1120',
+                          fontFamily: 'var(--font-mono)',
+                          fontWeight: 900,
+                          fontSize: '0.7rem',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          padding: '0 4px',
+                        }}
+                      >
+                        {m.symbol}
+                      </span>
+                      <strong>{m.playedMoveSan}</strong>
+                      <span style={{ color: m.color, fontWeight: 700 }}>{m.label}</span>
+                      {!m.correct && m.bestMoveSan && (
+                        <span style={{ color: 'var(--text-muted)' }}>
+                          (best: {m.bestMoveSan})
+                        </span>
+                      )}
+                    </div>
+                    <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>
+                      {m.evalAfter?.display || '0.00'} • {m.accuracy}%
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
           {puzzleIdx + 1 < puzzles.length ? (
             <button className="btn btn-primary" style={{ width: '100%', marginTop: 14 }} onClick={handleNextPuzzle}>
               Next Puzzle ({puzzleIdx + 2} / {puzzles.length})

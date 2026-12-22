@@ -3,6 +3,14 @@ const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { Chess } = require('chess.js');
+const {
+  ENGINE_FLAVOR,
+  warmEngine,
+  rateMove,
+  summarizeReview,
+  shutdownEngine,
+} = require('./services/stockfish.js');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -354,6 +362,7 @@ app.get('/api/health', (_req, res) => {
     wikiCaseCount: wikiCases.length,
     chessFallbackCount: fallbackChessPuzzles.length,
     lichessCsvAvailable: LICHESS_CSV_SIZE > 0,
+    stockfishFlavor: ENGINE_FLAVOR,
     missing,
   });
 });
@@ -421,6 +430,7 @@ app.get('/api/run/new', (_req, res) => {
     eralyEvents: new Map(eralySelection.map((e) => [e.id, e])),
     wordleTarget,
     chessPuzzles,
+    chessReviews: chessPuzzles.map(() => []),
     globleTarget,
     wikiCases: new Map(wikiShuffled.map((c) => [c.id, c])),
   });
@@ -575,7 +585,37 @@ app.post('/api/wordle/guess', (req, res) => {
   });
 });
 
-app.post('/api/chess/guess', (req, res) => {
+function getPuzzleFenAtStep(puzzle, stepIdx) {
+  const c = new Chess(puzzle.fen);
+  if (puzzle.setupMove && puzzle.setupMove.length >= 4) {
+    c.move({
+      from: puzzle.setupMove.slice(0, 2),
+      to: puzzle.setupMove.slice(2, 4),
+      promotion: puzzle.setupMove[4] || undefined,
+    });
+  }
+  for (let i = 0; i < stepIdx; i++) {
+    const sol = puzzle.solution?.[i];
+    if (sol && sol.length >= 4) {
+      c.move({
+        from: sol.slice(0, 2),
+        to: sol.slice(2, 4),
+        promotion: sol[4] || undefined,
+      });
+    }
+    const rep = puzzle.opponentReplies?.[i];
+    if (rep && rep.length >= 4) {
+      c.move({
+        from: rep.slice(0, 2),
+        to: rep.slice(2, 4),
+        promotion: rep[4] || undefined,
+      });
+    }
+  }
+  return c.fen();
+}
+
+app.post('/api/chess/guess', async (req, res) => {
   const { runId, from, to, promotion, attempt, step = 0, puzzleIndex = 0 } = req.body;
   const run = activeRuns.get(runId);
   if (!run) return res.status(404).json({ error: 'Run not found' });
@@ -587,14 +627,74 @@ app.post('/api/chess/guess', (req, res) => {
   const expected = (puzzle.solution[stepIdx] || '').toLowerCase();
   const uci = `${from}${to}${promotion || ''}`.toLowerCase();
   const correct = Boolean(expected) && (uci === expected || uci.slice(0, 4) === expected.slice(0, 4));
+  const isLastStep = correct && stepIdx + 1 >= puzzle.solution.length;
+  const outOfAttempts = !correct && Number(attempt) >= 5;
+  const completed = isLastStep || outOfAttempts;
+
+  let analysis = null;
+  try {
+    const currentFen = getPuzzleFenAtStep(puzzle, stepIdx);
+    const fullAnalysis = await rateMove({
+      fen: currentFen,
+      from,
+      to,
+      promotion: promotion || 'q',
+      depth: 10,
+      expectedUci: expected,
+    });
+    if (fullAnalysis) {
+      // Never leak the best move hint while the puzzle is still unsolved
+      analysis =
+        correct || completed
+          ? fullAnalysis
+          : {
+              ...fullAnalysis,
+              bestMove: undefined,
+              bestMoveSan: undefined,
+            };
+
+      if (!Array.isArray(run.chessReviews)) {
+        run.chessReviews = run.chessPuzzles.map(() => []);
+      }
+      if (!Array.isArray(run.chessReviews[idx])) {
+        run.chessReviews[idx] = [];
+      }
+      run.chessReviews[idx].push({
+        step: stepIdx,
+        correct,
+        rating: fullAnalysis.rating,
+        label: fullAnalysis.label,
+        symbol: fullAnalysis.symbol,
+        color: fullAnalysis.color,
+        bg: fullAnalysis.bg,
+        playedMove: fullAnalysis.playedMove,
+        playedMoveSan: fullAnalysis.playedMoveSan,
+        // Stored server-side only; summarizeReview() is only returned once completed === true
+        bestMoveSan: fullAnalysis.bestMoveSan,
+        cpLoss: fullAnalysis.cpLoss,
+        winProbLoss: fullAnalysis.winProbLoss,
+        accuracy: fullAnalysis.accuracy,
+        evalAfter: fullAnalysis.evalAfter,
+        explanation: fullAnalysis.explanation,
+      });
+    }
+  } catch (err) {
+    console.warn('Stockfish move rating failed:', err.message);
+  }
+
+  const review =
+    completed && Array.isArray(run.chessReviews?.[idx]) && run.chessReviews[idx].length > 0
+      ? summarizeReview(run.chessReviews[idx])
+      : undefined;
 
   if (correct) {
-    const isLastStep = stepIdx + 1 >= puzzle.solution.length;
     if (isLastStep) {
       return res.json({
         correct: true,
         completed: true,
         solution: puzzle.solution,
+        analysis,
+        review,
       });
     }
     return res.json({
@@ -602,14 +702,16 @@ app.post('/api/chess/guess', (req, res) => {
       completed: false,
       opponentMove: puzzle.opponentReplies[stepIdx],
       nextStep: stepIdx + 1,
+      analysis,
     });
   }
 
-  const outOfAttempts = Number(attempt) >= 5;
   res.json({
     correct: false,
     completed: outOfAttempts,
     solution: outOfAttempts ? puzzle.solution : undefined,
+    analysis,
+    review,
   });
 });
 
@@ -717,6 +819,9 @@ app.post('/api/leaderboard', (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`Daily Trivia backend running on http://localhost:${PORT}`);
+  warmEngine().then((sf) => {
+    if (sf) console.log(`Stockfish 19 (${ENGINE_FLAVOR}) warmed up and ready`);
+  });
   fetchWikiEralyEvents({ sampleDays: 10, saveToFile: true })
     .then((wikiEvents) => {
       if (wikiEvents.length > 0) {
@@ -751,4 +856,14 @@ app.listen(PORT, () => {
     .catch((err) => {
       console.warn('Using cached wordle_words.json:', err.message);
     });
+});
+
+process.on('SIGINT', () => {
+  shutdownEngine();
+  process.exit(0);
+});
+
+process.on('SIGTERM', () => {
+  shutdownEngine();
+  process.exit(0);
 });

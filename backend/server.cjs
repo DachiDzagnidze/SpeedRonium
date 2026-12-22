@@ -14,13 +14,26 @@ const DATA_DIR = path.join(__dirname, 'data');
 
 const loadJson = (filename, fallback = null) => {
   const filePath = path.join(DATA_DIR, filename);
-  if (!fs.existsSync(filePath) && fallback !== null) return fallback;
-  return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  if (!fs.existsSync(filePath)) {
+    if (fallback !== null) return fallback;
+    throw new Error(`Required data file missing: ${filePath}`);
+  }
+  try {
+    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  } catch (err) {
+    if (fallback !== null) {
+      console.warn(`Failed to parse ${filename}, using fallback:`, err.message);
+      return fallback;
+    }
+    throw err;
+  }
 };
 
 let wordleWords = loadJson('wordle_words.json', []);
 let wordleSet = new Set(wordleWords);
 const { fetchWordleWords } = require('./data/wordle_words.js');
+const { FALLBACK_CHESS_PUZZLES } = require('./data/chess_puzzles.js');
+const { FALLBACK_COUNTRIES } = require('./data/countries.js');
 
 // Curated recognizable 5-letter target words (all verified in wordleSet)
 const COMMON_TARGETS = [
@@ -73,16 +86,29 @@ const COMMON_TARGETS = [
   'VISIT', 'VITAL', 'VOICE', 'WASTE', 'WATCH', 'WATER', 'WHEEL', 'WHERE', 'WHICH', 'WHILE',
   'WHITE', 'WHOLE', 'WHOSE', 'WOMAN', 'WORLD', 'WORRY', 'WORSE', 'WORST', 'WORTH', 'WOULD',
   'WOUND', 'WRITE', 'WRONG', 'WROTE', 'YIELD', 'YOUNG', 'YOUTH'
-].filter((w) => wordleSet.has(w));
+];
 
-let wordleTargets = COMMON_TARGETS;
+const filteredCommonTargets = COMMON_TARGETS.filter((w) => wordleSet.has(w));
+if (wordleWords.length === 0) {
+  wordleWords = [...COMMON_TARGETS];
+  wordleSet = new Set(wordleWords);
+}
+let wordleTargets = filteredCommonTargets.length > 0 ? filteredCommonTargets : [...COMMON_TARGETS];
 
 let eralyEvents = loadJson('eraly_events.json', []);
 const { fetchWikiEralyEvents } = require('./data/eraly_events.js');
 let wikiCases = loadJson('wikitrivia_cases.json', []);
 const { fetchWikiTriviaCases } = require('./data/wikitrivia_cases.js');
-const fallbackChessPuzzles = loadJson('chess_puzzles.json');
-const countries = loadJson('countries.json');
+const loadedChessPuzzles = loadJson('chess_puzzles.json', []);
+const fallbackChessPuzzles =
+  Array.isArray(loadedChessPuzzles) && loadedChessPuzzles.length > 0
+    ? loadedChessPuzzles
+    : FALLBACK_CHESS_PUZZLES;
+const loadedCountries = loadJson('countries.json', []);
+const countries =
+  Array.isArray(loadedCountries) && loadedCountries.length > 0
+    ? loadedCountries
+    : FALLBACK_COUNTRIES;
 const countryById = new Map(countries.map((c) => [c.id, c]));
 
 const LICHESS_CSV_PATH = path.join(__dirname, 'lichess_db_puzzle.csv');
@@ -156,12 +182,13 @@ function pickRandomLichessPuzzle() {
     }
   }
 
+  if (fallbackChessPuzzles.length === 0) return null;
   const fb = pickRandom(fallbackChessPuzzles);
   return {
     ...fb,
-    setupMove: null,
-    opponentReplies: [],
-    isMate: true,
+    setupMove: fb.setupMove ?? null,
+    opponentReplies: Array.isArray(fb.opponentReplies) ? fb.opponentReplies : [],
+    isMate: fb.isMate ?? true,
   };
 }
 
@@ -306,8 +333,29 @@ function getBearing(lat1, lon1, lat2, lon2) {
   return dirs[Math.round(brng / 45) % 8];
 }
 
+function getMissingDatasets() {
+  const missing = [];
+  if (eralyEvents.length < 3) missing.push('eralyEvents');
+  if (wikiCases.length < 2) missing.push('wikiCases');
+  if (wordleTargets.length === 0) missing.push('wordleWords');
+  if (countries.length === 0) missing.push('countries');
+  if (LICHESS_CSV_SIZE === 0 && fallbackChessPuzzles.length === 0) missing.push('chessPuzzles');
+  return missing;
+}
+
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true, wordCount: wordleWords.length, countryCount: countries.length });
+  const missing = getMissingDatasets();
+  res.json({
+    ok: missing.length === 0,
+    wordCount: wordleWords.length,
+    wordleTargetCount: wordleTargets.length,
+    countryCount: countries.length,
+    eralyEventCount: eralyEvents.length,
+    wikiCaseCount: wikiCases.length,
+    chessFallbackCount: fallbackChessPuzzles.length,
+    lichessCsvAvailable: LICHESS_CSV_SIZE > 0,
+    missing,
+  });
 });
 
 app.get('/api/countries', (_req, res) => {
@@ -315,6 +363,14 @@ app.get('/api/countries', (_req, res) => {
 });
 
 app.get('/api/run/new', (_req, res) => {
+  const missing = getMissingDatasets();
+  if (missing.length > 0) {
+    return res.status(503).json({
+      error: `Game datasets not ready yet: ${missing.join(', ')}`,
+      missing,
+    });
+  }
+
   const runId = crypto.randomUUID();
   const gameOrder = shuffle(['eraly', 'wordle', 'chess', 'wikitrivia', 'globle']);
 
@@ -322,11 +378,18 @@ app.get('/api/run/new', (_req, res) => {
   const wordleTarget = pickRandom(wordleTargets);
   const chessPuzzles = [];
   const seenChessIds = new Set();
-  while (chessPuzzles.length < 3) {
+  for (let attempt = 0; attempt < 20 && chessPuzzles.length < 3; attempt++) {
     const p = pickRandomLichessPuzzle();
-    if (!seenChessIds.has(p.id) || seenChessIds.size >= 3) {
+    if (!p) break;
+    if (!seenChessIds.has(p.id)) {
       seenChessIds.add(p.id);
       chessPuzzles.push(p);
+    }
+  }
+  if (chessPuzzles.length > 0) {
+    const uniqueCount = chessPuzzles.length;
+    while (chessPuzzles.length < 3) {
+      chessPuzzles.push(chessPuzzles[chessPuzzles.length % uniqueCount]);
     }
   }
   const globleTarget = pickRandom(countries);
@@ -342,6 +405,16 @@ app.get('/api/run/new', (_req, res) => {
   }
   const wikiAnchor = wikiShuffled[0];
   const wikiQueue = wikiShuffled.slice(1);
+
+  if (
+    eralySelection.length === 0 ||
+    !wordleTarget ||
+    chessPuzzles.length === 0 ||
+    !globleTarget ||
+    !wikiAnchor
+  ) {
+    return res.status(503).json({ error: 'Unable to assemble run from current datasets' });
+  }
 
   activeRuns.set(runId, {
     createdAt: Date.now(),

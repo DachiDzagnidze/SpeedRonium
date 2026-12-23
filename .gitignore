@@ -1,0 +1,7 @@
+# Databases & large data files
+*.csv
+*.db
+*.sqlite
+*.sqlite3
+backend/lichess_db_puzzle.csv
+backend/data/*.json

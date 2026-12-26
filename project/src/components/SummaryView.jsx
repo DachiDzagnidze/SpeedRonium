@@ -1,17 +1,86 @@
-import { useState } from 'react';
-import { Award, RotateCcw, Send } from 'lucide-react';
-import { BASE_SCORE, GAME_META, formatTime, getRankColorClass } from '../utils/scoring';
+import { useEffect, useRef, useState } from 'react';
+import PixelIcon from '../pixel/PixelIcon';
+import { Rank } from '../pixel/ui';
+import { reducedMotion } from '../pixel/fx';
+import { burstFrom } from '../pixel/front';
+import { api } from '../utils/api';
+import { BASE_SCORE, GAME_META, formatTime } from '../utils/scoring';
 import LeaderboardPanel from './LeaderboardPanel';
 
 const REGIONS = ['Georgia', 'Europe', 'North America', 'Asia', 'South America', 'Africa', 'Oceania'];
 
-export default function SummaryView({ results, totalScore, totalTimeSec, totalRank, onPlayAgain }) {
+const VERDICT = {
+  'S+': 'Time itself is impressed.',
+  S: 'A superb run.',
+  A: 'A strong run.',
+  B: 'A solid run.',
+  C: 'You crossed the line.',
+  D: 'The clock won this one.',
+  F: 'The clock won this one.',
+};
+
+// Rolls the number up from zero like an arcade score screen.
+function useCountUp(target) {
+  const [shown, setShown] = useState(() => (reducedMotion() ? target : 0));
+  useEffect(() => {
+    if (reducedMotion()) return undefined;
+    let step = 0;
+    const id = setInterval(() => {
+      step += 1;
+      setShown(Math.round((target * step) / 24));
+      if (step >= 24) clearInterval(id);
+    }, 45);
+    return () => clearInterval(id);
+  }, [target]);
+  return shown;
+}
+
+const signed = (n) => (n < 0 ? `−${-n}` : `+${n}`);
+
+// The best this player has done in one game, starred when this run set it.
+function GameBest({ net, skipped, before }) {
+  if (!skipped && (before === undefined || net > before)) return <span className="is-best"><PixelIcon name="star" size={16} />{signed(net)}</span>;
+  return before === undefined ? '–' : signed(before);
+}
+
+// How this run compares with the best one saved in this browser.
+function bestLine(outcome, score) {
+  const best = outcome?.before.best;
+  if (!best) return score > 0 ? 'Your first finished run. This is the score to beat.' : 'Score a point next time to set your first record.';
+  if (outcome.isBest) return score === best.score ? 'Same score as your best run, but faster.' : `That beats your old best of ${best.score}.`;
+  return score === best.score ? 'You matched your best score.' : `${best.score - score} points short of your best, ${best.score}.`;
+}
+
+export default function SummaryView({ results, totalScore, totalTimeSec, totalRank, outcome, onPlayAgain }) {
   const [playerName, setPlayerName] = useState('');
   const [region, setRegion] = useState('Georgia');
   const [submittedPos, setSubmittedPos] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [refreshKey, setRefreshKey] = useState(0);
+  const shownScore = useCountUp(totalScore);
+  const earned = results.reduce((s, r) => s + r.earned, 0);
+  const lost = results.reduce((s, r) => s + r.timePenalty, 0);
+  const [copied, setCopied] = useState('');
+  const rankRef = useRef(null);
+  const record = Boolean(outcome?.isBest && outcome.before.best);
+
+  // The rank lands like a rubber stamp.
+  useEffect(() => {
+    const timer = setTimeout(() => burstFrom(rankRef.current, { count: record ? 90 : 44, spots: 8, speed: 80, lift: 36, life: 0.9, colors: ['#ffcf3f', '#fdf3dc', '#ff6259', '#58c7f3'] }), 380);
+    return () => clearTimeout(timer);
+  }, [record]);
+
+  async function copyResult() {
+    const games = results.map((r) => `${GAME_META[r.gameId].name} ${r.rank}`).join(', ');
+    try {
+      await navigator.clipboard.writeText(`Chrono Trivia: ${totalScore} of 1000, rank ${totalRank}, ${formatTime(totalTimeSec)}\n${games}`);
+      setCopied('Copied');
+    } catch {
+      setCopied('Copy blocked');
+    }
+    setTimeout(() => setCopied(''), 1800);
+  }
 
   async function handleSubmitScore(e) {
     e.preventDefault();
@@ -22,19 +91,7 @@ export default function SummaryView({ results, totalScore, totalTimeSec, totalRa
       const gamesMap = {};
       for (const r of results) gamesMap[r.gameId] = r.rank;
 
-      const res = await fetch('/api/leaderboard', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          playerName: playerName.trim(),
-          region,
-          totalScore,
-          totalTimeSec,
-          games: gamesMap,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Failed to save');
+      const data = await api('/api/leaderboard', { playerName: playerName.trim(), region, totalScore, totalTimeSec, games: gamesMap });
       setSubmittedPos(data.position);
       setRefreshKey((k) => k + 1);
     } catch (err) {
@@ -45,87 +102,82 @@ export default function SummaryView({ results, totalScore, totalTimeSec, totalRa
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-      <div className="panel">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16, marginBottom: 20 }}>
+    <main className="summary">
+      <section className="summary__top">
+        <div className="summary__score">
+          <span className="summary__stamp" ref={rankRef}><Rank rank={totalRank} big /></span>
           <div>
-            <span style={{ color: 'var(--accent)', fontSize: '0.82rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-              Gauntlet Complete
-            </span>
-            <h2 style={{ margin: '4px 0 0', fontSize: '1.8rem', display: 'flex', alignItems: 'center', gap: 10 }}>
-              <Award size={26} color="#fbbf24" /> Final Statistics
-            </h2>
-          </div>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-            <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Total Score / Time</div>
-              <div style={{ fontSize: '1.5rem', fontWeight: 800, fontFamily: 'var(--font-mono)' }}>
-                {totalScore} <span style={{ color: 'var(--text-muted)', fontSize: '1rem' }}>/ 1000</span> • {formatTime(totalTimeSec)}
-              </div>
-            </div>
-            <span className={`rank-badge ${getRankColorClass(totalRank)}`} style={{ fontSize: '1.35rem', padding: '8px 16px' }}>
-              {totalRank}
-            </span>
+            {record && <strong className="summary__record"><PixelIcon name="star" size={26} /> New record!</strong>}
+            <h1>{shownScore}<span> of 1000</span></h1>
+            <p>{VERDICT[totalRank]} {formatTime(totalTimeSec)} on the clock.<br />{bestLine(outcome, totalScore)}</p>
           </div>
         </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))', gap: 12, marginBottom: 20 }}>
-          {results.map((r) => (
-            <div key={r.gameId} style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 14, padding: 14 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                <strong>{GAME_META[r.gameId].name}</strong>
-                <span className={`rank-badge ${getRankColorClass(r.rank)}`}>{r.rank}</span>
-              </div>
-              <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
-                {r.skipped ? 'Skipped (-100 base)' : `+${r.earned} pts • ${formatTime(r.timeSec)} (-${r.timePenalty}t)`}
-              </div>
-            </div>
-          ))}
+        <div className="summary__actions">
+          <button className="btn btn--go btn--huge" type="button" onClick={onPlayAgain}>
+            <PixelIcon name="again" size={22} /> Run again
+          </button>
+          <button className="btn" type="button" onClick={copyResult}>
+            <PixelIcon name="copy" size={18} /> <span role="status">{copied || 'Copy result'}</span>
+          </button>
         </div>
+      </section>
 
-        <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: 18 }}>
-          Formula: Base {BASE_SCORE} + Trivia Points ({results.reduce((s, r) => s + r.earned, 0)}) − Time Deductions ({results.reduce((s, r) => s + r.timePenalty, 0)}) = <strong>{totalScore}</strong>
-        </div>
+      <div className="summary__gap" />
 
-        {!submittedPos ? (
-          <form onSubmit={handleSubmitScore} style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-            <input
-              type="text"
-              className="input"
-              style={{ flex: '1 1 200px' }}
-              placeholder="Enter your nickname..."
-              value={playerName}
-              maxLength={24}
-              onChange={(e) => setPlayerName(e.target.value)}
-            />
-            <select
-              className="input"
-              style={{ width: 'auto' }}
-              value={region}
-              onChange={(e) => setRegion(e.target.value)}
-            >
-              {REGIONS.map((r) => (
-                <option key={r} value={r}>{r}</option>
+      <section className="summary__cols">
+        <div className="panel splits">
+          <h2>Your splits</h2>
+          <table>
+            <thead>
+              <tr><th>Game</th><th>Time</th><th>Points</th><th>Best</th><th>Rank</th></tr>
+            </thead>
+            <tbody>
+              {results.map((r) => (
+                <tr key={r.gameId}>
+                  <td><PixelIcon name={r.gameId} size={22} /> {GAME_META[r.gameId].name}</td>
+                  <td>{r.timedOut ? 'Time’s up' : r.skipped ? 'Skipped' : formatTime(r.timeSec)}</td>
+                  <td className={r.earned - r.timePenalty < 0 ? 'is-down' : 'is-up'}>
+                    {signed(r.earned - r.timePenalty)}
+                  </td>
+                  <td><GameBest net={r.earned - r.timePenalty} skipped={r.skipped} before={outcome?.before.games[r.gameId]} /></td>
+                  <td><Rank rank={r.rank} /></td>
+                </tr>
               ))}
-            </select>
-            <button className="btn btn-primary" type="submit" disabled={submitting || !playerName.trim()}>
-              <Send size={16} /> {submitting ? 'Saving...' : 'Submit to Leaderboard'}
-            </button>
-          </form>
-        ) : (
-          <div style={{ padding: '12px 16px', borderRadius: 12, background: 'rgba(34, 197, 94, 0.14)', border: '1px solid rgba(34, 197, 94, 0.4)', color: '#4ade80', fontWeight: 700 }}>
-            Saved! You are currently Global Rank N{submittedPos}!
-          </div>
-        )}
-        {error && <p style={{ color: 'var(--red)', marginTop: 8 }}>{error}</p>}
+            </tbody>
+          </table>
+          <p className="splits__sum">Start {BASE_SCORE} + won {earned} − lost {lost} = <strong>{totalScore}</strong></p>
 
-        <button className="btn btn-secondary" style={{ marginTop: 16 }} onClick={onPlayAgain}>
-          <RotateCcw size={16} /> Play New Randomized Gauntlet
-        </button>
-      </div>
+          {!submittedPos ? (
+            <form className="sign" onSubmit={handleSubmitScore}>
+              <h3>Sign the leaderboard</h3>
+              <div className="sign__row">
+                <input
+                  type="text"
+                  className="input"
+                  placeholder="Nickname"
+                  aria-label="Nickname"
+                  value={playerName}
+                  maxLength={24}
+                  onChange={(e) => setPlayerName(e.target.value)}
+                />
+                <select className="input" aria-label="Region" value={region} onChange={(e) => setRegion(e.target.value)}>
+                  {REGIONS.map((r) => (
+                    <option key={r} value={r}>{r}</option>
+                  ))}
+                </select>
+                <button className="btn btn--go" type="submit" disabled={submitting || !playerName.trim()}>
+                  {submitting ? 'Saving…' : 'Save score'}
+                </button>
+              </div>
+            </form>
+          ) : (
+            <p className="notice notice--good" role="status">Score saved. You are number {submittedPos} in the world.</p>
+          )}
+          {error && <p className="notice notice--bad" role="alert">{error}</p>}
+        </div>
 
-      <LeaderboardPanel refreshKey={refreshKey} defaultRegion={region} />
-    </div>
+        <LeaderboardPanel refreshKey={refreshKey} defaultRegion={region} />
+      </section>
+    </main>
   );
 }

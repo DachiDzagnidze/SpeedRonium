@@ -5,3 +5,4 @@
 *.sqlite3
 backend/lichess_db_puzzle.csv
 backend/data/*.json
+!backend/data/wikitrivia_deck.json

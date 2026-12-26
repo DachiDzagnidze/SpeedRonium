@@ -1,7 +1,13 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { Chess } from 'chess.js';
-import { SkipForward, CheckCircle2, Crown } from 'lucide-react';
 import ChessPiece from './ChessPiece';
+import { Hearts, NextButton, SkipButton } from '../../pixel/ui';
+import { Fuse, Stake } from '../../pixel/Tension';
+import { useDanger } from '../../pixel/useDanger';
+import Wreck from '../../pixel/Wreck';
+import { burstFrom } from '../../pixel/front';
+import { fx } from '../../pixel/fx';
+import { api } from '../../utils/api';
 
 const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 const RANKS = ['8', '7', '6', '5', '4', '3', '2', '1'];
@@ -18,16 +24,15 @@ const RATING_ORDER = [
 ];
 
 const RATING_STYLE = {
-  brilliant: { label: 'Brilliant', symbol: '!!', color: '#22d3ee', bg: 'rgba(34, 211, 238, 0.16)' },
-  great: { label: 'Great', symbol: '!', color: '#3b82f6', bg: 'rgba(59, 130, 246, 0.16)' },
-  best: { label: 'Best Move', symbol: '★', color: '#81b64c', bg: 'rgba(129, 182, 76, 0.16)' },
-  excellent: { label: 'Excellent', symbol: '✓', color: '#96bc4b', bg: 'rgba(150, 188, 75, 0.16)' },
-  good: { label: 'Good', symbol: '○', color: '#95b776', bg: 'rgba(149, 183, 118, 0.14)' },
-  inconsistency: { label: 'Inconsistency', symbol: '?!', color: '#f7c045', bg: 'rgba(247, 192, 69, 0.16)' },
-  mistake: { label: 'Mistake', symbol: '?', color: '#e58f2a', bg: 'rgba(229, 143, 42, 0.16)' },
-  blunder: { label: 'Blunder', symbol: '??', color: '#ca3431', bg: 'rgba(202, 52, 49, 0.18)' },
+  brilliant: { label: 'Brilliant', symbol: '!!', color: '#22d3ee' },
+  great: { label: 'Great', symbol: '!', color: '#3b82f6' },
+  best: { label: 'Best Move', symbol: '★', color: '#81b64c' },
+  excellent: { label: 'Excellent', symbol: '✓', color: '#96bc4b' },
+  good: { label: 'Good', symbol: '○', color: '#95b776' },
+  inconsistency: { label: 'Inconsistency', symbol: '?!', color: '#f7c045' },
+  mistake: { label: 'Mistake', symbol: '?', color: '#e58f2a' },
+  blunder: { label: 'Blunder', symbol: '??', color: '#ca3431' },
 };
-
 function buildInitialFen(rawFen, setupMove) {
   const c = new Chess(rawFen);
   if (setupMove && setupMove.length >= 4) {
@@ -45,7 +50,10 @@ function parseUciSquares(uci) {
   return { from: uci.slice(0, 2), to: uci.slice(2, 4) };
 }
 
-export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
+const SHARDS = { w: ['#fdf3dc', '#ffffff', '#d8c8b0'], b: ['#4a3a72', '#7a5fa0', '#30264f'] };
+const squareAt = (sq) => document.querySelector(`.chess-board [data-sq="${sq}"]`);
+
+export default function ChessGame({ runId, chessData, onComplete, onSkip, onSettled }) {
   const puzzles = useMemo(
     () => (chessData?.puzzles?.length ? chessData.puzzles : chessData?.fen ? [chessData] : []),
     [chessData]
@@ -73,6 +81,43 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
   const [evalInfo, setEvalInfo] = useState(null); // { display, winProbWhite }
   const [puzzleReview, setPuzzleReview] = useState(null); // { accuracy, counts, moves }
   const [finished, setFinished] = useState(null); // { won, score, solution }
+  const [elapsed, setElapsed] = useState(0);
+  const autoSkippedRef = useRef(false);
+  const allPuzzlesDone = Boolean(finished && puzzleIdx + 1 >= puzzles.length);
+  const MAX_CHESS_TIME = 100;
+
+  useDanger(elapsed, MAX_CHESS_TIME, !allPuzzlesDone);
+  useEffect(() => {
+    if (allPuzzlesDone) onSettled();
+  }, [allPuzzlesDone, onSettled]);
+
+  useEffect(() => {
+    if (allPuzzlesDone) return;
+    const id = setInterval(() => setElapsed((t) => Math.min(MAX_CHESS_TIME, t + 1)), 1000);
+    return () => clearInterval(id);
+  }, [allPuzzlesDone]);
+
+  // Between two puzzles the clock keeps running, so it can also end on one that was not started yet.
+  const timeUp = useEffectEvent(() => {
+    const next = finished ? puzzles[puzzleIdx + 1] : null;
+    const fen = next ? buildInitialFen(next.fen, next.setupMove) : currentFen;
+    const start = next ? fen : initialFen;
+    onSkip(true, {
+      puzzleIndex: next ? puzzleIdx + 1 : puzzleIdx,
+      fen,
+      step: next ? 0 : step,
+      solved: puzzleScores.filter((s) => s > 0).length,
+      total: puzzles.length,
+      flip: new Chess(start).turn() === 'b',
+    });
+  });
+  useEffect(() => {
+    if (allPuzzlesDone || autoSkippedRef.current) return;
+    if (elapsed >= MAX_CHESS_TIME) {
+      autoSkippedRef.current = true;
+      timeUp();
+    }
+  }, [allPuzzlesDone, elapsed]);
 
   const chess = useMemo(() => new Chess(currentFen), [currentFen]);
   const playerColor = useMemo(() => new Chess(initialFen).turn(), [initialFen]);
@@ -86,6 +131,7 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
   function handleNextPuzzle() {
     const nextIdx = puzzleIdx + 1;
     if (nextIdx >= puzzles.length) return;
+    fx('mend'); // a lost puzzle brought the kingdom down
     const nextPuz = puzzles[nextIdx];
     const nextFen = buildInitialFen(nextPuz.fen, nextPuz.setupMove);
     setPuzzleIdx(nextIdx);
@@ -122,15 +168,7 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
 
       try {
         const usedAttempts = wrongMoves + 1;
-        const res = await fetch('/api/chess/guess', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ runId, from, to, promotion: 'q', attempt: usedAttempts, step, puzzleIndex: puzzleIdx }),
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error(data.error || 'Failed to check move (start a new run if server restarted)');
-        }
+        const data = await api('/api/chess/guess', { runId, from, to, promotion: 'q', attempt: usedAttempts, step, puzzleIndex: puzzleIdx });
 
         if (data.analysis) {
           setLastAnalysis(data.analysis);
@@ -150,7 +188,10 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
 
         if (data.correct) {
           const nextBoard = new Chess(currentFen);
-          nextBoard.move({ from, to, promotion: 'q' });
+          const taken = nextBoard.move({ from, to, promotion: 'q' }).captured;
+          // A captured piece bursts into shards of its own colour.
+          if (taken) burstFrom(squareAt(to), { colors: SHARDS[playerColor === 'w' ? 'b' : 'w'], count: 34, speed: 58, size: 3, life: 0.8 });
+          else burstFrom(squareAt(to), { count: 12, speed: 26 });
           const afterPlayerFen = nextBoard.fen();
           setCurrentFen(afterPlayerFen);
           setLastMove({ from, to });
@@ -160,18 +201,25 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
             setPuzzleScores((prev) => [...prev, score]);
             setFinished({ won: true, score, solution: data.solution });
             setStatusMsg(activePuzzle.isMate ? 'Checkmate found!' : 'Puzzle solved!');
+            fx(wrongMoves === 0 ? 'perfect' : 'correct', {
+              title: activePuzzle.isMate ? 'Checkmate!' : 'Solved!',
+              sub: wrongMoves === 0 ? 'No mistakes' : `${wrongMoves} wrong ${wrongMoves === 1 ? 'move' : 'moves'}`,
+              points: `+${score}`,
+            });
           } else {
             setStep(data.nextStep);
             setWaitingOpponent(true);
-            setStatusMsg('Good move! Opponent responding...');
+            setStatusMsg('Good move! Now they reply…');
+            fx('step');
             setTimeout(() => {
               const replyBoard = new Chess(afterPlayerFen);
               if (data.opponentMove && data.opponentMove.length >= 4) {
-                replyBoard.move({
+                const reply = replyBoard.move({
                   from: data.opponentMove.slice(0, 2),
                   to: data.opponentMove.slice(2, 4),
                   promotion: data.opponentMove[4] || undefined,
                 });
+                if (reply.captured) burstFrom(squareAt(reply.to), { colors: SHARDS[playerColor], count: 34, speed: 58, size: 3, life: 0.8 });
                 setLastMove(parseUciSquares(data.opponentMove));
               }
               setCurrentFen(replyBoard.fen());
@@ -182,6 +230,7 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
         } else {
           const nextWrong = wrongMoves + 1;
           const nextLeft = attemptsLeft - 1;
+          burstFrom(squareAt(to), { colors: ['#ff6259', '#a32c42', '#ffcf3f'], count: 18, speed: 44 });
           setWrongMoves(nextWrong);
           setAttemptsLeft(nextLeft);
           setWrongSquare(to);
@@ -195,8 +244,10 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
             setPuzzleScores((prev) => [...prev, 0]);
             setFinished({ won: false, score: 0, solution: solText });
             setStatusMsg(`Out of chances! Solution: ${solText}`);
+            fx('wrong', { title: 'Defeated!', sub: `The answer was ${solText}`, wreck: 'heart' });
           } else {
-            setStatusMsg(`Incorrect move! -20 pts penalty (${nextLeft} chances left)`);
+            setStatusMsg(`Not that one. ${nextLeft} ${nextLeft === 1 ? 'chance' : 'chances'} left.`);
+            fx('wrong', { title: 'Wrong move!', points: '−20' });
           }
         }
       } catch (err) {
@@ -208,40 +259,32 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
     const piece = chess.get(sq);
     if (piece && piece.color === playerColor && chess.turn() === playerColor) {
       setSelected(sq === selected ? null : sq);
+      fx('click');
     } else {
       setSelected(null);
     }
   }
 
+  const scoreSum = puzzleScores.reduce((a, b) => a + b, 0);
+  const runPoints = Math.round(scoreSum / puzzles.length);
+  // The best average still possible if every remaining move is right.
+  const unplayed = puzzles.length - puzzleScores.length - (finished ? 0 : 1);
+  const bestAverage = Math.round((scoreSum + (finished ? 0 : Math.max(0, 100 - wrongMoves * 20)) + unplayed * 100) / puzzles.length);
+  const solution = finished && (Array.isArray(finished.solution) ? finished.solution.join(' ') : finished.solution);
+
   return (
-    <div className="panel">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, flexWrap: 'wrap', gap: 10 }}>
-        <div>
-          <span style={{ color: 'var(--accent)', fontSize: '0.82rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-            Puzzle {puzzleIdx + 1} / {puzzles.length} • Lichess {activePuzzle.rating} • {activePuzzle.theme}
-          </span>
-          <h2 style={{ margin: '4px 0 0', fontSize: '1.45rem' }}>
-            {activePuzzle.title} —{' '}
-            <span style={{ color: '#fbbf24' }}>
-              {turn} {activePuzzle.isMate ? 'to Move & Checkmate' : 'to Move — Best Move'}
-            </span>
-          </h2>
+    <div className="game chess">
+      <div className="gamebar">
+        <div className="gamebar__meters">
+          <span className="chip">Puzzle {puzzleIdx + 1} of {puzzles.length}</span>
+          <Hearts left={attemptsLeft} max={chessData.maxAttempts || 5} />
+          <Fuse label="Clock, −2/sec" left={MAX_CHESS_TIME - elapsed} max={MAX_CHESS_TIME} rate={2} burning={!allPuzzlesDone} />
+          {!allPuzzlesDone && <Stake value={bestAverage - elapsed * 2} gain={bestAverage} />}
         </div>
-        {!(finished && puzzleIdx + 1 >= puzzles.length) && (
-          <button className="btn btn-skip" onClick={onSkip} type="button">
-            <SkipForward size={16} /> Skip (F)
-          </button>
-        )}
+        {!allPuzzlesDone && <SkipButton onSkip={onSkip} />}
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, fontSize: '0.9rem', color: 'var(--text-muted)' }}>
-        <span>Chances remaining: <strong style={{ color: attemptsLeft <= 2 ? '#f87171' : '#4ade80' }}>{attemptsLeft} / 5</strong></span>
-        {totalMoves > 1 && (
-          <span>Move: <strong style={{ color: 'var(--accent)' }}>{Math.min(step + 1, totalMoves)} / {totalMoves}</strong></span>
-        )}
-        <span>Wrong move penalty: <strong>-20 pts</strong></span>
-      </div>
-
+      <div className="chess__cols">
       <div className="chess-board-wrap">
         <div
           className={`chess-eval-bar ${playerColor === 'b' ? 'flipped' : ''}`}
@@ -284,6 +327,7 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
               return (
                 <div
                   key={sq}
+                  data-sq={sq}
                   className={[
                     'chess-square',
                     isLight ? 'light' : 'dark',
@@ -324,167 +368,90 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip }) {
         </div>
       </div>
 
-      {lastAnalysis && (
-        <div
-          className="chess-rating-banner"
-          style={{
-            background: lastAnalysis.bg || 'var(--bg-card)',
-            borderColor: lastAnalysis.color || 'var(--border)',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span
-              style={{
-                width: 28,
-                height: 28,
-                borderRadius: '50%',
-                background: lastAnalysis.color,
-                color: '#0b1120',
-                fontFamily: 'var(--font-mono)',
-                fontWeight: 900,
-                fontSize: '0.82rem',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
-              }}
-            >
-              {lastAnalysis.symbol}
-            </span>
-            <div>
-              <div style={{ fontWeight: 800, color: lastAnalysis.color, fontSize: '0.94rem' }}>
-                {lastAnalysis.playedMoveSan} is {lastAnalysis.label}
-              </div>
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                {lastAnalysis.explanation}
-              </div>
-            </div>
-          </div>
-          <div style={{ textAlign: 'right', fontFamily: 'var(--font-mono)', fontSize: '0.8rem' }}>
-            <div style={{ fontWeight: 800, color: 'var(--text)' }}>
-              {lastAnalysis.evalAfter?.display || '0.00'}
-            </div>
-            <div style={{ color: 'var(--text-muted)' }}>
-              {lastAnalysis.accuracy}% acc
-            </div>
-          </div>
-        </div>
-      )}
-
-      {statusMsg && !finished && (
-        <p style={{ textAlign: 'center', color: '#fb923c', fontWeight: 600, marginTop: 12 }}>{statusMsg}</p>
-      )}
-
-      {finished && (
-        <div style={{ background: 'rgba(56, 189, 248, 0.08)', border: '1px solid rgba(56, 189, 248, 0.35)', borderRadius: 14, padding: 18, marginTop: 16 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-            <div>
-              <div style={{ fontSize: '1.15rem', fontWeight: 700, color: finished.won ? '#4ade80' : '#f87171', display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Crown size={18} />{' '}
-                {finished.won
-                  ? activePuzzle.isMate
-                    ? 'Checkmate Delivered!'
-                    : 'Puzzle Solved!'
-                  : `Failed! Solution was ${Array.isArray(finished.solution) ? finished.solution.join(' ') : finished.solution}`}
-              </div>
-              <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: 4 }}>
-                Wrong attempts: {wrongMoves} (-{wrongMoves * 20} pts)
-                {puzzleReview ? ` • Stockfish 19 Lite Accuracy: ${puzzleReview.accuracy}%` : ''}
-              </div>
-            </div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, fontFamily: 'var(--font-mono)', color: finished.won ? '#4ade80' : '#f87171' }}>
-              +{finished.score} / 100
-            </div>
+        <div className="chess__side">
+          <div className="panel brief">
+            <h2>{turn} {activePuzzle.isMate ? 'to move and checkmate' : 'to move'}</h2>
+            <p>{activePuzzle.theme}. Rated {activePuzzle.rating} on Lichess.</p>
+            {totalMoves > 1 && <p>Move {Math.min(step + 1, totalMoves)} of {totalMoves}</p>}
+            {!finished && <p className="brief__status" role="status">{statusMsg || 'Pick a piece, then pick where it goes.'}</p>}
           </div>
 
-          {puzzleReview && (
-            <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid rgba(148,163,184,0.16)' }}>
-              <div className="chess-review-grid">
-                {RATING_ORDER.filter((key) => puzzleReview.counts?.[key] > 0).map((key) => {
-                  const meta = RATING_STYLE[key];
-                  return (
-                    <span
-                      key={key}
-                      className="chess-rating-chip"
-                      style={{
-                        background: meta.bg,
-                        color: meta.color,
-                        border: `1px solid ${meta.color}`,
-                      }}
-                    >
-                      <span>{meta.symbol}</span>
-                      <span>{puzzleReview.counts[key]}× {meta.label}</span>
-                    </span>
-                  );
-                })}
+          {lastAnalysis && !finished && (
+            <div className="panel verdict" style={{ '--tone': lastAnalysis.color }}>
+              <span className="verdict__mark">{lastAnalysis.symbol}</span>
+              <div>
+                <strong>{lastAnalysis.playedMoveSan}: {lastAnalysis.label}</strong>
+                <p>{lastAnalysis.explanation}</p>
+              </div>
+              <div className="verdict__eval">
+                <strong>{lastAnalysis.evalAfter?.display || '0.00'}</strong>
+                <span>{lastAnalysis.accuracy}% accurate</span>
+              </div>
+            </div>
+          )}
+
+          {finished && (
+            <div className={`panel result ${finished.won ? 'result--won' : 'result--lost'}`}>
+              <div className="result__row">
+                {!finished.won && <Wreck kind="heart" still className="result__wreck" />}
+                <div>
+                  <h3 className="result__title">
+                    {finished.won ? (activePuzzle.isMate ? 'Checkmate!' : 'Puzzle solved') : 'Puzzle lost'}
+                  </h3>
+                  <p>
+                    {finished.won
+                      ? wrongMoves === 0
+                        ? 'No wrong moves.'
+                        : `${wrongMoves} wrong ${wrongMoves === 1 ? 'move' : 'moves'}, −${wrongMoves * 20} points.`
+                      : `The answer was ${solution}.`}
+                    {puzzleReview ? ` Stockfish accuracy ${puzzleReview.accuracy}%.` : ''}
+                  </p>
+                </div>
+                <div className="result__gain">
+                  <strong>+{finished.score}</strong>
+                  <span>of 100</span>
+                </div>
               </div>
 
-              <div className="chess-review-list">
-                {puzzleReview.moves.map((m, i) => (
-                  <div className="chess-review-row" key={`${m.step}-${m.playedMove}-${i}`}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <span
-                        style={{
-                          minWidth: 22,
-                          height: 20,
-                          borderRadius: 999,
-                          background: m.color,
-                          color: '#0b1120',
-                          fontFamily: 'var(--font-mono)',
-                          fontWeight: 900,
-                          fontSize: '0.7rem',
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          padding: '0 4px',
-                        }}
-                      >
-                        {m.symbol}
-                      </span>
-                      <strong>{m.playedMoveSan}</strong>
-                      <span style={{ color: m.color, fontWeight: 700 }}>{m.label}</span>
-                      {!m.correct && m.bestMoveSan && (
-                        <span style={{ color: 'var(--text-muted)' }}>
-                          (best: {m.bestMoveSan})
+              {puzzleReview && (
+                <>
+                  <div className="review__chips">
+                    {RATING_ORDER.filter((key) => puzzleReview.counts?.[key] > 0).map((key) => {
+                      const meta = RATING_STYLE[key];
+                      return (
+                        <span key={key} style={{ '--tone': meta.color }}>
+                          <b>{meta.symbol}</b> {puzzleReview.counts[key]} {meta.label}
                         </span>
-                      )}
-                    </div>
-                    <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>
-                      {m.evalAfter?.display || '0.00'} • {m.accuracy}%
-                    </span>
+                      );
+                    })}
                   </div>
-                ))}
-              </div>
-            </div>
-          )}
-          {puzzleIdx + 1 < puzzles.length ? (
-            <button className="btn btn-primary" style={{ width: '100%', marginTop: 14 }} onClick={handleNextPuzzle}>
-              Next Puzzle ({puzzleIdx + 2} / {puzzles.length})
-            </button>
-          ) : (
-            <div style={{ marginTop: 14, borderTop: '1px solid var(--border)', paddingTop: 12 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, fontSize: '0.92rem' }}>
-                <span>
-                  {puzzles.length} Puzzles Total:{' '}
-                  <strong style={{ color: '#4ade80' }}>
-                    {puzzleScores.reduce((a, b) => a + b, 0)} / {puzzles.length * 100}
-                  </strong>
-                </span>
-                <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 800, color: 'var(--accent)' }}>
-                  Gauntlet: +{Math.round(puzzleScores.reduce((a, b) => a + b, 0) / puzzles.length)} / 100
-                </span>
-              </div>
-              <button
-                className="btn btn-primary"
-                style={{ width: '100%' }}
-                onClick={() => onComplete(Math.round(puzzleScores.reduce((a, b) => a + b, 0) / puzzles.length))}
-              >
-                <CheckCircle2 size={18} /> Finish Chess &amp; Continue
-              </button>
+                  <div className="review__list">
+                    {puzzleReview.moves.map((m, idx) => (
+                      <div key={`${m.step}-${m.playedMove}-${idx}`} style={{ '--tone': m.color }}>
+                        <b>{m.symbol}</b>
+                        <span>
+                          {m.playedMoveSan} {m.label}
+                          {!m.correct && m.bestMoveSan ? `, best was ${m.bestMoveSan}` : ''}
+                        </span>
+                        <span>{m.evalAfter?.display || '0.00'}</span>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+
+              {puzzleIdx + 1 < puzzles.length ? (
+                <NextButton onClick={handleNextPuzzle}>Next puzzle</NextButton>
+              ) : (
+                <>
+                  <p>All puzzles: {scoreSum} of {puzzles.length * 100}. That adds +{runPoints} to your run.</p>
+                  <NextButton onClick={() => onComplete(runPoints, scoreSum > 0)}>Continue</NextButton>
+                </>
+              )}
             </div>
           )}
         </div>
-      )}
+      </div>
     </div>
   );
 }

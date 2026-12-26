@@ -1,12 +1,11 @@
-import { useEffect, useState } from 'react';
-import { Flame, Play, ShieldAlert, Timer, Zap } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+
 import {
   BASE_SCORE,
   GAME_META,
   computeGameRank,
   computeTotalRank,
   formatTime,
-  getRankColorClass,
   getTensionStage,
 } from './utils/scoring';
 import EralyGame from './components/games/EralyGame';
@@ -16,6 +15,29 @@ import WikiTriviaGame from './components/games/WikiTriviaGame';
 import GlobleGame from './components/games/GlobleGame';
 import SummaryView from './components/SummaryView';
 import LeaderboardPanel from './components/LeaderboardPanel';
+import Scene from './pixel/Scene';
+import FxOverlay from './pixel/FxOverlay';
+import StageCard from './pixel/StageCard';
+import TimeUp from './components/TimeUp';
+import PixelIcon from './pixel/PixelIcon';
+import FrontFx from './pixel/FrontFx';
+import GlassFx from './pixel/GlassFx';
+import Postcard from './pixel/Postcard';
+import { wipe } from './pixel/front';
+import HeroBubble from './pixel/HeroBubble';
+import RunnerChip from './pixel/RunnerChip';
+import { Combo, ScorePlate } from './pixel/Hud';
+import { Rank } from './pixel/ui';
+import { loadGlobe } from './pixel/globeLoader';
+import { loadPicture } from './pixel/pixelate';
+import { fx, setStage } from './pixel/fx';
+import { isMuted, setMuted } from './pixel/sfx';
+import { loadRecords, saveRun } from './utils/records';
+import { api, onServer } from './utils/api';
+
+// Which landscape each game is played in. 'era' follows the year the player picks.
+const GAME_WORLD = { eraly: 'era', wordle: 'grove', chess: 'kingdom', wikitrivia: 'museum', globle: 'moon' };
+const GAME_PICTURE = { ...GAME_WORLD, eraly: 'edo' };
 
 export default function App() {
   const [phase, setPhase] = useState('home'); // 'home' | 'playing' | 'summary'
@@ -26,30 +48,54 @@ export default function App() {
   const [totalSeconds, setTotalSeconds] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [transition, setTransition] = useState(null); // { prev: result | null, nextIdx, recap } while running to the next stage
+  const [muted, setMutedState] = useState(isMuted);
+  const [settled, setSettled] = useState(false); // the current game is decided, so its clock has stopped
+  const [records, setRecords] = useState(loadRecords);
+  const [server, setServer] = useState('ok'); // 'ok' | 'waiting' for an answer | 'lost' when it no longer knows this run
+  const [outcome, setOutcome] = useState(null); // { before, isBest } once a run is over
+  const advancingRef = useRef(false);
+  const leavingRef = useRef(false);
 
-  // Active stopwatch during gameplay
+  // Active stopwatch during gameplay (stopped between stages and once a game is decided)
   useEffect(() => {
-    if (phase !== 'playing') return;
+    if (phase !== 'playing' || transition || settled || server === 'lost') return;
     const id = setInterval(() => {
       setGameSeconds((s) => s + 1);
       setTotalSeconds((s) => s + 1);
     }, 1000);
     return () => clearInterval(id);
-  }, [phase, currentIdx]);
+  }, [phase, currentIdx, server, settled, transition]);
+
+  useEffect(() => onServer((state) => setServer((was) => (state !== 'back' ? state : was === 'lost' ? was : 'ok'))), []);
+
+  // Shape the globe while the player is still on the title screen, so no game has to wait for it.
+  useEffect(() => {
+    const id = setTimeout(() => loadGlobe().catch(() => {}), 1800);
+    return () => clearTimeout(id);
+  }, []);
+
+  const handleSettled = useCallback(() => setSettled(true), []);
 
   async function startNewRun() {
     setLoading(true);
     setError('');
     try {
-      const res = await fetch('/api/run/new');
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Failed to start run');
+      const data = await api('/api/run/new');
       setRunData(data);
+      setServer('ok');
+      // The pictures for the timeline can travel while other games are played.
+      for (const c of [data.wikitrivia.anchor, ...data.wikitrivia.queue]) if (c.image) loadPicture(c.image).catch(() => {});
       setCurrentIdx(0);
       setResults([]);
       setGameSeconds(0);
       setTotalSeconds(0);
+      setSettled(false);
+      setTransition({ prev: null, nextIdx: 0 });
+      advancingRef.current = true;
       setPhase('playing');
+      window.scrollTo(0, 0);
+      fx('start');
     } catch (err) {
       setError(err.message);
     } finally {
@@ -69,181 +115,275 @@ export default function App() {
     Math.min(1000, BASE_SCORE + completedEarned - completedTimePenalty - activeTimePenalty)
   );
   const liveRank = computeTotalRank(liveScore);
-  const tension = getTensionStage(gameSeconds);
+  const tension = settled || !currentMeta ? 'calm' : getTensionStage(gameSeconds, currentMeta.maxTimeSec);
 
-  function recordAndAdvance(earned, skipped = false) {
-    // Each game represents 100 pts of the 500 starting time-pool; skipping forfeits that 100-pt share.
-    const timePenalty = skipped ? 100 : gameSeconds * currentMeta.timeRate;
-    const rank = computeGameRank(earned, skipped);
-    const entry = {
-      gameId: currentGameId,
-      earned: skipped ? 0 : earned,
-      timeSec: gameSeconds,
-      timePenalty,
-      rank,
-      skipped,
-    };
-    const nextResults = [...results, entry];
-    setResults(nextResults);
-    setGameSeconds(0);
+  const recordAndAdvance = useCallback(
+    (earned, { skipped = false, timedOut = false, failed = false, recap = null } = {}) => {
+      if (!currentGameId || !currentMeta || advancingRef.current) return;
+      advancingRef.current = true;
+      // Each game represents 100 pts of the 500 starting time-pool; skipping/timeout forfeits that 100-pt share.
+      const timePenalty = skipped ? 100 : gameSeconds * currentMeta.timeRate;
+      const rank = computeGameRank(earned, skipped);
+      const entry = {
+        gameId: currentGameId,
+        earned: skipped ? 0 : earned,
+        timeSec: gameSeconds,
+        timePenalty,
+        rank,
+        skipped,
+        timedOut,
+        failed,
+      };
+      setResults((prev) => [...prev, entry]);
+      setGameSeconds(0);
+      setSettled(false);
 
-    if (currentIdx + 1 >= runData.gameOrder.length) {
+      setTransition({ prev: entry, nextIdx: currentIdx + 1, recap });
+      window.scrollTo(0, 0);
+      fx(timedOut ? 'timeout' : skipped ? 'skip' : 'stage');
+    },
+    [currentGameId, currentIdx, currentMeta, gameSeconds]
+  );
+
+  // The broken clock has been seen: run on to the next stage.
+  function leaveTimeUp() {
+    setTransition((t) => ({ ...t, prev: null }));
+    window.scrollTo(0, 0);
+    fx('stage');
+  }
+
+  // The timer and a key press can both ask to go on. The first one wins.
+  function finishTransition() {
+    if (leavingRef.current) return;
+    leavingRef.current = true;
+    wipe(() => {
+      leavingRef.current = false;
+      enterStage();
+    });
+  }
+
+  function enterStage() {
+    advancingRef.current = false;
+    const { nextIdx } = transition;
+    setTransition(null);
+    if (nextIdx >= runData.gameOrder.length) {
+      setOutcome(saveRun(results, finalTotalScore, finalTotalRank, totalSeconds));
       setPhase('summary');
+      fx(mood === 'low' ? 'wrong' : 'finish');
     } else {
-      setCurrentIdx((i) => i + 1);
+      setCurrentIdx(nextIdx);
     }
   }
 
+  function goHome() {
+    if (leavingRef.current) return;
+    wipe(showHome);
+  }
+
+  function showHome() {
+    setServer('ok');
+    setTransition(null);
+    advancingRef.current = false;
+    setSettled(false);
+    setRecords(loadRecords());
+    setPhase('home');
+    fx('home');
+    window.scrollTo(0, 0);
+  }
+
+  function toggleSound() {
+    setMuted(!muted);
+    setMutedState(!muted);
+    if (muted) fx('click');
+  }
   const finalTotalScore = Math.max(
     0,
     Math.min(1000, BASE_SCORE + completedEarned - completedTimePenalty)
   );
   const finalTotalRank = computeTotalRank(finalTotalScore);
 
+  // Keep the background in step with where the player is.
+  const late = transition?.prev?.timedOut ? transition.prev : null; // still looking at the game the clock won
+  const stageIdx = transition && !late ? transition.nextIdx : currentIdx;
+  const stageGame = runData?.gameOrder?.[stageIdx] || null;
+  const mood = ['D', 'F'].includes(finalTotalRank) ? 'low' : null;
+  useEffect(() => {
+    setStage({ preview: null });
+    if (phase === 'home') setStage({ world: 'home', running: true, mood: null });
+    else if (phase === 'summary' || !stageGame) setStage({ world: 'finish', running: Boolean(transition), mood });
+    else setStage({ world: GAME_WORLD[stageGame], year: 1750, running: Boolean(transition) && !late, mood: late ? 'dazed' : null });
+  }, [late, mood, phase, stageGame, transition]);
+
+  useEffect(() => {
+    if (phase === 'playing' && !transition && (tension === 'critical' || tension === 'urgent')) fx('tick');
+  }, [phase, tension, transition]);
+
+  const gameProps = runData && {
+    runId: runData.runId,
+    onComplete: (score, won = true) => recordAndAdvance(score, { failed: !won }),
+    // `recap` is what the player had so far. The time’s up screen shows it next to the answer.
+    onSkip: (timedOut = false, recap = null) => recordAndAdvance(0, { skipped: true, timedOut: Boolean(timedOut), recap }),
+    onSettled: handleSettled,
+  };
+
   return (
-    <div className="app-shell">
-      {/* Top HUD */}
-      <header className="hud-bar">
-        <div className="brand-title" style={{ cursor: 'pointer' }} onClick={() => setPhase('home')}>
-          <Zap size={22} color="#38bdf8" />
-          <span>CHRONO TRIVIA</span>
-          <span style={{ fontSize: '0.72rem', background: 'rgba(56,189,248,0.15)', color: '#38bdf8', padding: '2px 8px', borderRadius: 6 }}>
-            DAILY GAUNTLET
-          </span>
-        </div>
+    <>
+      <Scene />
+      <HeroBubble />
+      <FxOverlay />
+      <GlassFx />
+      <FrontFx />
 
-        {phase === 'playing' && (
-          <div className="hud-stats">
-            <div className="stat-pill">
-              <span className="stat-label">Score</span>
-              <strong>{liveScore}</strong>
-              <span className={`rank-badge ${getRankColorClass(liveRank)}`}>{liveRank}</span>
-            </div>
-
-            <div className={`tension-timer tension-${tension}`}>
-              {tension === 'critical' ? <ShieldAlert size={18} /> : tension === 'urgent' ? <Flame size={18} /> : <Timer size={18} />}
-              <span>{formatTime(gameSeconds)}</span>
-              <span style={{ fontSize: '0.72rem', opacity: 0.85 }}>
-                {currentMeta?.timeRate ? `(-${currentMeta.timeRate}/s)` : '(200-pt pool)'}
-              </span>
-            </div>
-
-            <div className="stat-pill">
-              <span className="stat-label">Total</span>
-              <span>{formatTime(totalSeconds)}</span>
-            </div>
+      <div className="app">
+        <header className="hud">
+          <div className="hud__side">
+            {phase !== 'home' && (
+              <button className="btn btn--icon" type="button" onClick={goHome} title={phase === 'playing' ? 'Quit this run' : 'Home'} aria-label={phase === 'playing' ? 'Quit this run' : 'Home'}>
+                <PixelIcon name="home" size={20} />
+              </button>
+            )}
+            {phase === 'playing' && (
+              <div className={`plate timer timer--${late ? 'critical' : tension}`}>
+                <PixelIcon name="clock" size={20} />
+                <strong>{formatTime(late ? GAME_META[late.gameId].maxTimeSec : gameSeconds)}</strong>
+                {stageGame && <span>of {formatTime(GAME_META[stageGame].maxTimeSec)}</span>}
+              </div>
+            )}
           </div>
-        )}
-      </header>
 
-      {/* Home Screen */}
-      {phase === 'home' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
-          <div className="panel" style={{ textAlign: 'center', padding: '38px 24px' }}>
-            <h1 style={{ margin: '0 0 10px', fontSize: 'clamp(1.8rem, 4vw, 2.7rem)', letterSpacing: '-0.03em' }}>
-              5 Trivia Games. 1 Ticking Clock.
-            </h1>
-            <p style={{ margin: '0 auto 24px', maxWidth: 640, color: 'var(--text-muted)', fontSize: '1.02rem', lineHeight: 1.6 }}>
-              Start with <strong>500 points</strong>. Earn up to <strong>+100</strong> in each randomized trivia
-              (Eraly, Wordle, Chess Mate, WikiTrivia, Globle) while racing the tension timer to reach{' '}
-              <strong>S+ (950–1000)</strong>!
-            </p>
+          {phase === 'playing' && runData && (
+            <ol className="route" aria-label="Stages">
+              {runData.gameOrder.map((gId, idx) => {
+                const done = results[idx];
+                const active = idx === stageIdx;
+                return (
+                  <li key={gId} className={`${active ? 'is-active' : ''} ${done ? 'is-done' : ''}`} aria-current={active ? 'step' : undefined} title={GAME_META[gId].name}>
+                    {done ? <Rank rank={done.rank} /> : <PixelIcon name={gId} size={22} />}
+                    <span className="sr-only">{GAME_META[gId].name}</span>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
 
-            {error && <p style={{ color: 'var(--red)', marginBottom: 14 }}>{error}</p>}
-
-            <button className="btn btn-primary" style={{ padding: '14px 32px', fontSize: '1.05rem' }} onClick={startNewRun} disabled={loading}>
-              <Play size={20} /> {loading ? 'Shuffling Gauntlet...' : 'Start Randomized Gauntlet'}
+          <div className="hud__side hud__side--end">
+            {phase === 'playing' && (
+              <>
+                <Combo />
+                <ScorePlate score={liveScore} rank={liveRank} />
+              </>
+            )}
+            <button className="btn btn--icon" type="button" onClick={toggleSound} aria-pressed={!muted} title={muted ? 'Turn sound on' : 'Turn sound off'} aria-label="Sound">
+              <PixelIcon name={muted ? 'mute' : 'sound'} size={20} />
             </button>
-
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12, marginTop: 28, textAlign: 'left' }}>
-              {Object.values(GAME_META).map((g) => (
-                <div key={g.id} style={{ background: 'var(--bg-card)', border: '1px solid var(--border)', borderRadius: 14, padding: 14 }}>
-                  <div style={{ fontWeight: 700, marginBottom: 3 }}>{g.name}</div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: 6 }}>{g.subtitle}</div>
-                  <div style={{ fontSize: '0.76rem', fontFamily: 'var(--font-mono)', color: '#fbbf24' }}>{g.penaltyLabel}</div>
-                </div>
-              ))}
-            </div>
           </div>
+        </header>
 
-          <LeaderboardPanel />
-        </div>
-      )}
+        {phase === 'home' && (
+          <main className="home">
+            <section className="home__hero">
+              <h1 className="logo">
+                <span>Chrono</span>
+                <span>Trivia</span>
+              </h1>
+              <p className="home__pitch">
+                Five quick games in a shuffled order. Start with 500 points, win up to 100 in each,
+                and beat the clock to reach rank S+.
+              </p>
+              {error && <p className="notice notice--bad" role="alert">{error}</p>}
+              <button className="btn btn--go btn--huge" type="button" onClick={startNewRun} disabled={loading}>
+                <PixelIcon name="play" size={24} /> {loading ? 'Shuffling…' : 'Start run'}
+              </button>
+              {records.best && (
+                <p className="home__best">
+                  <PixelIcon name="trophy" size={20} /> Your best run: <strong>{records.best.score}</strong> <Rank rank={records.best.rank} /> in {formatTime(records.best.timeSec)}
+                </p>
+              )}
+              <div className="home__gap" />
+              <RunnerChip />
+              <ul className="home__games" aria-label="Games in a run">
+                {Object.values(GAME_META).map((g) => (
+                  <li key={g.id} onPointerEnter={(e) => e.pointerType === 'mouse' && setStage({ preview: GAME_PICTURE[g.id] })} onPointerLeave={() => setStage({ preview: null })}>
+                    <Postcard world={GAME_PICTURE[g.id]} />
+                    <span className="home__name"><PixelIcon name={g.id} size={24} /> {g.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
 
-      {/* Playing Screen */}
-      {phase === 'playing' && runData && (
-        <div>
-          <div className="gauntlet-stepper">
-            {runData.gameOrder.map((gId, idx) => {
-              const doneRes = results[idx];
-              const isActive = idx === currentIdx;
-              return (
-                <div key={gId} className={`step-chip ${isActive ? 'active' : ''} ${doneRes ? 'done' : ''}`}>
-                  <span>{idx + 1}. {GAME_META[gId].name}</span>
-                  {doneRes ? (
-                    <span className={`rank-badge ${getRankColorClass(doneRes.rank)}`} style={{ minWidth: 28, padding: '2px 6px', fontSize: '0.75rem' }}>
-                      {doneRes.rank}
-                    </span>
-                  ) : isActive ? (
-                    <span style={{ fontSize: '0.75rem', color: 'var(--accent)', fontWeight: 700 }}>LIVE</span>
-                  ) : null}
-                </div>
-              );
-            })}
-          </div>
+            <section className="home__more">
+              <LeaderboardPanel />
+              <div className="panel rules">
+                <h2>How points work</h2>
+                {Object.values(GAME_META).map((g) => (
+                  <div key={g.id} className="rules__row">
+                    <PixelIcon name={g.id} size={30} />
+                    <div>
+                      <h3>{g.name}</h3>
+                      <p>{g.subtitle}</p>
+                      <p className="rules__cost">{g.penaltyLabel}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </main>
+        )}
 
-          {currentGameId === 'eraly' && (
-            <EralyGame
-              runId={runData.runId}
-              eventData={runData.eraly}
-              onComplete={(score) => recordAndAdvance(score, false)}
-              onSkip={() => recordAndAdvance(0, true)}
-            />
-          )}
-          {currentGameId === 'wordle' && (
-            <WordleGame
-              runId={runData.runId}
-              wordleData={runData.wordle}
-              onComplete={(score) => recordAndAdvance(score, false)}
-              onSkip={() => recordAndAdvance(0, true)}
-            />
-          )}
-          {currentGameId === 'chess' && (
-            <ChessGame
-              runId={runData.runId}
-              chessData={runData.chess}
-              onComplete={(score) => recordAndAdvance(score, false)}
-              onSkip={() => recordAndAdvance(0, true)}
-            />
-          )}
-          {currentGameId === 'wikitrivia' && (
-            <WikiTriviaGame
-              runId={runData.runId}
-              wikiData={runData.wikitrivia}
-              onComplete={(score) => recordAndAdvance(score, false)}
-              onSkip={() => recordAndAdvance(0, true)}
-            />
-          )}
-          {currentGameId === 'globle' && (
-            <GlobleGame
-              runId={runData.runId}
-              onComplete={(score) => recordAndAdvance(score, false)}
-              onSkip={() => recordAndAdvance(0, true)}
-            />
-          )}
-        </div>
-      )}
+        {phase === 'playing' && runData && (
+          <main className="play">
+            {server === 'lost' ? (
+              <section className="panel lost" role="alert">
+                <h2>This run is over</h2>
+                <p>The game server was restarted and no longer knows it. Your best scores are safe.</p>
+                {error && <p className="notice notice--bad">{error}</p>}
+                <button className="btn btn--go btn--wide" type="button" onClick={startNewRun} disabled={loading}>
+                  <PixelIcon name="again" size={20} /> {loading ? 'Shuffling…' : 'Start a new run'}
+                </button>
+              </section>
+            ) : late ? (
+              <TimeUp
+                entry={late}
+                recap={transition.recap}
+                runId={runData.runId}
+                nextName={GAME_META[runData.gameOrder[transition.nextIdx]]?.name}
+                onDone={leaveTimeUp}
+              />
+            ) : transition ? (
+              <StageCard
+                key={transition.nextIdx}
+                prev={transition.prev}
+                nextId={stageGame}
+                picture={GAME_PICTURE[stageGame] ?? 'finish'}
+                stageNo={transition.nextIdx + 1}
+                total={runData.gameOrder.length}
+                onDone={finishTransition}
+              />
+            ) : (
+              <>
+                {currentGameId === 'eraly' && <EralyGame {...gameProps} eventData={runData.eraly} />}
+                {currentGameId === 'wordle' && <WordleGame {...gameProps} />}
+                {currentGameId === 'chess' && <ChessGame {...gameProps} chessData={runData.chess} />}
+                {currentGameId === 'wikitrivia' && <WikiTriviaGame {...gameProps} wikiData={runData.wikitrivia} />}
+                {currentGameId === 'globle' && <GlobleGame {...gameProps} />}
+              </>
+            )}
+          </main>
+        )}
 
-      {/* Summary Screen */}
-      {phase === 'summary' && (
-        <SummaryView
-          results={results}
-          totalScore={finalTotalScore}
-          totalTimeSec={totalSeconds}
-          totalRank={finalTotalRank}
-          onPlayAgain={startNewRun}
-        />
-      )}
-    </div>
+        {server === 'waiting' && <p className="notice notice--warn away" role="status">Waiting for the game server…</p>}
+
+        {phase === 'summary' && (
+          <SummaryView
+            results={results}
+            totalScore={finalTotalScore}
+            totalTimeSec={totalSeconds}
+            totalRank={finalTotalRank}
+            outcome={outcome}
+            onPlayAgain={startNewRun}
+          />
+        )}
+      </div>
+    </>
   );
 }

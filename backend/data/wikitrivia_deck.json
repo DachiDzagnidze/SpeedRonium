@@ -1,0 +1,2542 @@
+[
+ {
+  "id": "wd-1",
+  "year": -776,
+  "title": "First Olympic Games are held",
+  "category": "Festival in ancient Greece",
+  "icon": "sport",
+  "summary": "The ancient Olympic Games, or the ancient Olympics, were a series of athletic competitions among representatives of city-states and one of the…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/GR-olympia-palaestra.jpg/330px-GR-olympia-palaestra.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Ancient_Olympic_Games"
+ },
+ {
+  "id": "wd-2",
+  "year": -753,
+  "title": "Rome is founded",
+  "category": "City of legend",
+  "icon": "building",
+  "summary": "Archaeological evidence indicates that Rome developed from the gradual union of several hilltop villages during the Final Bronze Age or early Iron…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Kapitolinische_W%C3%B6lfin_Museum_Capitolini.jpg/330px-Kapitolinische_W%C3%B6lfin_Museum_Capitolini.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Founding_of_Rome"
+ },
+ {
+  "id": "wd-3",
+  "year": -490,
+  "title": "Battle of Marathon",
+  "category": "Greeks against Persians",
+  "icon": "sword",
+  "summary": "The Battle of Marathon took place in 490 BC during the first Persian invasion of Greece.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Scene_of_the_Battle_of_Marathon.jpg/330px-Scene_of_the_Battle_of_Marathon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Battle_of_Marathon"
+ },
+ {
+  "id": "wd-4",
+  "year": -399,
+  "title": "Socrates is put on trial",
+  "category": "Greek philosopher",
+  "icon": "person",
+  "summary": "The Trial of Socrates was held to determine the philosopher's guilt of two charges against the city of Athens: asebeia and corruption of the youth.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Socrates_Louvre.jpg/330px-Socrates_Louvre.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Trial_of_Socrates"
+ },
+ {
+  "id": "wd-5",
+  "year": -331,
+  "title": "Alexandria is founded",
+  "category": "City in Egypt",
+  "icon": "building",
+  "summary": "Alexandria is a major city in Egypt and a major city in North Africa.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/San_Stefano_Grand_Plaza.JPG/330px-San_Stefano_Grand_Plaza.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Alexandria"
+ },
+ {
+  "id": "wd-6",
+  "year": -218,
+  "title": "Hannibal crosses the Alps",
+  "category": "March with elephants",
+  "icon": "sword",
+  "summary": "Hannibal's crossing of the Alps in 218 BC was one of the major events of the Second Punic War and one of the most celebrated achievements of any…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Hannibal_traverse_le_Rh%C3%B4ne_Henri_Motte_1878.jpg/330px-Hannibal_traverse_le_Rh%C3%B4ne_Henri_Motte_1878.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Hannibal%27s_crossing_of_the_Alps"
+ },
+ {
+  "id": "wd-7",
+  "year": -44,
+  "title": "Julius Caesar is assassinated",
+  "category": "Roman dictator",
+  "icon": "crown",
+  "summary": "Julius Caesar, the Roman dictator, was assassinated on the Ides of March, 44 BC, by a group of senators during a Senate session at the Curia of…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Vincenzo_Camuccini_-_La_morte_di_Cesare_%28cropped_3-2%29.jpg/330px-Vincenzo_Camuccini_-_La_morte_di_Cesare_%28cropped_3-2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Assassination_of_Julius_Caesar"
+ },
+ {
+  "id": "wd-8",
+  "year": -30,
+  "title": "Cleopatra dies",
+  "category": "Queen of Egypt",
+  "icon": "crown",
+  "summary": "Cleopatra VII Thea Philopator was Queen of the Ptolemaic Kingdom of Egypt from 51 to 30 BC, and the last active pharaoh of the Hellenistic period.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Kleopatra-VII.-Altes-Museum-Berlin1.jpg/330px-Kleopatra-VII.-Altes-Museum-Berlin1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Cleopatra"
+ },
+ {
+  "id": "wd-9",
+  "year": 79,
+  "title": "Vesuvius buries Pompeii",
+  "category": "Volcanic eruption",
+  "icon": "disaster",
+  "summary": "Pompeii was a city in what is now the municipality of Pompei, near Naples, in the Campania region of Italy.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Il_cratere_del_Vulcano_-_panoramio.jpg/330px-Il_cratere_del_Vulcano_-_panoramio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Pompeii"
+ },
+ {
+  "id": "wd-10",
+  "year": 80,
+  "title": "The Colosseum opens",
+  "category": "Arena in Rome",
+  "icon": "building",
+  "summary": "The Colosseum is an elliptical amphitheatre in the centre of the city of Rome, Italy, just east of the Roman Forum.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/330px-Colosseo_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Colosseum"
+ },
+ {
+  "id": "wd-11",
+  "year": 313,
+  "title": "Rome allows Christianity",
+  "category": "Edict of Milan",
+  "icon": "book",
+  "summary": "The Edict of Milan was the 13 February 313 AD agreement to treat Christians benevolently within the Roman Empire and allow religious freedom more…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Constantine_I_the_Great.jpg/330px-Constantine_I_the_Great.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Edict_of_Milan"
+ },
+ {
+  "id": "wd-12",
+  "year": 410,
+  "title": "The Visigoths sack Rome",
+  "category": "Fall of a capital",
+  "icon": "sword",
+  "summary": "The sack of Rome on 24 August 410 AD was undertaken by the Visigoths led by their king, Alaric.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Visigoths_sack_Rome.jpg/330px-Visigoths_sack_Rome.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Sack_of_Rome_(410)"
+ },
+ {
+  "id": "wd-13",
+  "year": 476,
+  "title": "The last western Roman emperor falls",
+  "category": "End of an empire",
+  "icon": "crown",
+  "summary": "Romulus Augustus, nicknamed Augustulus, was the last Roman emperor of the West from 31 October 475 until 4 September 476.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Gold_Solidus_of_Romulus_Augustulus.jpg/330px-Gold_Solidus_of_Romulus_Augustulus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Romulus_Augustulus"
+ },
+ {
+  "id": "wd-14",
+  "year": 537,
+  "title": "Hagia Sophia opens",
+  "category": "Church in Constantinople",
+  "icon": "building",
+  "summary": "Hagia Sophia, officially the Hagia Sophia Grand Mosque, is a mosque and a major cultural and historical site in Istanbul, Turkey.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Hagia_Sophia_%28228968325%29.jpeg/330px-Hagia_Sophia_%28228968325%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Hagia_Sophia"
+ },
+ {
+  "id": "wd-15",
+  "year": 622,
+  "title": "Muhammad moves to Medina",
+  "category": "The Hijrah",
+  "icon": "map",
+  "summary": "The Hijrah, also Hegira, was the journey the Islamic prophet Muhammad and his followers took from Mecca to Medina.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Masjid_Nabawi_The_Prophet%27s_Mosque%2C_Madina.jpg/330px-Masjid_Nabawi_The_Prophet%27s_Mosque%2C_Madina.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Hijrah"
+ },
+ {
+  "id": "wd-16",
+  "year": 732,
+  "title": "Battle of Tours",
+  "category": "Franks against Umayyads",
+  "icon": "sword",
+  "summary": "The Battle of Tours, also called the Battle of Poitiers and the Battle of the Road of the Martyrs, was fought on 10 October 732, and was an important…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Steuben_-_Bataille_de_Poitiers.png/330px-Steuben_-_Bataille_de_Poitiers.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Battle_of_Tours"
+ },
+ {
+  "id": "wd-17",
+  "year": 793,
+  "title": "Vikings raid Lindisfarne",
+  "category": "Attack on a monastery",
+  "icon": "ship",
+  "summary": "Lindisfarne, also known as Holy Island, is a tidal island off the northeast coast of England, which constitutes the civil parish of Holy Island in…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Holy_Island_Sunrise_%28again%29_%2815064111624%29.jpg/330px-Holy_Island_Sunrise_%28again%29_%2815064111624%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Lindisfarne"
+ },
+ {
+  "id": "wd-18",
+  "year": 800,
+  "title": "Charlemagne is crowned emperor",
+  "category": "King of the Franks",
+  "icon": "crown",
+  "summary": "Charlemagne; also known as Charles the Great, 2 April 748 – 28 January 814) was King of the Franks from 768, King of the Lombards from 774, and…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Charlemagne_denier_Mayence_812_814.jpg/330px-Charlemagne_denier_Mayence_812_814.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Charlemagne"
+ },
+ {
+  "id": "wd-19",
+  "year": 1054,
+  "title": "Eastern and western churches split",
+  "category": "The Great Schism",
+  "icon": "building",
+  "summary": "The Great Schism, also known as the East-West Schism or the Schism of 1054, is the break of communion between the Catholic Church and the Eastern…",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Leon_IX.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "link": "https://en.wikipedia.org/wiki/The_Great_Schism_(1054)"
+ },
+ {
+  "id": "wd-20",
+  "year": 1066,
+  "title": "Battle of Hastings",
+  "category": "Norman conquest of England",
+  "icon": "sword",
+  "summary": "The Battle of Hastings was fought on 14 October 1066 between the Norman-French army of William, Duke of Normandy, and an English army under the…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Bayeux_Tapestry_scene57_Harold_death.jpg/330px-Bayeux_Tapestry_scene57_Harold_death.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Battle_of_Hastings"
+ },
+ {
+  "id": "wd-21",
+  "year": 1088,
+  "title": "University of Bologna is founded",
+  "category": "Oldest university",
+  "icon": "book",
+  "summary": "The University of Bologna is a public research university in Bologna, Italy.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Bologna%2C_Archiginnasio_02.JPG/330px-Bologna%2C_Archiginnasio_02.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/University_of_Bologna"
+ },
+ {
+  "id": "wd-22",
+  "year": 1099,
+  "title": "Crusaders capture Jerusalem",
+  "category": "End of the First Crusade",
+  "icon": "sword",
+  "summary": "The siege of Jerusalem from 7 June 1099 to 15 July 1099 marked the successful end of the First Crusade, and the founding of the Kingdom of Jerusalem…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Taking_of_Jerusalem_by_the_Crusaders%2C_15th_July_1099.jpg/330px-Taking_of_Jerusalem_by_the_Crusaders%2C_15th_July_1099.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(1099)"
+ },
+ {
+  "id": "wd-23",
+  "year": 1121,
+  "title": "Battle of Didgori",
+  "category": "Georgian victory",
+  "icon": "sword",
+  "summary": "The Battle of Didgori was fought between the armies of the Kingdom of Georgia and the Seljuk Empire at the narrow place of Didgori, 40 km west of…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/David_IV%2C_detail_from_icon%2C_St._Catherine_Monastery.jpg/330px-David_IV%2C_detail_from_icon%2C_St._Catherine_Monastery.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Battle_of_Didgori"
+ },
+ {
+  "id": "wd-24",
+  "year": 1163,
+  "title": "Building of Notre-Dame begins",
+  "category": "Cathedral in Paris",
+  "icon": "building",
+  "summary": "Notre-Dame de Paris, often referred to simply as Notre-Dame, is a medieval Catholic cathedral and basilica on the Île de la Cité, in the 4th…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Notre-Dame_de_Paris%2C_4_October_2017.jpg/330px-Notre-Dame_de_Paris%2C_4_October_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris"
+ },
+ {
+  "id": "wd-25",
+  "year": 1173,
+  "title": "Building of the Tower of Pisa begins",
+  "category": "Leaning bell tower",
+  "icon": "building",
+  "summary": "The Leaning Tower of Pisa, or simply the Tower of Pisa, is the campanile, or freestanding bell tower, of Pisa Cathedral.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Italy_-_Pisa_-_Leaning_Tower.jpg/330px-Italy_-_Pisa_-_Leaning_Tower.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Leaning_Tower_of_Pisa"
+ },
+ {
+  "id": "wd-26",
+  "year": 1187,
+  "title": "Saladin retakes Jerusalem",
+  "category": "Sultan of Egypt",
+  "icon": "sword",
+  "summary": "The siege of Jerusalem lasted from 20 September to 2 October 1187, when Balian of Ibelin surrendered the city to the forces of the Ayyubid Sultanate…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Al-Nasir_I_Salah_al-Din_Yusuf_%28Saladin%29._AH_564-589_%281169-1193_CE%29_%C3%86_Dirham_%2830.1mm%2C_13.28_g%2C_6h%29._Without_mint-name._Dated_AH_586_%28AD_1190-91%29._Sultan_sitting_facing%2C_cross-legged%2C_on_high-backed_throne_%28obverse%29.jpg/330px-thumbnail.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(1187)"
+ },
+ {
+  "id": "wd-27",
+  "year": 1206,
+  "title": "Genghis Khan unites the Mongols",
+  "category": "Start of an empire",
+  "icon": "crown",
+  "summary": "Genghis Khan, also known as Chinggis Khan, was the founder and first khan of the Mongol Empire.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/YuanEmperorAlbumGenghisPortrait.jpg/330px-YuanEmperorAlbumGenghisPortrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Genghis_Khan"
+ },
+ {
+  "id": "wd-28",
+  "year": 1215,
+  "title": "Magna Carta is sealed",
+  "category": "Charter of rights",
+  "icon": "book",
+  "summary": "Magna Carta, sometimes spelled Magna Charta, is a royal charter of rights sealed by King John of England at Runnymede, near Windsor, on 15 June 1215.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Magna_Carta_%28British_Library_Cotton_MS_Augustus_II.106%29.jpg/330px-Magna_Carta_%28British_Library_Cotton_MS_Augustus_II.106%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Magna_Carta"
+ },
+ {
+  "id": "wd-29",
+  "year": 1258,
+  "title": "The Mongols sack Baghdad",
+  "category": "End of a golden age",
+  "icon": "sword",
+  "summary": "The Siege of Baghdad, also known as the Sack of Baghdad, took place in early 1258.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Bagdad1258.jpg/330px-Bagdad1258.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Siege_of_Baghdad"
+ },
+ {
+  "id": "wd-30",
+  "year": 1271,
+  "title": "Marco Polo sets out for Asia",
+  "category": "Merchant of Venice",
+  "icon": "map",
+  "summary": "Marco Polo was a Venetian merchant, explorer, and writer who travelled through Asia along the Silk Road between 1271 and 1295.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Frontispice_%C3%A9dition_de_Nuremberg_1477_%28cropped%29.png/330px-Frontispice_%C3%A9dition_de_Nuremberg_1477_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Marco_Polo"
+ },
+ {
+  "id": "wd-31",
+  "year": 1325,
+  "title": "Tenochtitlan is founded",
+  "category": "Aztec capital",
+  "icon": "building",
+  "summary": "Tenochtitlan, also known as Mexico-Tenochtitlan, was a Mexican altepetl in what is now the historic center of Mexico City.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Vista_completa_de_Tenochtitl%C3%A1n.jpg/330px-Vista_completa_de_Tenochtitl%C3%A1n.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Tenochtitlan"
+ },
+ {
+  "id": "wd-32",
+  "year": 1347,
+  "title": "The Black Death reaches Europe",
+  "category": "Plague",
+  "icon": "disaster",
+  "summary": "The Black Death was a plague pandemic that occurred in Europe from 1346 to 1353.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Nuremberg_chronicles_-_Dance_of_Death_%28CCLXIIIIv%29.jpg/330px-Nuremberg_chronicles_-_Dance_of_Death_%28CCLXIIIIv%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Black_Death"
+ },
+ {
+  "id": "wd-33",
+  "year": 1389,
+  "title": "Battle of Kosovo",
+  "category": "Serbs against Ottomans",
+  "icon": "sword",
+  "summary": "The Battle of Kosovo took place on 15 June 1389 between an army led by the Serbian Prince Lazar Hrebeljanović and an invading army of the Ottoman…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Battle_of_Kosovo%2C_Adam_Stefanovi%C4%87%2C_1870.jpg/330px-Battle_of_Kosovo%2C_Adam_Stefanovi%C4%87%2C_1870.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Battle_of_Kosovo"
+ },
+ {
+  "id": "wd-34",
+  "year": 1406,
+  "title": "Building of the Forbidden City begins",
+  "category": "Palace in Beijing",
+  "icon": "building",
+  "summary": "The Forbidden City is the imperial palace complex in the center of the Imperial City in Beijing, China.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Hall_of_Supreme_Harmony_%2820241127120000%29.jpg/330px-Hall_of_Supreme_Harmony_%2820241127120000%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Forbidden_City"
+ },
+ {
+  "id": "wd-35",
+  "year": 1415,
+  "title": "Battle of Agincourt",
+  "category": "English longbows win",
+  "icon": "sword",
+  "summary": "The Battle of Agincourt was an English victory in the Hundred Years' War. It took place on 25 October 1415 near Azincourt, in northern France.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Schlacht_von_Azincourt.jpg/330px-Schlacht_von_Azincourt.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Battle_of_Agincourt"
+ },
+ {
+  "id": "wd-36",
+  "year": 1431,
+  "title": "Joan of Arc is executed",
+  "category": "French heroine",
+  "icon": "person",
+  "summary": "Joan of Arc is a patron saint of France, honored as a defender of the French nation for her role in the siege of Orléans and securing the coronation…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Joan_of_Arc_miniature_graded.jpg/330px-Joan_of_Arc_miniature_graded.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Joan_of_Arc"
+ },
+ {
+  "id": "wd-37",
+  "year": 1436,
+  "title": "Florence gets its great dome",
+  "category": "Cathedral by Brunelleschi",
+  "icon": "building",
+  "summary": "Florence Cathedral, formally the Cathedral of Saint Mary of the Flower, is the cathedral of the Catholic Archdiocese of Florence in Florence, Italy.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Cattedrale_di_Santa_Maria_del_Fiore_%E2%80%93_Il_Duomo_di_Firenze.jpg/330px-Cattedrale_di_Santa_Maria_del_Fiore_%E2%80%93_Il_Duomo_di_Firenze.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Florence_Cathedral"
+ },
+ {
+  "id": "wd-38",
+  "year": 1453,
+  "title": "Constantinople falls to the Ottomans",
+  "category": "End of Byzantium",
+  "icon": "sword",
+  "summary": "Constantinople, the capital city of the Byzantine Empire, was captured by the Ottoman Empire on 29 May 1453 as part of the culmination of a 53-day…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Le_si%C3%A8ge_de_Constantinople_%281453%29_by_Jean_Le_Tavernier_after_1455.jpg/330px-Le_si%C3%A8ge_de_Constantinople_%281453%29_by_Jean_Le_Tavernier_after_1455.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Fall_of_Constantinople"
+ },
+ {
+  "id": "wd-39",
+  "year": 1455,
+  "title": "Gutenberg prints his Bible",
+  "category": "First major printed book",
+  "icon": "book",
+  "summary": "The Gutenberg Bible, also known as the 42-line Bible, the Mazarin Bible or the B42, is the earliest major book printed in Europe using mass-produced…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Gutenberg_Bible%2C_Lenox_Copy%2C_New_York_Public_Library%2C_2009._Pic_01.jpg/330px-Gutenberg_Bible%2C_Lenox_Copy%2C_New_York_Public_Library%2C_2009._Pic_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Gutenberg_Bible"
+ },
+ {
+  "id": "wd-40",
+  "year": 1492,
+  "title": "Columbus reaches the Americas",
+  "category": "Voyage across the Atlantic",
+  "icon": "ship",
+  "summary": "Christopher Columbus was an Italian explorer and navigator from the Republic of Genoa who completed four transatlantic voyages in the name of the…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Portrait_of_a_Man%2C_Said_to_be_Christopher_Columbus.jpg/330px-Portrait_of_a_Man%2C_Said_to_be_Christopher_Columbus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Christopher_Columbus"
+ },
+ {
+  "id": "wd-41",
+  "year": 1498,
+  "title": "Vasco da Gama reaches India",
+  "category": "Sea route from Europe",
+  "icon": "ship",
+  "summary": "Vasco da Gama was a Portuguese mariner, explorer, and nobleman.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Ignoto_portoghese%2C_ritratto_di_un_cavaliere_dell%27ordine_di_cristo%2C_1525-50_ca._02.jpg/330px-Ignoto_portoghese%2C_ritratto_di_un_cavaliere_dell%27ordine_di_cristo%2C_1525-50_ca._02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Vasco_da_Gama"
+ },
+ {
+  "id": "wd-42",
+  "year": 1503,
+  "title": "Leonardo starts the Mona Lisa",
+  "category": "Painting",
+  "icon": "art",
+  "summary": "The Mona Lisa is a half-length portrait painting by the Italian artist Leonardo da Vinci.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/330px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Mona_Lisa"
+ },
+ {
+  "id": "wd-43",
+  "year": 1504,
+  "title": "Michelangelo unveils David",
+  "category": "Marble statue",
+  "icon": "art",
+  "summary": "David is a masterpiece of Italian Renaissance sculpture in marble created from 1501 to 1504 by Michelangelo.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/%27David%27_by_Michelangelo_Fir_JBU004.jpg/330px-%27David%27_by_Michelangelo_Fir_JBU004.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/David_(Michelangelo)"
+ },
+ {
+  "id": "wd-44",
+  "year": 1512,
+  "title": "Sistine Chapel ceiling is finished",
+  "category": "Fresco by Michelangelo",
+  "icon": "art",
+  "summary": "The Sistine Chapel ceiling, painted in fresco by Michelangelo between 1508 and 1512, is a cornerstone work of High Renaissance art.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Sistine_Chapel_ceiling_02_%28brightened%29.jpg/330px-Sistine_Chapel_ceiling_02_%28brightened%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Sistine_Chapel_ceiling"
+ },
+ {
+  "id": "wd-45",
+  "year": 1517,
+  "title": "Luther writes his 95 theses",
+  "category": "Start of the Reformation",
+  "icon": "book",
+  "summary": "The Ninety-five Theses or Disputation on the Power and Efficacy of Indulgences is a list of propositions for an academic disputation written in 1517…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Luther_95_Thesen.png/330px-Luther_95_Thesen.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Ninety-five_Theses"
+ },
+ {
+  "id": "wd-46",
+  "year": 1521,
+  "title": "The Aztec Empire falls",
+  "category": "Siege of Tenochtitlan",
+  "icon": "sword",
+  "summary": "The fall of Tenochtitlan, the capital of the Mexica, was an important event in the Spanish conquest of the Mexica.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Conquista-de-M%C3%A9xico-por-Cort%C3%A9s-Tenochtitlan-Painting.png/330px-Conquista-de-M%C3%A9xico-por-Cort%C3%A9s-Tenochtitlan-Painting.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Fall_of_Tenochtitlan"
+ },
+ {
+  "id": "wd-47",
+  "year": 1522,
+  "title": "First ship sails around the world",
+  "category": "Magellan's expedition",
+  "icon": "ship",
+  "summary": "The Magellan–Elcano expedition was a 16th-century Spanish expedition planned and initially led by Portuguese explorer Ferdinand Magellan and…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Ferdinand_Magellan.jpg/330px-Ferdinand_Magellan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Magellan_expedition"
+ },
+ {
+  "id": "wd-48",
+  "year": 1543,
+  "title": "Copernicus puts the Sun at the centre",
+  "category": "Book on astronomy",
+  "icon": "science",
+  "summary": "De revolutionibus orbium coelestium is the seminal work on the heliocentric theory of the astronomer Nicolaus Copernicus.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Nikolaus_Kopernikus_MOT.jpg/330px-Nikolaus_Kopernikus_MOT.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/De_revolutionibus_orbium_coelestium"
+ },
+ {
+  "id": "wd-49",
+  "year": 1561,
+  "title": "St Basil's Cathedral is finished",
+  "category": "Church in Moscow",
+  "icon": "building",
+  "summary": "The Cathedral of Vasily the Blessed, commonly known as Saint Basil's Cathedral, is a Russian Orthodox church on Red Square in the historic centre of…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Saint_Basil%27s_Cathedral_in_Moscow.jpg/330px-Saint_Basil%27s_Cathedral_in_Moscow.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Saint_Basil%27s_Cathedral"
+ },
+ {
+  "id": "wd-50",
+  "year": 1571,
+  "title": "Battle of Lepanto",
+  "category": "Clash of galleys",
+  "icon": "ship",
+  "summary": "The Battle of Lepanto was a naval engagement that took place on 7 October 1571 when a fleet of the Holy League, a coalition of Catholic states…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Laureys_a_Castro_-_The_Battle_of_Lepanto.jpeg/330px-Laureys_a_Castro_-_The_Battle_of_Lepanto.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Battle_of_Lepanto"
+ },
+ {
+  "id": "wd-51",
+  "year": 1582,
+  "title": "The Gregorian calendar begins",
+  "category": "Reform by a pope",
+  "icon": "book",
+  "summary": "The Gregorian calendar is the calendar currently used in most parts of the world.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Lavinia_Fontana_-_Portrait_of_Pope_Gregory_XIII.jpg/330px-Lavinia_Fontana_-_Portrait_of_Pope_Gregory_XIII.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Gregorian_calendar"
+ },
+ {
+  "id": "wd-52",
+  "year": 1588,
+  "title": "The Spanish Armada is defeated",
+  "category": "Fleet against England",
+  "icon": "ship",
+  "summary": "The Spanish Armada was a Spanish fleet that sailed from Lisbon in late May 1588, and was the largest engagement of the undeclared Anglo-Spanish War.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Armadaroute.jpg/330px-Armadaroute.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Spanish_Armada"
+ },
+ {
+  "id": "wd-53",
+  "year": 1599,
+  "title": "Shakespeare's Globe opens",
+  "category": "Theatre in London",
+  "icon": "film",
+  "summary": "The Globe Theatre was a theatre in London associated with William Shakespeare.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Restaurante_The_Swan%2C_Londres%2C_Inglaterra%2C_2014-08-11%2C_DD_113.jpg/330px-Restaurante_The_Swan%2C_Londres%2C_Inglaterra%2C_2014-08-11%2C_DD_113.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Globe_Theatre"
+ },
+ {
+  "id": "wd-54",
+  "year": 1607,
+  "title": "Jamestown is founded",
+  "category": "English colony",
+  "icon": "building",
+  "summary": "The Jamestown settlement in the Colony of Virginia was the first permanent English settlement in the Americas.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Pocahontas_by_Simon_van_de_Passe_%281616%29.png/330px-Pocahontas_by_Simon_van_de_Passe_%281616%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Jamestown"
+ },
+ {
+  "id": "wd-55",
+  "year": 1609,
+  "title": "Galileo points a telescope at the sky",
+  "category": "Italian astronomer",
+  "icon": "science",
+  "summary": "Galileo di Vincenzo Bonaiuti de' Galilei, commonly referred to as Galileo Galilei or mononymously as Galileo, was an Italian astronomer, physicist…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Galileo_Galilei_%281564-1642%29_RMG_BHC2700.tiff/lossy-page1-330px-Galileo_Galilei_%281564-1642%29_RMG_BHC2700.tiff.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+ },
+ {
+  "id": "wd-56",
+  "year": 1616,
+  "title": "William Shakespeare dies",
+  "category": "English playwright",
+  "icon": "person",
+  "summary": "William Shakespeare was an English playwright, poet and actor.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/William_Shakespeare_by_John_Taylor%2C_edited.jpg/330px-William_Shakespeare_by_John_Taylor%2C_edited.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/William_Shakespeare"
+ },
+ {
+  "id": "wd-57",
+  "year": 1620,
+  "title": "The Mayflower sails to America",
+  "category": "Ship of the Pilgrims",
+  "icon": "ship",
+  "summary": "Mayflower was an English square-rigged merchant sailing ship, active from before 1609 until 1622.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Copyrighted_and_Published_by_A_S_Burbank%2C_The_Mayflower_at_Sea_%28NBY_21340%29.jpg/330px-Copyrighted_and_Published_by_A_S_Burbank%2C_The_Mayflower_at_Sea_%28NBY_21340%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Mayflower"
+ },
+ {
+  "id": "wd-58",
+  "year": 1626,
+  "title": "St Peter's Basilica is consecrated",
+  "category": "Church in the Vatican",
+  "icon": "building",
+  "summary": "The Papal Basilica of Saint Peter in the Vatican, or simply St. Peter's Basilica, is a church of the Italian Renaissance located in Vatican City, an…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg/330px-Basilica_di_San_Pietro_in_Vaticano_September_2015-1a.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/St._Peter%27s_Basilica"
+ },
+ {
+  "id": "wd-59",
+  "year": 1632,
+  "title": "Building of the Taj Mahal begins",
+  "category": "Tomb in Agra",
+  "icon": "building",
+  "summary": "The Taj Mahal is an ivory-white marble mausoleum on the right bank of the river Yamuna in Agra, Uttar Pradesh, India.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/330px-Taj_Mahal_%28Edited%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Taj_Mahal"
+ },
+ {
+  "id": "wd-60",
+  "year": 1642,
+  "title": "Rembrandt paints The Night Watch",
+  "category": "Dutch painting",
+  "icon": "art",
+  "summary": "Militia Company of District II under the Command of Captain Frans Banninck Cocq, also known as The Shooting Company of Frans Banning Cocq and Willem…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg/330px-La_ronda_de_noche%2C_por_Rembrandt_van_Rijn.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/The_Night_Watch"
+ },
+ {
+  "id": "wd-61",
+  "year": 1665,
+  "title": "Girl with a Pearl Earring is painted",
+  "category": "Work by Vermeer",
+  "icon": "art",
+  "summary": "Girl with a Pearl Earring is an oil painting by Dutch Golden Age painter Johannes Vermeer, dated c. 1665.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/330px-1665_Girl_with_a_Pearl_Earring.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Girl_with_a_Pearl_Earring"
+ },
+ {
+  "id": "wd-62",
+  "year": 1666,
+  "title": "Great Fire of London",
+  "category": "City fire",
+  "icon": "disaster",
+  "summary": "The Great Fire of London occurred from Sunday 2 September to Wednesday 5 September 1666, gutting the medieval City of London inside the old Roman…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Great_Fire_London.jpg/330px-Great_Fire_London.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Great_Fire_of_London"
+ },
+ {
+  "id": "wd-63",
+  "year": 1682,
+  "title": "Versailles becomes the royal seat",
+  "category": "Palace of Louis XIV",
+  "icon": "crown",
+  "summary": "The Palace of Versailles is a château and historic monument in Versailles in the Yvelines department of France, southwest of Paris.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Versailles_Palace_%28FRA%29_%E2%80%93_Equestrian_Olympic_Venue.jpg/330px-Versailles_Palace_%28FRA%29_%E2%80%93_Equestrian_Olympic_Venue.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Palace_of_Versailles"
+ },
+ {
+  "id": "wd-64",
+  "year": 1687,
+  "title": "Newton explains gravity",
+  "category": "The Principia",
+  "icon": "science",
+  "summary": "Philosophiæ Naturalis Principia Mathematica, often called simply the Principia, is a book by Sir Isaac Newton that expounds Newton's laws of motion…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg/330px-Portrait_of_Sir_Isaac_Newton%2C_1689_%28brightened%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Philosophi%C3%A6_Naturalis_Principia_Mathematica"
+ },
+ {
+  "id": "wd-65",
+  "year": 1703,
+  "title": "Saint Petersburg is founded",
+  "category": "City of Peter the Great",
+  "icon": "building",
+  "summary": "Saint Petersburg, formerly known as Petrograd and then Leningrad, is the second-largest city in Russia, after Moscow, the nation's capital. St.…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Spb_06-2017_img20_StMichael_Castle_%28cropped%29.jpg/330px-Spb_06-2017_img20_StMichael_Castle_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Saint_Petersburg"
+ },
+ {
+  "id": "wd-66",
+  "year": 1709,
+  "title": "Battle of Poltava",
+  "category": "Russia against Sweden",
+  "icon": "sword",
+  "summary": "The Battle of Poltava fought on 8 July 1709, was the decisive and largest battle of the Great Northern War.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Marten%27s_Poltava.jpg/330px-Marten%27s_Poltava.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Battle_of_Poltava"
+ },
+ {
+  "id": "wd-67",
+  "year": 1719,
+  "title": "Robinson Crusoe is published",
+  "category": "Novel by Daniel Defoe",
+  "icon": "book",
+  "summary": "Robinson Crusoe is an English adventure novel by Daniel Defoe, first published on 25 April 1719.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Daniel_Defoe_Kneller_Style.jpg/330px-Daniel_Defoe_Kneller_Style.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Robinson_Crusoe"
+ },
+ {
+  "id": "wd-68",
+  "year": 1725,
+  "title": "Vivaldi publishes The Four Seasons",
+  "category": "Violin concertos",
+  "icon": "music",
+  "summary": "The Four Seasons is a group of four violin concerti by Italian composer Antonio Vivaldi, each of which gives musical expression to a season of the…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Vivaldi.jpg/330px-Vivaldi.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/The_Four_Seasons_(Vivaldi)"
+ },
+ {
+  "id": "wd-69",
+  "year": 1752,
+  "title": "Franklin flies a kite in a storm",
+  "category": "Lightning experiment",
+  "icon": "invention",
+  "summary": "The kite experiment is a scientific experiment in which a kite with a pointed conductive wire attached to its apex is flown near thunder clouds to…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Benjamin_West%2C_English_%28born_America%29_-_Benjamin_Franklin_Drawing_Electricity_from_the_Sky_-_Google_Art_Project.jpg/330px-Benjamin_West%2C_English_%28born_America%29_-_Benjamin_Franklin_Drawing_Electricity_from_the_Sky_-_Google_Art_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Kite_experiment"
+ },
+ {
+  "id": "wd-70",
+  "year": 1755,
+  "title": "An earthquake destroys Lisbon",
+  "category": "Disaster in Portugal",
+  "icon": "disaster",
+  "summary": "The 1755 Lisbon earthquake, also known as the Great Lisbon earthquake, occurred in the Iberian Peninsula and Northwest Africa area on the morning of…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Lisbon_%2836831596786%29_%28cropped%29.jpg/330px-Lisbon_%2836831596786%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/1755_Lisbon_earthquake"
+ },
+ {
+  "id": "wd-71",
+  "year": 1759,
+  "title": "The British Museum opens",
+  "category": "Museum in London",
+  "icon": "building",
+  "summary": "The British Museum is a public museum dedicated to human history, art and culture located in the Bloomsbury area of London.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/British_Museum_from_NE_2.JPG/330px-British_Museum_from_NE_2.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/British_Museum"
+ },
+ {
+  "id": "wd-72",
+  "year": 1762,
+  "title": "Catherine the Great takes the throne",
+  "category": "Empress of Russia",
+  "icon": "crown",
+  "summary": "Catherine II, known as Catherine the Great, was Empress of Russia from 9 July 1762 until her death in 1796.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Catherine_II_after_Roslin%2C_Rokotov_%281780s%2C_Kunsthistorisches_Museum%29.jpg/330px-Catherine_II_after_Roslin%2C_Rokotov_%281780s%2C_Kunsthistorisches_Museum%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Catherine_the_Great"
+ },
+ {
+  "id": "wd-73",
+  "year": 1770,
+  "title": "Captain Cook reaches Australia",
+  "category": "English explorer",
+  "icon": "ship",
+  "summary": "Captain James Cook was a British Royal Navy officer, explorer, and cartographer who led three voyages of exploration to the Pacific and Southern…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Captainjamescookportrait.jpg/330px-Captainjamescookportrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/James_Cook"
+ },
+ {
+  "id": "wd-74",
+  "year": 1773,
+  "title": "Boston Tea Party",
+  "category": "Protest against a tax",
+  "icon": "ship",
+  "summary": "The Boston Tea Party was an act of protest that took place on December 16, 1773, during the American Revolution.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Boston_Tea_Party_w.jpg/330px-Boston_Tea_Party_w.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Boston_Tea_Party"
+ },
+ {
+  "id": "wd-75",
+  "year": 1776,
+  "title": "The United States declares independence",
+  "category": "Founding document",
+  "icon": "book",
+  "summary": "The Declaration of Independence, headed The unanimous Declaration of the thirteen united States of America on the document directed to be engrossed…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/United_States_Declaration_of_Independence.jpg/330px-United_States_Declaration_of_Independence.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/United_States_Declaration_of_Independence"
+ },
+ {
+  "id": "wd-76",
+  "year": 1781,
+  "title": "Uranus is discovered",
+  "category": "Planet",
+  "icon": "rocket",
+  "summary": "Uranus is the seventh planet from the Sun.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Uranus_Voyager2_color_calibrated.png/330px-Uranus_Voyager2_color_calibrated.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Uranus"
+ },
+ {
+  "id": "wd-77",
+  "year": 1783,
+  "title": "People fly in a hot-air balloon",
+  "category": "Montgolfier brothers",
+  "icon": "invention",
+  "summary": "The Montgolfier brothers – Joseph-Michel Montgolfier and Jacques-Étienne Montgolfier – were aviation pioneers, balloonists and paper manufacturers…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Joseph-montgolfier.jpg/330px-Joseph-montgolfier.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Montgolfier_brothers"
+ },
+ {
+  "id": "wd-78",
+  "year": 1786,
+  "title": "The Marriage of Figaro premieres",
+  "category": "Opera by Mozart",
+  "icon": "music",
+  "summary": "The Marriage of Figaro, K. 492, is a commedia per musica in four acts composed in 1786 by Wolfgang Amadeus Mozart, with an Italian libretto written…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/The_Mozart_Family_-_Wolfgang_Amadeus_Mozart_headshot.jpg/330px-The_Mozart_Family_-_Wolfgang_Amadeus_Mozart_headshot.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/The_Marriage_of_Figaro"
+ },
+ {
+  "id": "wd-79",
+  "year": 1789,
+  "title": "The Bastille is stormed",
+  "category": "Start of the French Revolution",
+  "icon": "sword",
+  "summary": "The Storming of the Bastille, also known as Fall of the Bastille, which occurred in Paris, France, on 14 July 1789, was an act of political violence…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Anonymous_-_Prise_de_la_Bastille.jpg/330px-Anonymous_-_Prise_de_la_Bastille.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Storming_of_the_Bastille"
+ },
+ {
+  "id": "wd-80",
+  "year": 1793,
+  "title": "The Louvre opens as a museum",
+  "category": "Museum in Paris",
+  "icon": "building",
+  "summary": "The Louvre is a national art museum in Paris, France.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Louvre_Museum_Wikimedia_Commons.jpg/330px-Louvre_Museum_Wikimedia_Commons.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Louvre"
+ },
+ {
+  "id": "wd-81",
+  "year": 1795,
+  "title": "Battle of Krtsanisi",
+  "category": "Persians take Tbilisi",
+  "icon": "sword",
+  "summary": "The Battle of Krtsanisi was fought between the army of Qajar Iran and the Georgian armies of the Kingdom of Kartli-Kakheti and Kingdom of Imereti at…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Heraclius_II_of_Eastern_Georgia_crop.png/330px-Heraclius_II_of_Eastern_Georgia_crop.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Battle_of_Krtsanisi"
+ },
+ {
+  "id": "wd-82",
+  "year": 1796,
+  "title": "Edward Jenner tests a vaccine",
+  "category": "Fight against smallpox",
+  "icon": "science",
+  "summary": "Edward Jenner was an English physician and scientist who pioneered the concept of vaccines and created the smallpox vaccine, the world's first…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Edward_Jenner_by_James_Northcote.jpg/330px-Edward_Jenner_by_James_Northcote.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Edward_Jenner"
+ },
+ {
+  "id": "wd-83",
+  "year": 1799,
+  "title": "The Rosetta Stone is found",
+  "category": "Key to hieroglyphs",
+  "icon": "map",
+  "summary": "The Rosetta Stone is a stele of granodiorite inscribed with three versions of a decree issued in 196 BC during the Ptolemaic dynasty of Egypt, on…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Rosetta_Stone.JPG/330px-Rosetta_Stone.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Rosetta_Stone"
+ },
+ {
+  "id": "wd-84",
+  "year": 1804,
+  "title": "Napoleon crowns himself emperor",
+  "category": "Ruler of France",
+  "icon": "crown",
+  "summary": "Napoleon was crowned Emperor of the French on December 2, 1804, at Notre-Dame de Paris in Paris.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg/330px-Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Coronation_of_Napoleon"
+ },
+ {
+  "id": "wd-85",
+  "year": 1805,
+  "title": "Battle of Trafalgar",
+  "category": "Victory of Lord Nelson",
+  "icon": "ship",
+  "summary": "The Battle of Trafalgar was a fleet action fought on 21 October 1805 off Cape Trafalgar between the Royal Navy and a combined fleet of the French and…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/The_Battle_of_Trafalgar_by_William_Clarkson_Stanfield.jpg/330px-The_Battle_of_Trafalgar_by_William_Clarkson_Stanfield.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Battle_of_Trafalgar"
+ },
+ {
+  "id": "wd-86",
+  "year": 1812,
+  "title": "Napoleon invades Russia",
+  "category": "March on Moscow",
+  "icon": "sword",
+  "summary": "The French invasion of Russia, also known as the Russian campaign, the Second Polish War, and in Russia as the Patriotic War of 1812, was initiated…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/IV_corpo_durante_la_campagna_di_Russia.jpg/330px-IV_corpo_durante_la_campagna_di_Russia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/French_invasion_of_Russia"
+ },
+ {
+  "id": "wd-87",
+  "year": 1813,
+  "title": "Pride and Prejudice is published",
+  "category": "Novel by Jane Austen",
+  "icon": "book",
+  "summary": "Pride and Prejudice is a novel by English author Jane Austen.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/CassandraAusten-JaneAusten%28c.1810%29_hires.jpg/330px-CassandraAusten-JaneAusten%28c.1810%29_hires.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Pride_and_Prejudice"
+ },
+ {
+  "id": "wd-88",
+  "year": 1815,
+  "title": "Battle of Waterloo",
+  "category": "Napoleon's last battle",
+  "icon": "sword",
+  "summary": "The Battle of Waterloo was fought on Sunday 18 June 1815, near Waterloo, and was the last engagement with Napoleon I. The French Imperial Army under…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Battle_of_Waterloo_1815.PNG/330px-Battle_of_Waterloo_1815.PNG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+ },
+ {
+  "id": "wd-89",
+  "year": 1818,
+  "title": "Frankenstein is published",
+  "category": "Novel by Mary Shelley",
+  "icon": "book",
+  "summary": "Frankenstein; or, The Modern Prometheus is an 1818 Gothic novel written by English author Mary Shelley.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Mary_Wollstonecraft_Shelley_Rothwell.tif/lossy-page1-330px-Mary_Wollstonecraft_Shelley_Rothwell.tif.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Frankenstein"
+ },
+ {
+  "id": "wd-90",
+  "year": 1821,
+  "title": "Greek War of Independence begins",
+  "category": "Revolt against the Ottomans",
+  "icon": "sword",
+  "summary": "The Greek War of Independence, also known as the Greek Revolution or the Greek Revolution of 1821, was a successful war of independence fought by…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Greek_revolution_collage.jpg/330px-Greek_revolution_collage.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Greek_War_of_Independence"
+ },
+ {
+  "id": "wd-91",
+  "year": 1824,
+  "title": "Beethoven's Ninth premieres",
+  "category": "Symphony in Vienna",
+  "icon": "music",
+  "summary": "The Symphony No. 9 in D minor, Op. 125, is a choral symphony, the final complete symphony by Ludwig van Beethoven, composed between 1822 and 1824.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Joseph_Karl_Stieler%27s_Beethoven_mit_dem_Manuskript_der_Missa_solemnis.jpg/330px-Joseph_Karl_Stieler%27s_Beethoven_mit_dem_Manuskript_der_Missa_solemnis.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)"
+ },
+ {
+  "id": "wd-92",
+  "year": 1825,
+  "title": "First public steam railway opens",
+  "category": "Trains in England",
+  "icon": "invention",
+  "summary": "The Stockton and Darlington Railway was a railway company that operated in north-east England from 1825 to 1863.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Stockton_%26_Darlington_Railway_0-4-0_No._1_%27Locomotion%27_%281825%29_Head_of_Steam%2C_Darlington_30.06.2009_P6300119_%2810192855826%29.jpg/330px-Stockton_%26_Darlington_Railway_0-4-0_No._1_%27Locomotion%27_%281825%29_Head_of_Steam%2C_Darlington_30.06.2009_P6300119_%2810192855826%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Stockton_and_Darlington_Railway"
+ },
+ {
+  "id": "wd-93",
+  "year": 1830,
+  "title": "Liberty Leading the People is painted",
+  "category": "Work by Delacroix",
+  "icon": "art",
+  "summary": "Liberty Leading the People is a painting of the Romantic era by the French artist Eugène Delacroix, commemorating the July Revolution of 1830 that…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg/330px-La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Liberty_Leading_the_People"
+ },
+ {
+  "id": "wd-94",
+  "year": 1831,
+  "title": "Darwin sets sail on the Beagle",
+  "category": "Voyage of discovery",
+  "icon": "ship",
+  "summary": "HMS Beagle was a Cherokee-class 10-gun brig-sloop of the Royal Navy, one of more than 100 ships of this class.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/PSM_V57_D097_Hms_beagle_in_the_straits_of_magellan.png/330px-PSM_V57_D097_Hms_beagle_in_the_straits_of_magellan.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/HMS_Beagle"
+ },
+ {
+  "id": "wd-95",
+  "year": 1837,
+  "title": "Victoria becomes queen",
+  "category": "Queen of the United Kingdom",
+  "icon": "crown",
+  "summary": "Victoria was Queen of the United Kingdom of Great Britain and Ireland from 20 June 1837 until her death in 1901.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Queen_Victoria_by_Bassano.jpg/330px-Queen_Victoria_by_Bassano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Queen_Victoria"
+ },
+ {
+  "id": "wd-96",
+  "year": 1839,
+  "title": "The daguerreotype is announced",
+  "category": "First practical photography",
+  "icon": "invention",
+  "summary": "Daguerreotype was the first publicly available photographic process, widely used from 1830s to the 1850s.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Louis_Daguerre_2.jpg/330px-Louis_Daguerre_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Daguerreotype"
+ },
+ {
+  "id": "wd-97",
+  "year": 1844,
+  "title": "First long-distance telegraph message",
+  "category": "Sent by Samuel Morse",
+  "icon": "invention",
+  "summary": "Samuel Finley Breese Morse was an American inventor and painter.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Samuel_Morse.jpg/330px-Samuel_Morse.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Samuel_Morse"
+ },
+ {
+  "id": "wd-98",
+  "year": 1846,
+  "title": "Neptune is discovered",
+  "category": "Planet",
+  "icon": "rocket",
+  "summary": "Neptune is the eighth and farthest known planet orbiting the Sun.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Neptune_Voyager2_color_calibrated.png/330px-Neptune_Voyager2_color_calibrated.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Neptune"
+ },
+ {
+  "id": "wd-99",
+  "year": 1848,
+  "title": "California Gold Rush begins",
+  "category": "Hunt for gold",
+  "icon": "map",
+  "summary": "The California gold rush was a gold rush in California, which began on January 24, 1848, when gold was found by James W. Marshall at Sutter's Mill in…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/1850_Woman_and_Men_in_California_Gold_Rush.jpg/330px-1850_Woman_and_Men_in_California_Gold_Rush.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/California_gold_rush"
+ },
+ {
+  "id": "wd-100",
+  "year": 1851,
+  "title": "Moby-Dick is published",
+  "category": "Novel by Herman Melville",
+  "icon": "book",
+  "summary": "Moby-Dick; or, The Whale is an 1851 epic novel by American writer Herman Melville.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Mother_and_baby_sperm_whale.jpg/330px-Mother_and_baby_sperm_whale.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Moby-Dick"
+ },
+ {
+  "id": "wd-101",
+  "year": 1853,
+  "title": "The Crimean War begins",
+  "category": "Russia against the Ottomans",
+  "icon": "sword",
+  "summary": "The Crimean War was fought between Russia and an alliance of the Ottoman Empire, France, the United Kingdom, and Sardinia from October 1853 to…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/William_Simpson_-_Attack_on_the_Malakoff.jpg/330px-William_Simpson_-_Attack_on_the_Malakoff.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Crimean_War"
+ },
+ {
+  "id": "wd-102",
+  "year": 1859,
+  "title": "Darwin publishes On the Origin of Species",
+  "category": "Book on evolution",
+  "icon": "science",
+  "summary": "On the Origin of Species by Means of Natural Selection, or the Preservation of Favoured Races in the Struggle for Life is a work of scientific…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Charles_Darwin_seated_crop.jpg/330px-Charles_Darwin_seated_crop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/On_the_Origin_of_Species"
+ },
+ {
+  "id": "wd-103",
+  "year": 1859,
+  "title": "Big Ben rings for the first time",
+  "category": "Clock tower in London",
+  "icon": "building",
+  "summary": "Big Ben is the nickname for the Great Bell of the Great Clock of Westminster, and, by extension, for the clock tower that stands at the north end of…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg/330px-Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster%2C_London.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Big_Ben"
+ },
+ {
+  "id": "wd-104",
+  "year": 1861,
+  "title": "American Civil War begins",
+  "category": "North against South",
+  "icon": "sword",
+  "summary": "The American Civil War was fought in the United States between the Union and the Confederacy, which was formed in 1861 by Southern states that had…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Battle_of_Gettysburg%2C_by_Currier_and_Ives.png/330px-Battle_of_Gettysburg%2C_by_Currier_and_Ives.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/American_Civil_War"
+ },
+ {
+  "id": "wd-105",
+  "year": 1863,
+  "title": "The London Underground opens",
+  "category": "First metro",
+  "icon": "invention",
+  "summary": "The London Underground is a rapid transit system serving Greater London and parts of the adjacent home counties of Buckinghamshire, Essex, and…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Underground.svg/330px-Underground.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/London_Underground"
+ },
+ {
+  "id": "wd-106",
+  "year": 1865,
+  "title": "Abraham Lincoln is assassinated",
+  "category": "US president",
+  "icon": "person",
+  "summary": "On April 14, 1865, Abraham Lincoln, the 16th president of the United States, was shot in the head while attending a play at Ford's Theatre in…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Abraham_Lincoln_O-77_matte_collodion_print.jpg/330px-Abraham_Lincoln_O-77_matte_collodion_print.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Assassination_of_Abraham_Lincoln"
+ },
+ {
+  "id": "wd-107",
+  "year": 1865,
+  "title": "Alice's Adventures in Wonderland is published",
+  "category": "Book by Lewis Carroll",
+  "icon": "book",
+  "summary": "Alice's Adventures in Wonderland is an 1865 English children's novel by Lewis Carroll.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Alice%27s_Adventures_in_Wonderland_cover_%281865%29.jpg/330px-Alice%27s_Adventures_in_Wonderland_cover_%281865%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Alice%27s_Adventures_in_Wonderland"
+ },
+ {
+  "id": "wd-108",
+  "year": 1867,
+  "title": "The United States buys Alaska",
+  "category": "Deal with Russia",
+  "icon": "map",
+  "summary": "The Alaska Purchase in 1867 resulted in the transfer of Russian America to the United States for $7.22 million.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Alaska_Purchase_%28hi-res%29.jpg/330px-Alaska_Purchase_%28hi-res%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Alaska_Purchase"
+ },
+ {
+  "id": "wd-109",
+  "year": 1869,
+  "title": "The Suez Canal opens",
+  "category": "Waterway in Egypt",
+  "icon": "ship",
+  "summary": "The Suez Canal is an artificial sea-level waterway in Egypt, connecting the Mediterranean Sea to the Red Sea through the Isthmus of Suez and dividing…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Iss016e019375.jpg/330px-Iss016e019375.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Suez_Canal"
+ },
+ {
+  "id": "wd-110",
+  "year": 1869,
+  "title": "Mendeleev presents the periodic table",
+  "category": "Chart of the elements",
+  "icon": "science",
+  "summary": "Dmitri Ivanovich Mendeleev was a Russian chemist known for formulating the periodic law and creating a version of the periodic table of elements.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Dmitri_Mendeleev.jpg/330px-Dmitri_Mendeleev.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Dmitri_Mendeleev"
+ },
+ {
+  "id": "wd-111",
+  "year": 1872,
+  "title": "Yellowstone becomes a national park",
+  "category": "First of its kind",
+  "icon": "map",
+  "summary": "Yellowstone National Park is a national park of the United States located mainly in the northwest corner of the state of Wyoming, with small portions…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Grand_Canyon_of_the_Yellowstone_Lower_Falls_%2895819p%29.jpg/330px-Grand_Canyon_of_the_Yellowstone_Lower_Falls_%2895819p%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Yellowstone_National_Park"
+ },
+ {
+  "id": "wd-112",
+  "year": 1876,
+  "title": "The telephone is patented",
+  "category": "Alexander Graham Bell",
+  "icon": "invention",
+  "summary": "Alexander Graham Bell was a Scottish-born Canadian-American inventor, scientist, and engineer who is credited with patenting the first practical…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Alexander_Graham_Bell_1895_NPG_77_363.jpg/330px-Alexander_Graham_Bell_1895_NPG_77_363.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Alexander_Graham_Bell"
+ },
+ {
+  "id": "wd-113",
+  "year": 1877,
+  "title": "Swan Lake premieres",
+  "category": "Ballet by Tchaikovsky",
+  "icon": "music",
+  "summary": "Swan Lake is a ballet composed by Russian composer Pyotr Ilyich Tchaikovsky in 1875–76.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Tschaikowsky_EBieber_1888.jpg/330px-Tschaikowsky_EBieber_1888.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Swan_Lake"
+ },
+ {
+  "id": "wd-114",
+  "year": 1877,
+  "title": "Edison invents the phonograph",
+  "category": "Sound recorder",
+  "icon": "invention",
+  "summary": "A phonograph, later called a gramophone, record player, or turntable, is a device for the mechanical and analogue reproduction of sound.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Edison_and_phonograph_edit1.jpg/330px-Edison_and_phonograph_edit1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Phonograph"
+ },
+ {
+  "id": "wd-115",
+  "year": 1882,
+  "title": "Building of the Sagrada Família begins",
+  "category": "Church in Barcelona",
+  "icon": "building",
+  "summary": "Basílica i Temple Expiatori de la Sagrada Família, or simply Sagrada Família, is a Catholic Basilica under construction in the Eixample district of…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg/330px-Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia"
+ },
+ {
+  "id": "wd-116",
+  "year": 1883,
+  "title": "Krakatoa erupts",
+  "category": "Volcano in Indonesia",
+  "icon": "disaster",
+  "summary": "Between 19 May and 21 October 1883, the volcanic island of Krakatoa began erupting, lasting more than five months.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Krakatoa_eruption_lithograph.jpg/330px-Krakatoa_eruption_lithograph.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
+ },
+ {
+  "id": "wd-117",
+  "year": 1883,
+  "title": "The Brooklyn Bridge opens",
+  "category": "Bridge in New York",
+  "icon": "building",
+  "summary": "The Brooklyn Bridge is a cable-stayed suspension bridge in New York City, spanning the East River between the boroughs of Manhattan and Brooklyn.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Brooklyn_Bridge_and_the_Lower_Manhattan_skyline_from_Pebble_Beach%2C_New_York.jpg/330px-Brooklyn_Bridge_and_the_Lower_Manhattan_skyline_from_Pebble_Beach%2C_New_York.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Brooklyn_Bridge"
+ },
+ {
+  "id": "wd-118",
+  "year": 1883,
+  "title": "The Orient Express makes its first trip",
+  "category": "Luxury train",
+  "icon": "invention",
+  "summary": "The Orient Express was a long-distance passenger luxury train service created in 1883 by the Belgian company Compagnie Internationale des Wagons-Lits…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Orient_Express_Spoorwegmuseum.jpg/330px-Orient_Express_Spoorwegmuseum.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Orient_Express"
+ },
+ {
+  "id": "wd-119",
+  "year": 1886,
+  "title": "The Statue of Liberty is unveiled",
+  "category": "Gift from France",
+  "icon": "building",
+  "summary": "The Statue of Liberty is a colossal neoclassical sculpture of a robed and crowned woman located on Liberty Island, part of New York City, in New York…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Front_view_of_Statue_of_Liberty_%28cropped%29.jpg/330px-Front_view_of_Statue_of_Liberty_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Statue_of_Liberty"
+ },
+ {
+  "id": "wd-120",
+  "year": 1886,
+  "title": "Coca-Cola goes on sale",
+  "category": "Soft drink",
+  "icon": "invention",
+  "summary": "Coca-Cola, or Coke, is a cola soft drink manufactured by the Coca-Cola Company.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Coca_Cola_Flasche_-_Original_Taste.jpg/330px-Coca_Cola_Flasche_-_Original_Taste.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Coca-Cola"
+ },
+ {
+  "id": "wd-121",
+  "year": 1886,
+  "title": "Karl Benz patents his car",
+  "category": "First practical car",
+  "icon": "invention",
+  "summary": "The Benz Patent-Motorwagen was the world's first practical production automobile, built by Benz & Cie between 1885 and 1893.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Benz_Patent-Motorwagen_Nr_2.jpg/330px-Benz_Patent-Motorwagen_Nr_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Benz_Patent-Motorwagen"
+ },
+ {
+  "id": "wd-122",
+  "year": 1888,
+  "title": "Jack the Ripper terrorises London",
+  "category": "Unknown killer",
+  "icon": "person",
+  "summary": "Jack the Ripper was an unidentified serial killer active in and around the impoverished Whitechapel district of the East End of London, in 1888.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/JacktheRipper1888.jpg/330px-JacktheRipper1888.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Jack_the_Ripper"
+ },
+ {
+  "id": "wd-123",
+  "year": 1889,
+  "title": "The Eiffel Tower opens",
+  "category": "Tower in Paris",
+  "icon": "building",
+  "summary": "The Eiffel Tower is a lattice tower on the Champ de Mars in Paris, France.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg/330px-Tour_Eiffel_Wikimedia_Commons_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+ },
+ {
+  "id": "wd-124",
+  "year": 1889,
+  "title": "Van Gogh paints The Starry Night",
+  "category": "Dutch painter",
+  "icon": "art",
+  "summary": "The Starry Night is an oil-on-canvas painting by the Dutch Post-Impressionist painter Vincent van Gogh.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/VanGogh-starry_night_ballance1.jpg/330px-VanGogh-starry_night_ballance1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/The_Starry_Night"
+ },
+ {
+  "id": "wd-125",
+  "year": 1889,
+  "title": "Nintendo is founded",
+  "category": "Maker of playing cards",
+  "icon": "game",
+  "summary": "Nintendo Co., Ltd. is a Japanese multinational video game developer headquartered in Kyoto.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Headquarters_of_Nintendo_Co.%2C_Ltd.jpg/330px-Headquarters_of_Nintendo_Co.%2C_Ltd.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Nintendo"
+ },
+ {
+  "id": "wd-126",
+  "year": 1891,
+  "title": "Basketball is invented",
+  "category": "Indoor sport",
+  "icon": "sport",
+  "summary": "Basketball is a team sport in which two teams of five players each oppose one another on a rectangular court.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/USA_vs._China_Mens_Basketball_-_Beijing_2008_Olympic_Games_%282751923597%29.jpg/330px-USA_vs._China_Mens_Basketball_-_Beijing_2008_Olympic_Games_%282751923597%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Basketball"
+ },
+ {
+  "id": "wd-127",
+  "year": 1893,
+  "title": "Edvard Munch paints The Scream",
+  "category": "Norwegian painting",
+  "icon": "art",
+  "summary": "The Scream is an image first created by the Norwegian artist Edvard Munch in 1893, and later repeated by him in different versions.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg/330px-Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/The_Scream"
+ },
+ {
+  "id": "wd-128",
+  "year": 1895,
+  "title": "X-rays are discovered",
+  "category": "Wilhelm Röntgen",
+  "icon": "science",
+  "summary": "An X-ray is a form of high-energy electromagnetic radiation with a wavelength shorter than those of ultraviolet rays and longer than those of gamma…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Wilhelm_Conrad_R%C3%B6ntgen_%281888-1900%29%2C_88374_p.jpg/330px-Wilhelm_Conrad_R%C3%B6ntgen_%281888-1900%29%2C_88374_p.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/X-ray"
+ },
+ {
+  "id": "wd-129",
+  "year": 1895,
+  "title": "The Lumière brothers show their films",
+  "category": "Birth of cinema",
+  "icon": "film",
+  "summary": "The Lumière brothers, Auguste Marie Louis Nicolas Lumière and Louis Jean Lumière, were French manufacturers of photography equipment, best known for…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Lumi%C3%A8re_brothers.jpg/330px-Lumi%C3%A8re_brothers.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Lumi%C3%A8re_brothers"
+ },
+ {
+  "id": "wd-130",
+  "year": 1897,
+  "title": "Dracula is published",
+  "category": "Novel by Bram Stoker",
+  "icon": "book",
+  "summary": "Dracula is an 1897 Gothic horror novel by Irish author Bram Stoker. The narrative is related through letters, diary entries, and newspaper articles.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Bram_Stoker_1906.jpg/330px-Bram_Stoker_1906.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Dracula"
+ },
+ {
+  "id": "wd-131",
+  "year": 1899,
+  "title": "FC Barcelona is founded",
+  "category": "Football club",
+  "icon": "sport",
+  "summary": "Futbol Club Barcelona, commonly known as FC Barcelona and colloquially as Barça, is a professional football club based in Barcelona, Catalonia…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Camp_Nou_aerial.jpg/330px-Camp_Nou_aerial.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/FC_Barcelona"
+ },
+ {
+  "id": "wd-132",
+  "year": 1901,
+  "title": "First Nobel Prizes are awarded",
+  "category": "Prize from Sweden",
+  "icon": "science",
+  "summary": "The Nobel Prizes are awards administered by the Nobel Foundation and granted in accordance with the principle of \"for the greatest benefit to…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Alfred_Nobel3.jpg/330px-Alfred_Nobel3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Nobel_Prize"
+ },
+ {
+  "id": "wd-133",
+  "year": 1903,
+  "title": "The Wright brothers fly",
+  "category": "First powered aeroplane",
+  "icon": "invention",
+  "summary": "The Wright Flyer made the first sustained flight by a manned heavier-than-air powered and controlled aircraft on December 17, 1903.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/First_flight2.jpg/330px-First_flight2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Wright_Flyer"
+ },
+ {
+  "id": "wd-134",
+  "year": 1903,
+  "title": "First Tour de France",
+  "category": "Cycling race",
+  "icon": "sport",
+  "summary": "The Tour de France is an annual men's multiple-stage road cycling race held primarily in France.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Maurice_Garin_Meurisse_BNF_Gallica.jpg/330px-Maurice_Garin_Meurisse_BNF_Gallica.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Tour_de_France"
+ },
+ {
+  "id": "wd-135",
+  "year": 1905,
+  "title": "Einstein publishes special relativity",
+  "category": "Theory in physics",
+  "icon": "science",
+  "summary": "In physics, the special theory of relativity, or simply special relativity, is a scientific theory of the relationship between space and time.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Albert_Einstein_Head_cleaned.jpg/330px-Albert_Einstein_Head_cleaned.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Special_relativity"
+ },
+ {
+  "id": "wd-136",
+  "year": 1906,
+  "title": "Earthquake strikes San Francisco",
+  "category": "Disaster in California",
+  "icon": "disaster",
+  "summary": "A magnitude 7.9 earthquake struck the coast of Northern California at 05:12 am Pacific Standard Time on Wednesday, April 18, 1906.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Post-and-Grant-Avenue-Look.jpg/330px-Post-and-Grant-Avenue-Look.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/1906_San_Francisco_earthquake"
+ },
+ {
+  "id": "wd-137",
+  "year": 1908,
+  "title": "Ford builds the Model T",
+  "category": "Car for everyone",
+  "icon": "invention",
+  "summary": "The Ford Model T is an automobile that was produced by the Ford Motor Company from October 1, 1908, to May 26, 1927.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/1925_Ford_Model_T_touring.jpg/330px-1925_Ford_Model_T_touring.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Ford_Model_T"
+ },
+ {
+  "id": "wd-138",
+  "year": 1911,
+  "title": "Amundsen reaches the South Pole",
+  "category": "Norwegian explorer",
+  "icon": "map",
+  "summary": "The first expedition to reach the Geographic South Pole was led by the Norwegian explorer Roald Amundsen.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Amundsen_in_fur_skins.jpg/330px-Amundsen_in_fur_skins.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Amundsen%27s_South_Pole_expedition"
+ },
+ {
+  "id": "wd-139",
+  "year": 1912,
+  "title": "The Titanic sinks",
+  "category": "Ocean liner",
+  "icon": "ship",
+  "summary": "RMS Titanic was a British ocean liner that sank in the early hours of 15 April 1912 after striking an iceberg on her maiden voyage from Southampton…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/RMS_Titanic_3_%28cropped_to_ship%29.jpg/330px-RMS_Titanic_3_%28cropped_to_ship%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Titanic"
+ },
+ {
+  "id": "wd-140",
+  "year": 1914,
+  "title": "The Panama Canal opens",
+  "category": "Atlantic to Pacific",
+  "icon": "ship",
+  "summary": "The Panama Canal is an artificial 82-kilometer waterway in Panama that connects the Caribbean Sea in the Atlantic Ocean with the Pacific Ocean.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Panama_Canal_Map_EN.png/330px-Panama_Canal_Map_EN.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Panama_Canal"
+ },
+ {
+  "id": "wd-141",
+  "year": 1914,
+  "title": "World War I begins",
+  "category": "The Great War",
+  "icon": "sword",
+  "summary": "World War I, or the First World War, also known as the Great War, was a global conflict between two coalitions: the Allies and the Central Powers.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Bataille_de_Verdun_1916.jpg/330px-Bataille_de_Verdun_1916.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/World_War_I"
+ },
+ {
+  "id": "wd-142",
+  "year": 1917,
+  "title": "Bolsheviks seize power in Russia",
+  "category": "October Revolution",
+  "icon": "sword",
+  "summary": "The October Revolution, also known as the Great October Socialist Revolution, October coup, Bolshevik coup, or Bolshevik Revolution, was the second…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/After_the_capture_of_the_Winter_Palace_26_October_1917.jpg/330px-After_the_capture_of_the_Winter_Palace_26_October_1917.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/October_Revolution"
+ },
+ {
+  "id": "wd-143",
+  "year": 1918,
+  "title": "Georgia declares independence",
+  "category": "First republic",
+  "icon": "map",
+  "summary": "The Democratic Republic of Georgia was the first modern establishment of a republic of Georgia, which existed from May 1918 to March 1921.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/%E1%83%9C._%E1%83%9F%E1%83%9D%E1%83%A0%E1%83%93%E1%83%90%E1%83%9C%E1%83%98%E1%83%90.jpg/330px-%E1%83%9C._%E1%83%9F%E1%83%9D%E1%83%A0%E1%83%93%E1%83%90%E1%83%9C%E1%83%98%E1%83%90.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Democratic_Republic_of_Georgia"
+ },
+ {
+  "id": "wd-144",
+  "year": 1922,
+  "title": "Tutankhamun's tomb is found",
+  "category": "Boy king of Egypt",
+  "icon": "crown",
+  "summary": "The tomb of Tutankhamun, a pharaoh of the Eighteenth Dynasty of ancient Egypt, is located in the Valley of the Kings.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/CairoEgMuseumTaaMaskMostlyPhotographed.jpg/330px-CairoEgMuseumTaaMaskMostlyPhotographed.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Tomb_of_Tutankhamun"
+ },
+ {
+  "id": "wd-145",
+  "year": 1923,
+  "title": "Disney is founded",
+  "category": "Film studio",
+  "icon": "film",
+  "summary": "The Walt Disney Company, commonly known as Disney, is an American multinational mass media and entertainment conglomerate headquartered at the Walt…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Walt_Disney_1946_%28cropped2%29.JPG/330px-Walt_Disney_1946_%28cropped2%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/The_Walt_Disney_Company"
+ },
+ {
+  "id": "wd-146",
+  "year": 1923,
+  "title": "Turkey becomes a republic",
+  "category": "Led by Atatürk",
+  "icon": "map",
+  "summary": "Turkey, officially the Republic of Türkiye, is a country mainly located in Anatolia in West Asia, with a smaller part called East Thrace in Southeast…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Ataturk1930s.jpg/330px-Ataturk1930s.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Turkey"
+ },
+ {
+  "id": "wd-147",
+  "year": 1926,
+  "title": "Winnie-the-Pooh is published",
+  "category": "Book by A. A. Milne",
+  "icon": "book",
+  "summary": "Winnie-the-Pooh is a 1926 children's book by English author A. A. Milne and English illustrator E. H. Shepard.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Pooh_Shepard1928.jpg/330px-Pooh_Shepard1928.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Winnie-the-Pooh_(book)"
+ },
+ {
+  "id": "wd-148",
+  "year": 1927,
+  "title": "Lindbergh flies across the Atlantic",
+  "category": "Solo and non-stop",
+  "icon": "invention",
+  "summary": "Charles Augustus Lindbergh was an American aviator, military officer, author, political activist, conservationist, and inventor.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Charles_Lindbergh_%28Harris_%26_Ewing_photo%2C_cropped%29.jpg/330px-Charles_Lindbergh_%28Harris_%26_Ewing_photo%2C_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Charles_Lindbergh"
+ },
+ {
+  "id": "wd-149",
+  "year": 1928,
+  "title": "Penicillin is discovered",
+  "category": "First antibiotic",
+  "icon": "science",
+  "summary": "Penicillins are a group of β-lactam antibiotics originally obtained from Penicillium moulds, principally P. chrysogenum and P. rubens.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Synthetic_Production_of_Penicillin_TR1468.jpg/330px-Synthetic_Production_of_Penicillin_TR1468.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Penicillin"
+ },
+ {
+  "id": "wd-150",
+  "year": 1928,
+  "title": "Mickey Mouse appears in Steamboat Willie",
+  "category": "Cartoon",
+  "icon": "film",
+  "summary": "Steamboat Willie is a 1928 American animated short film directed by Walt Disney and Ub Iwerks.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Steamboat_Willie_1928_Poster.png/330px-Steamboat_Willie_1928_Poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Steamboat_Willie"
+ },
+ {
+  "id": "wd-151",
+  "year": 1929,
+  "title": "Wall Street crashes",
+  "category": "Stock market panic",
+  "icon": "disaster",
+  "summary": "The Wall Street crash of 1929, also known as the Great Crash, was a major stock market crash in the United States which began in October 1929 with a…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Wall_Street_%2855314253740%29.jpg/330px-Wall_Street_%2855314253740%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Wall_Street_crash_of_1929"
+ },
+ {
+  "id": "wd-152",
+  "year": 1930,
+  "title": "Pluto is discovered",
+  "category": "Dwarf planet",
+  "icon": "rocket",
+  "summary": "Pluto is a dwarf planet in the Kuiper belt, a ring of bodies beyond the orbit of Neptune.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Pluto_in_True_Color_-_High-Res.png/330px-Pluto_in_True_Color_-_High-Res.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Pluto"
+ },
+ {
+  "id": "wd-153",
+  "year": 1930,
+  "title": "First football World Cup",
+  "category": "Won by Uruguay",
+  "icon": "sport",
+  "summary": "The FIFA World Cup is an international association football competition among the senior men's national teams of the members of the Fédération…",
+  "image": null,
+  "link": "https://en.wikipedia.org/wiki/FIFA_World_Cup"
+ },
+ {
+  "id": "wd-154",
+  "year": 1931,
+  "title": "The Empire State Building opens",
+  "category": "Tower in New York",
+  "icon": "building",
+  "summary": "The Empire State Building is a 102-story, supertall skyscraper in the Midtown South neighborhood of Manhattan, New York City, United States.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Empire_State_Building_%28aerial_view%29.jpg/330px-Empire_State_Building_%28aerial_view%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Empire_State_Building"
+ },
+ {
+  "id": "wd-155",
+  "year": 1931,
+  "title": "Christ the Redeemer is finished",
+  "category": "Statue in Rio",
+  "icon": "building",
+  "summary": "Christ the Redeemer is an Art Deco statue of Jesus in Rio de Janeiro, Brazil, created by French-Polish sculptor Paul Landowski and built by Brazilian…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Christ_the_Redeemer_-_Cristo_Redentor.jpg/330px-Christ_the_Redeemer_-_Cristo_Redentor.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Christ_the_Redeemer_(statue)"
+ },
+ {
+  "id": "wd-156",
+  "year": 1932,
+  "title": "Lego is founded",
+  "category": "Danish toy maker",
+  "icon": "game",
+  "summary": "Lego A/S, also known as the Lego Group, is a Danish construction toy manufacturer and media company based in Billund.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/LEGO_logo.svg/330px-LEGO_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/The_Lego_Group"
+ },
+ {
+  "id": "wd-157",
+  "year": 1933,
+  "title": "King Kong is released",
+  "category": "Film with a giant ape",
+  "icon": "film",
+  "summary": "King Kong is a 1933 American monster film directed and produced by Merian C. Cooper and Ernest B. Schoedsack, with special effects by Willis H.…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Kingkongposter.jpg/330px-Kingkongposter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/King_Kong_(1933_film)"
+ },
+ {
+  "id": "wd-158",
+  "year": 1937,
+  "title": "The Golden Gate Bridge opens",
+  "category": "San Francisco",
+  "icon": "building",
+  "summary": "The San Francisco Golden Gate Bridge is a suspension bridge spanning the Golden Gate, the one-mile-wide strait connecting San Francisco Bay and the…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Golden_Gate_Bridge_as_seen_from_Battery_East.jpg/330px-Golden_Gate_Bridge_as_seen_from_Battery_East.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge"
+ },
+ {
+  "id": "wd-159",
+  "year": 1937,
+  "title": "The Hindenburg burns",
+  "category": "German airship",
+  "icon": "disaster",
+  "summary": "The Hindenburg disaster was an airship accident that occurred on May 6, 1937, in Manchester Township, New Jersey, United States.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Hindenburg_disaster.jpg/330px-Hindenburg_disaster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Hindenburg_disaster"
+ },
+ {
+  "id": "wd-160",
+  "year": 1937,
+  "title": "The Hobbit is published",
+  "category": "Book by J. R. R. Tolkien",
+  "icon": "book",
+  "summary": "The Hobbit, or There and Back Again is a children's fantasy novel by the English author J. R. R. Tolkien.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/J._R._R._Tolkien%2C_ca._1925.jpg/330px-J._R._R._Tolkien%2C_ca._1925.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/The_Hobbit"
+ },
+ {
+  "id": "wd-161",
+  "year": 1938,
+  "title": "Superman makes his debut",
+  "category": "Comic book hero",
+  "icon": "book",
+  "summary": "Superman is a superhero created by writer Jerry Siegel and artist Joe Shuster, first appearing in issue #1 of Action Comics, published in the United…",
+  "image": null,
+  "link": "https://en.wikipedia.org/wiki/Superman"
+ },
+ {
+  "id": "wd-162",
+  "year": 1939,
+  "title": "World War II begins",
+  "category": "Invasion of Poland",
+  "icon": "sword",
+  "summary": "The invasion of Poland, also known as the September Campaign, Polish Campaign, and Polish Defensive War of 1939, was a joint attack on the Republic…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Battle_of_Poland.png/330px-Battle_of_Poland.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Invasion_of_Poland"
+ },
+ {
+  "id": "wd-163",
+  "year": 1939,
+  "title": "The Wizard of Oz is released",
+  "category": "Film musical",
+  "icon": "film",
+  "summary": "The Wizard of Oz is a 1939 American musical fantasy film produced by Metro-Goldwyn-Mayer. Based on the 1900 novel The Wonderful Wizard of Oz by L.…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Wizard_of_oz_movie_poster.jpg/330px-Wizard_of_oz_movie_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/The_Wizard_of_Oz"
+ },
+ {
+  "id": "wd-164",
+  "year": 1940,
+  "title": "The first McDonald's opens",
+  "category": "Restaurant in California",
+  "icon": "building",
+  "summary": "McDonald's Corporation is an American multinational fast food restaurant chain.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/McDonald%27s_Golden_Arches.svg/330px-McDonald%27s_Golden_Arches.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/McDonald%27s"
+ },
+ {
+  "id": "wd-165",
+  "year": 1941,
+  "title": "Pearl Harbor is attacked",
+  "category": "US naval base",
+  "icon": "ship",
+  "summary": "On December 7, 1941, the Empire of Japan launched a surprise military attack on the US Pacific Fleet at its naval base at Pearl Harbor in Oahu…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Attack_on_Pearl_Harbor_Japanese_planes_view.jpg/330px-Attack_on_Pearl_Harbor_Japanese_planes_view.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Attack_on_Pearl_Harbor"
+ },
+ {
+  "id": "wd-166",
+  "year": 1943,
+  "title": "The Little Prince is published",
+  "category": "Book by Saint-Exupéry",
+  "icon": "book",
+  "summary": "The Little Prince is a novella written and illustrated by French writer and aviator Antoine de Saint-Exupéry.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Antoine_de_Saint-Euxpery_%281920%29.jpg/330px-Antoine_de_Saint-Euxpery_%281920%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/The_Little_Prince"
+ },
+ {
+  "id": "wd-167",
+  "year": 1944,
+  "title": "D-Day",
+  "category": "Landings in Normandy",
+  "icon": "sword",
+  "summary": "The Normandy landings were the landing operations and associated airborne operations on 6 June 1944 of the Allied invasion of Normandy in Operation…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Into_the_Jaws_of_Death_23-0455M_edit.jpg/330px-Into_the_Jaws_of_Death_23-0455M_edit.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Normandy_landings"
+ },
+ {
+  "id": "wd-168",
+  "year": 1945,
+  "title": "The United Nations is founded",
+  "category": "World organisation",
+  "icon": "map",
+  "summary": "The United Nations is an international intergovernmental organization established by the signing of the Charter of the United Nations on 26 June 1945…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_the_United_Nations.svg/330px-Flag_of_the_United_Nations.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/United_Nations"
+ },
+ {
+  "id": "wd-169",
+  "year": 1947,
+  "title": "India becomes independent",
+  "category": "End of British rule",
+  "icon": "map",
+  "summary": "The Indian independence movement was a series of political efforts from the mid-1880s to 1947 that took place in the Indian subcontinent with the aim…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Mahatma-Gandhi%2C_studio%2C_1931.jpg/330px-Mahatma-Gandhi%2C_studio%2C_1931.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Indian_independence_movement"
+ },
+ {
+  "id": "wd-170",
+  "year": 1947,
+  "title": "The transistor is invented",
+  "category": "Heart of electronics",
+  "icon": "invention",
+  "summary": "A transistor is a semiconductor device used to amplify or switch electrical signals and power.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Transbauformen.jpg/330px-Transbauformen.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Transistor"
+ },
+ {
+  "id": "wd-171",
+  "year": 1949,
+  "title": "People's Republic of China is proclaimed",
+  "category": "Mao Zedong",
+  "icon": "map",
+  "summary": "The People's Republic of China was proclaimed by Mao Zedong, the chairman of the Chinese Communist Party, on 1 October 1949, in Tiananmen Square in…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Mao_Zedong_1950_Portrait_%283x4_cropped%29%282%29.jpg/330px-Mao_Zedong_1950_Portrait_%283x4_cropped%29%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Proclamation_of_the_People%27s_Republic_of_China"
+ },
+ {
+  "id": "wd-172",
+  "year": 1949,
+  "title": "NATO is founded",
+  "category": "Military alliance",
+  "icon": "sword",
+  "summary": "The North Atlantic Treaty Organization is an intergovernmental military alliance between 32 member states.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/NATO_OTAN_landscape_logo.svg/330px-NATO_OTAN_landscape_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/NATO"
+ },
+ {
+  "id": "wd-173",
+  "year": 1950,
+  "title": "First Peanuts strip",
+  "category": "Charlie Brown and Snoopy",
+  "icon": "book",
+  "summary": "Peanuts is an American comic strip written and illustrated by Charles M. Schulz, which eventually expanded into a media franchise.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Charles_Schulz_NYWTS.jpg/330px-Charles_Schulz_NYWTS.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Peanuts"
+ },
+ {
+  "id": "wd-174",
+  "year": 1952,
+  "title": "Elizabeth II becomes queen",
+  "category": "Queen of the United Kingdom",
+  "icon": "crown",
+  "summary": "Elizabeth II was Queen of the United Kingdom and other Commonwealth realms from 6 February 1952 until her death in 2022.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Queen_Elizabeth_II_official_portrait_for_1959_tour_%28retouched%29_%28cropped%29_%283-to-4_aspect_ratio%29.jpg/330px-Queen_Elizabeth_II_official_portrait_for_1959_tour_%28retouched%29_%28cropped%29_%283-to-4_aspect_ratio%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Elizabeth_II"
+ },
+ {
+  "id": "wd-175",
+  "year": 1953,
+  "title": "Mount Everest is climbed",
+  "category": "Hillary and Tenzing",
+  "icon": "map",
+  "summary": "The 1953 British Mount Everest expedition was the ninth mountaineering expedition to attempt the first ascent of Mount Everest, and the first…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Mt._Everest_from_Gokyo_Ri_November_5%2C_2012.jpg/330px-Mt._Everest_from_Gokyo_Ri_November_5%2C_2012.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/1953_British_Mount_Everest_expedition"
+ },
+ {
+  "id": "wd-176",
+  "year": 1953,
+  "title": "Structure of DNA is solved",
+  "category": "The double helix",
+  "icon": "science",
+  "summary": "Deoxyribonucleic acid is a polymer composed of two polynucleotide chains that coil around each other in a double helical structure.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/DNA_Structure%2BKey%2BLabelled.pn_NoBB.png/330px-DNA_Structure%2BKey%2BLabelled.pn_NoBB.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/DNA"
+ },
+ {
+  "id": "wd-177",
+  "year": 1953,
+  "title": "Stadio Olimpico opens",
+  "category": "Sports stadium in Rome",
+  "icon": "sport",
+  "summary": "Stadio Olimpico, colloquially known as l'Olimpico, is an Italian multi-purpose sports venue located in Rome.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Stadio_Olimpico_2024.jpg/330px-Stadio_Olimpico_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Stadio_Olimpico"
+ },
+ {
+  "id": "wd-178",
+  "year": 1954,
+  "title": "The Lord of the Rings is published",
+  "category": "The Fellowship of the Ring",
+  "icon": "book",
+  "summary": "The Fellowship of the Ring is the first of three volumes of the epic novel The Lord of the Rings by the English author J. R. R. Tolkien; it is…",
+  "image": null,
+  "link": "https://en.wikipedia.org/wiki/The_Fellowship_of_the_Ring"
+ },
+ {
+  "id": "wd-179",
+  "year": 1955,
+  "title": "Disneyland opens",
+  "category": "Theme park",
+  "icon": "building",
+  "summary": "Disneyland is a theme park at the Disneyland Resort in Anaheim, California, United States.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Sleeping_Beauty_Castle_-_February_2024.png/330px-Sleeping_Beauty_Castle_-_February_2024.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Disneyland"
+ },
+ {
+  "id": "wd-180",
+  "year": 1956,
+  "title": "First Eurovision Song Contest",
+  "category": "Held in Switzerland",
+  "icon": "music",
+  "summary": "The Eurovision Song Contest, often known simply as Eurovision, is an international song competition organised annually by the European Broadcasting…",
+  "image": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/87/Eurovision_Song_Contest_2025.svg/330px-Eurovision_Song_Contest_2025.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Eurovision_Song_Contest"
+ },
+ {
+  "id": "wd-181",
+  "year": 1957,
+  "title": "Sputnik is launched",
+  "category": "First satellite",
+  "icon": "rocket",
+  "summary": "Sputnik 1, often referred to as simply Sputnik, was the first artificial Earth satellite.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg/330px-%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Sputnik_1"
+ },
+ {
+  "id": "wd-182",
+  "year": 1959,
+  "title": "Barbie goes on sale",
+  "category": "Doll",
+  "icon": "game",
+  "summary": "Barbie is a fashion doll franchise created by American businesswoman Ruth Handler, manufactured by American toy and entertainment company Mattel and…",
+  "image": null,
+  "link": "https://en.wikipedia.org/wiki/Barbie"
+ },
+ {
+  "id": "wd-183",
+  "year": 1960,
+  "title": "Psycho is released",
+  "category": "Film by Alfred Hitchcock",
+  "icon": "film",
+  "summary": "Psycho is a 1960 American horror and thriller film produced and directed by Alfred Hitchcock.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Hitchcock%2C_Alfred_02.jpg/330px-Hitchcock%2C_Alfred_02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Psycho_(1960_film)"
+ },
+ {
+  "id": "wd-184",
+  "year": 1961,
+  "title": "Yuri Gagarin flies into space",
+  "category": "First human in orbit",
+  "icon": "rocket",
+  "summary": "Vostok 1 was the first spaceflight of the Vostok programme and the first human orbital spaceflight.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Yuri_Gagarin_with_awards_%28cropped%29_2.jpg/330px-Yuri_Gagarin_with_awards_%28cropped%29_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Vostok_1"
+ },
+ {
+  "id": "wd-185",
+  "year": 1961,
+  "title": "The Berlin Wall is built",
+  "category": "Divided city",
+  "icon": "building",
+  "summary": "The Berlin Wall was a guarded concrete barrier that encircled West Berlin from 1961 to 1989, separating it from East Berlin and the German Democratic…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Berlinermauer.jpg/330px-Berlinermauer.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Berlin_Wall"
+ },
+ {
+  "id": "wd-186",
+  "year": 1962,
+  "title": "Cuban Missile Crisis",
+  "category": "Cold War stand-off",
+  "icon": "rocket",
+  "summary": "The Cuban Missile Crisis, also known as the October Crisis in Cuba, or the Caribbean Crisis, was a 13-day confrontation between the governments of…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/PGM-19A_Jupiter_missile-02.jpg/330px-PGM-19A_Jupiter_missile-02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Cuban_Missile_Crisis"
+ },
+ {
+  "id": "wd-187",
+  "year": 1962,
+  "title": "Spider-Man makes his debut",
+  "category": "Comic book hero",
+  "icon": "book",
+  "summary": "Spider-Man is a superhero in American comic books published by Marvel Comics.",
+  "image": null,
+  "link": "https://en.wikipedia.org/wiki/Spider-Man"
+ },
+ {
+  "id": "wd-188",
+  "year": 1962,
+  "title": "First James Bond film is released",
+  "category": "Dr. No",
+  "icon": "film",
+  "summary": "Dr. No is a 1962 spy film and the first film in the James Bond series, starring Sean Connery as the fictional MI6 agent James Bond.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Sean_Connery_as_James_Bond_at_Switzerland_1964_%28two_thirds_crop%29.jpg/330px-Sean_Connery_as_James_Bond_at_Switzerland_1964_%28two_thirds_crop%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Dr._No_(film)"
+ },
+ {
+  "id": "wd-189",
+  "year": 1963,
+  "title": "John F. Kennedy is assassinated",
+  "category": "US president",
+  "icon": "person",
+  "summary": "On Friday, November 22, 1963, John F. Kennedy, the 35th president of the United States, was assassinated while riding in a presidential motorcade…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/John_F._Kennedy%2C_White_House_color_photo_portrait.jpg/330px-John_F._Kennedy%2C_White_House_color_photo_portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Assassination_of_John_F._Kennedy"
+ },
+ {
+  "id": "wd-190",
+  "year": 1963,
+  "title": "“I Have a Dream”",
+  "category": "Martin Luther King Jr.",
+  "icon": "person",
+  "summary": "\"I Have a Dream\" is a public speech that was delivered by American civil rights activist and Baptist minister Martin Luther King Jr. during the March…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Martin_Luther_King_Jr_National_Historic_Site_%2836233249121%29.jpg/330px-Martin_Luther_King_Jr_National_Historic_Site_%2836233249121%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/I_Have_a_Dream"
+ },
+ {
+  "id": "wd-191",
+  "year": 1965,
+  "title": "First spacewalk",
+  "category": "Alexei Leonov",
+  "icon": "rocket",
+  "summary": "Voskhod 2 was a Soviet crewed space mission in March 1965.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Alexei_Leonov.jpg/330px-Alexei_Leonov.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Voskhod_2"
+ },
+ {
+  "id": "wd-192",
+  "year": 1966,
+  "title": "Tbilisi Metro opens",
+  "category": "Underground in Georgia",
+  "icon": "invention",
+  "summary": "The Tbilisi Metro is a rapid transit system in the Georgian capital Tbilisi.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Tbilisi_Metro_Train_on_Didube%E2%80%93Gotsiridze_Open_Section_%28cropped%29.jpg/330px-Tbilisi_Metro_Train_on_Didube%E2%80%93Gotsiridze_Open_Section_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Tbilisi_Metro"
+ },
+ {
+  "id": "wd-193",
+  "year": 1966,
+  "title": "Star Trek goes on air",
+  "category": "TV series",
+  "icon": "film",
+  "summary": "Star Trek is an American science fiction television series created by Gene Roddenberry that follows the adventures of the starship USS Enterprise and…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Leonard_Nimoy_Mission_Impossible.jpg/330px-Leonard_Nimoy_Mission_Impossible.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Star_Trek:_The_Original_Series"
+ },
+ {
+  "id": "wd-194",
+  "year": 1967,
+  "title": "First human heart transplant",
+  "category": "Christiaan Barnard",
+  "icon": "science",
+  "summary": "A heart transplant, or a cardiac transplant, is a surgical transplant procedure performed on patients with end-stage heart failure when other medical…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Heart_transplant_pioneer_Barnard_here_on_Visit_%28FL61733185%29.jpg/330px-Heart_transplant_pioneer_Barnard_here_on_Visit_%28FL61733185%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Heart_transplantation"
+ },
+ {
+  "id": "wd-195",
+  "year": 1969,
+  "title": "Humans walk on the Moon",
+  "category": "Apollo 11",
+  "icon": "rocket",
+  "summary": "Apollo 11 was the American spaceflight that first landed humans on the Moon, and the fifth crewed mission of NASA's Apollo program.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg/330px-A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Apollo_11"
+ },
+ {
+  "id": "wd-196",
+  "year": 1969,
+  "title": "Woodstock takes place",
+  "category": "Music festival",
+  "icon": "music",
+  "summary": "The Woodstock Music and Art Fair, commonly referred to as Woodstock, was a music festival held from August 15 to 18, 1969, on Max Yasgur's dairy farm…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Woodstock_poster.jpg/330px-Woodstock_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Woodstock"
+ },
+ {
+  "id": "wd-197",
+  "year": 1972,
+  "title": "Pong is released",
+  "category": "Arcade game",
+  "icon": "game",
+  "summary": "Pong is a 1972 sports video game developed and published by Atari, Inc. for arcades.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Signed_Pong_Cabinet.jpg/330px-Signed_Pong_Cabinet.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Pong"
+ },
+ {
+  "id": "wd-198",
+  "year": 1972,
+  "title": "The Godfather is released",
+  "category": "Mafia film",
+  "icon": "film",
+  "summary": "The Godfather is a 1972 American epic gangster film directed by Francis Ford Coppola, who co-wrote the screenplay with Mario Puzo based on Puzo's…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Marlon_Brando_publicity_for_One-Eyed_Jacks.png/330px-Marlon_Brando_publicity_for_One-Eyed_Jacks.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/The_Godfather"
+ },
+ {
+  "id": "wd-199",
+  "year": 1973,
+  "title": "The Sydney Opera House opens",
+  "category": "Concert hall",
+  "icon": "building",
+  "summary": "The Sydney Opera House is a multi-venue performing arts centre in Sydney, New South Wales, Australia.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Sydney_opera_house_side_view.jpg/330px-Sydney_opera_house_side_view.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Sydney_Opera_House"
+ },
+ {
+  "id": "wd-200",
+  "year": 1974,
+  "title": "The Terracotta Army is found",
+  "category": "Clay soldiers",
+  "icon": "map",
+  "summary": "The Terracotta Army is a collection of terracotta sculptures depicting the armies of Qin Shi Huang, the first emperor of China.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/51714-Terracota-Army.jpg/330px-51714-Terracota-Army.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Terracotta_Army"
+ },
+ {
+  "id": "wd-201",
+  "year": 1974,
+  "title": "The Rubik's Cube is invented",
+  "category": "Puzzle from Hungary",
+  "icon": "game",
+  "summary": "The Rubik's Cube is a 3D combination puzzle invented in 1974 by Hungarian sculptor and professor of architecture Ernő Rubik.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Rubiks_cube_solved.jpg/330px-Rubiks_cube_solved.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Rubik%27s_Cube"
+ },
+ {
+  "id": "wd-202",
+  "year": 1975,
+  "title": "Microsoft is founded",
+  "category": "Software company",
+  "icon": "invention",
+  "summary": "Microsoft Corporation is an American multinational technology conglomerate headquartered in Redmond, Washington.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Bill_Gates_at_the_European_Commission_-_P067383-987995_%28cropped%29_5.jpg/330px-Bill_Gates_at_the_European_Commission_-_P067383-987995_%28cropped%29_5.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Microsoft"
+ },
+ {
+  "id": "wd-203",
+  "year": 1975,
+  "title": "Queen releases Bohemian Rhapsody",
+  "category": "Rock song",
+  "icon": "music",
+  "summary": "\"Bohemian Rhapsody\" is the penultimate song from British rock band Queen's fourth studio album, A Night at the Opera.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Freddie_Mercury_performing_in_New_Haven%2C_CT%2C_November_1977.jpg/330px-Freddie_Mercury_performing_in_New_Haven%2C_CT%2C_November_1977.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Bohemian_Rhapsody"
+ },
+ {
+  "id": "wd-204",
+  "year": 1976,
+  "title": "Apple is founded",
+  "category": "Computer company",
+  "icon": "invention",
+  "summary": "Apple Inc. is an American multinational technology company headquartered in Cupertino, California, known for consumer electronics, software, and…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/CopsonApple1_2k_cropped.jpg/330px-CopsonApple1_2k_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Apple_Inc."
+ },
+ {
+  "id": "wd-205",
+  "year": 1977,
+  "title": "Star Wars is released",
+  "category": "Film by George Lucas",
+  "icon": "film",
+  "summary": "Star Wars is a 1977 American epic space opera film written and directed by George Lucas.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/George_Lucas_by_Gage_Skidmore.jpg/330px-George_Lucas_by_Gage_Skidmore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Star_Wars_(film)"
+ },
+ {
+  "id": "wd-206",
+  "year": 1977,
+  "title": "Voyager 1 is launched",
+  "category": "Space probe",
+  "icon": "rocket",
+  "summary": "Voyager 1 is a space probe launched by NASA on September 5, 1977, as part of the Voyager program, to study the outer Solar System and the…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Voyager_spacecraft_model.png/330px-Voyager_spacecraft_model.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Voyager_1"
+ },
+ {
+  "id": "wd-207",
+  "year": 1978,
+  "title": "Space Invaders is released",
+  "category": "Arcade game",
+  "icon": "game",
+  "summary": "Space Invaders is a 1978 fixed shooter video game developed and published by Taito for arcades.",
+  "image": null,
+  "link": "https://en.wikipedia.org/wiki/Space_Invaders"
+ },
+ {
+  "id": "wd-208",
+  "year": 1979,
+  "title": "The Walkman goes on sale",
+  "category": "Portable music player",
+  "icon": "music",
+  "summary": "Walkman is a brand of portable audio players manufactured by Sony since 1979.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Compactcassette.jpg/330px-Compactcassette.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Walkman"
+ },
+ {
+  "id": "wd-209",
+  "year": 1980,
+  "title": "Pac-Man is released",
+  "category": "Arcade game",
+  "icon": "game",
+  "summary": "Pac-Man, originally titled Puck Man in Japan, is a 1980 maze video game developed and published by Namco for arcades.",
+  "image": null,
+  "link": "https://en.wikipedia.org/wiki/Pac-Man"
+ },
+ {
+  "id": "wd-210",
+  "year": 1981,
+  "title": "First space shuttle flight",
+  "category": "Columbia",
+  "icon": "rocket",
+  "summary": "STS-1 was the first orbital spaceflight of NASA's Space Shuttle program.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Space_Shuttle_Columbia_lands_following_STS-62_on_18_March_1994._%28cropped%29.jpg/330px-Space_Shuttle_Columbia_lands_following_STS-62_on_18_March_1994._%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/STS-1"
+ },
+ {
+  "id": "wd-211",
+  "year": 1981,
+  "title": "Dinamo Tbilisi wins a European cup",
+  "category": "Football club",
+  "icon": "sport",
+  "summary": "Football Club Dinamo Tbilisi is a Georgian professional football club based in Tbilisi that competes in the Erovnuli Liga, the top flight of Georgian…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Boris_Paichadze_Dinamo_Arena%2C_Samtredia_-_Qaraba%C4%9F.jpg/330px-Boris_Paichadze_Dinamo_Arena%2C_Samtredia_-_Qaraba%C4%9F.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/FC_Dinamo_Tbilisi"
+ },
+ {
+  "id": "wd-212",
+  "year": 1982,
+  "title": "Michael Jackson releases Thriller",
+  "category": "Pop album",
+  "icon": "music",
+  "summary": "Thriller is the sixth studio album by the American singer Michael Jackson. It was released on November 29, 1982, through Epic Records.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Michael_Jackson_1983_%283x4_cropped%29_%28contrast%29.jpg/330px-Michael_Jackson_1983_%283x4_cropped%29_%28contrast%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Thriller_(album)"
+ },
+ {
+  "id": "wd-213",
+  "year": 1984,
+  "title": "Apple launches the Macintosh",
+  "category": "Personal computer",
+  "icon": "invention",
+  "summary": "The Macintosh, later rebranded as the Macintosh 128K, is the original Macintosh personal computer from Apple.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Computer_macintosh_128k%2C_1984_%28all_about_Apple_onlus%29.jpg/330px-Computer_macintosh_128k%2C_1984_%28all_about_Apple_onlus%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Macintosh_128K"
+ },
+ {
+  "id": "wd-214",
+  "year": 1985,
+  "title": "Super Mario Bros. is released",
+  "category": "Video game",
+  "icon": "game",
+  "summary": "Super Mario Bros. is a 1985 platform game developed and published by Nintendo for the Nintendo Entertainment System.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/NES-Console-Set.png/330px-NES-Console-Set.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Super_Mario_Bros."
+ },
+ {
+  "id": "wd-215",
+  "year": 1985,
+  "title": "The wreck of the Titanic is found",
+  "category": "Deep-sea discovery",
+  "icon": "ship",
+  "summary": "The wreck of the British ocean liner RMS Titanic lies at a depth of about 12,500 feet, about 325 nautical miles south-southeast off the coast of…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Titanic_wreck_bow.jpg/330px-Titanic_wreck_bow.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Wreck_of_the_Titanic"
+ },
+ {
+  "id": "wd-216",
+  "year": 1986,
+  "title": "Chernobyl disaster",
+  "category": "Nuclear accident",
+  "icon": "disaster",
+  "summary": "On 26 April 1986, reactor 4 of the Chernobyl Nuclear Power Plant, located near Pripyat in the Ukrainian SSR of the Soviet Union, exploded.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/IAEA_02790015_%285613115146%29.jpg/330px-IAEA_02790015_%285613115146%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Chernobyl_disaster"
+ },
+ {
+  "id": "wd-217",
+  "year": 1989,
+  "title": "The Berlin Wall falls",
+  "category": "End of a divided city",
+  "icon": "building",
+  "summary": "The fall of the Berlin Wall along with the fall of the inner German border occurred after a Politburo press conference on 9 November 1989 prematurely…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg/330px-West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall"
+ },
+ {
+  "id": "wd-218",
+  "year": 1989,
+  "title": "Nintendo releases the Game Boy",
+  "category": "Handheld console",
+  "icon": "game",
+  "summary": "The Game Boy is a handheld game console developed and marketed by Nintendo.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Game-Boy-FL.png/330px-Game-Boy-FL.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Game_Boy"
+ },
+ {
+  "id": "wd-219",
+  "year": 1990,
+  "title": "Hubble is launched",
+  "category": "Space telescope",
+  "icon": "rocket",
+  "summary": "The Hubble Space Telescope is a space telescope that was launched into low Earth orbit in 1990 on STS-31 and remains in operation.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Hubble_2009_close-up_2.jpg/330px-Hubble_2009_close-up_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
+ },
+ {
+  "id": "wd-220",
+  "year": 1990,
+  "title": "Nelson Mandela is freed",
+  "category": "South African leader",
+  "icon": "person",
+  "summary": "Nelson Rolihlahla Mandela was a South African anti-apartheid revolutionary, politician, and philanthropist who served as the first black and…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Nelson_Mandela_1994.jpg/330px-Nelson_Mandela_1994.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Nelson_Mandela"
+ },
+ {
+  "id": "wd-221",
+  "year": 1991,
+  "title": "The Soviet Union dissolves",
+  "category": "End of the Cold War",
+  "icon": "map",
+  "summary": "On 26 December 1991, the Soviet Union was formally dissolved and ceased to exist as a sovereign state.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/RIAN_archive_850809_General_Secretary_of_the_CPSU_CC_M._Gorbachev_%28crop%29.jpg/330px-RIAN_archive_850809_General_Secretary_of_the_CPSU_CC_M._Gorbachev_%28crop%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union"
+ },
+ {
+  "id": "wd-222",
+  "year": 1991,
+  "title": "Ötzi the Iceman is found",
+  "category": "Mummy in the Alps",
+  "icon": "science",
+  "summary": "\"Ötzi\", also called the Iceman, Similaun man, or Tyrolean Iceman, is the natural mummy of a man who lived during the 4th millennium BC.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Otzi-Quinson.jpg/330px-Otzi-Quinson.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/%C3%96tzi"
+ },
+ {
+  "id": "wd-223",
+  "year": 1993,
+  "title": "Jurassic Park is released",
+  "category": "Dinosaur film",
+  "icon": "film",
+  "summary": "Jurassic Park is a 1993 American science fiction film directed by Steven Spielberg and written by Michael Crichton and David Koepp, based on…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Tyrannosaurus_Rex_Holotype.jpg/330px-Tyrannosaurus_Rex_Holotype.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Jurassic_Park"
+ },
+ {
+  "id": "wd-224",
+  "year": 1994,
+  "title": "The Channel Tunnel opens",
+  "category": "England to France",
+  "icon": "invention",
+  "summary": "The Channel Tunnel, sometimes referred to as the Chunnel, is a 50.46-kilometre railway tunnel beneath the English Channel which connects Folkestone…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/TGV_TMST_3011-2_-_Sortie_Tunnel_sous_la_Manche_%C3%A0_Coquelles.jpg/330px-TGV_TMST_3011-2_-_Sortie_Tunnel_sous_la_Manche_%C3%A0_Coquelles.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Channel_Tunnel"
+ },
+ {
+  "id": "wd-225",
+  "year": 1994,
+  "title": "Sony releases the PlayStation",
+  "category": "Games console",
+  "icon": "game",
+  "summary": "The PlayStation is a home video game console developed and marketed by Sony Computer Entertainment.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Playstation_logo_colour.svg/330px-Playstation_logo_colour.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/PlayStation_(console)"
+ },
+ {
+  "id": "wd-226",
+  "year": 1995,
+  "title": "Toy Story is released",
+  "category": "First computer-animated feature",
+  "icon": "film",
+  "summary": "Toy Story is a 1995 American animated adventure comedy film directed by John Lasseter, and written by Joss Whedon, Andrew Stanton, Joel Cohen, and…",
+  "image": null,
+  "link": "https://en.wikipedia.org/wiki/Toy_Story"
+ },
+ {
+  "id": "wd-227",
+  "year": 1996,
+  "title": "Dolly the sheep is born",
+  "category": "First cloned mammal",
+  "icon": "science",
+  "summary": "Dolly was a female Finn-Dorset sheep and the first mammal that was cloned from an adult somatic cell.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Flock_of_sheep.jpg/330px-Flock_of_sheep.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Dolly_(sheep)"
+ },
+ {
+  "id": "wd-228",
+  "year": 1997,
+  "title": "First Harry Potter book is published",
+  "category": "Novel by J. K. Rowling",
+  "icon": "book",
+  "summary": "Harry Potter and the Philosopher's Stone is a fantasy novel by British author J. K. Rowling.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/J._K._Rowling_2010.jpg/330px-J._K._Rowling_2010.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher%27s_Stone"
+ },
+ {
+  "id": "wd-229",
+  "year": 1997,
+  "title": "Deep Blue beats Garry Kasparov",
+  "category": "Computer against champion",
+  "icon": "game",
+  "summary": "Garry Kasparov, then-world champion in chess, played a pair of six-game matches against Deep Blue, a supercomputer by IBM.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Garri_Kasparow_%2818776605665%29_%28cropped%29_2.jpg/330px-Garri_Kasparow_%2818776605665%29_%28cropped%29_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov"
+ },
+ {
+  "id": "wd-230",
+  "year": 1998,
+  "title": "Google is founded",
+  "category": "Search engine",
+  "icon": "invention",
+  "summary": "Google LLC is an American multinational technology corporation focused on information technology, online advertising, search engine technology…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Google_Campus%2C_Mountain_View%2C_CA.jpg/330px-Google_Campus%2C_Mountain_View%2C_CA.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Google"
+ },
+ {
+  "id": "wd-231",
+  "year": 1999,
+  "title": "The Matrix is released",
+  "category": "Science fiction film",
+  "icon": "film",
+  "summary": "The Matrix is a 1999 science fiction action film written and directed by the Wachowskis.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Keanu_Reeves_at_TIFF_2025_02_%28Cropped%29.jpg/330px-Keanu_Reeves_at_TIFF_2025_02_%28Cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/The_Matrix"
+ },
+ {
+  "id": "wd-232",
+  "year": 2001,
+  "title": "Wikipedia goes online",
+  "category": "Free encyclopedia",
+  "icon": "book",
+  "summary": "Wikipedia is a free online encyclopedia written and maintained by a community of volunteer editors, known as Wikipedians, through open collaboration…",
+  "image": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/80/Wikipedia-logo-v2.svg/330px-Wikipedia-logo-v2.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Wikipedia"
+ },
+ {
+  "id": "wd-233",
+  "year": 2001,
+  "title": "Apple releases the iPod",
+  "category": "Music player",
+  "icon": "music",
+  "summary": "The iPod is a discontinued series of portable media players and multi-purpose mobile devices that was designed and marketed by Apple from 2001 to…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/IPod_family.png/330px-IPod_family.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/IPod"
+ },
+ {
+  "id": "wd-234",
+  "year": 2003,
+  "title": "Rose Revolution",
+  "category": "Peaceful change in Georgia",
+  "icon": "map",
+  "summary": "The Rose Revolution or Revolution of Roses was a nonviolent change of power that occurred in Georgia in November 2003.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Georgia%2C_Tbilisi_-_Rose_Revolution_%282003%29.jpg/330px-Georgia%2C_Tbilisi_-_Rose_Revolution_%282003%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Rose_Revolution"
+ },
+ {
+  "id": "wd-235",
+  "year": 2004,
+  "title": "Facebook is launched",
+  "category": "Social network",
+  "icon": "invention",
+  "summary": "Facebook is a social networking service owned by the American technology conglomerate Meta Platforms.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/P20260929DT-1655_%2855561811540%29_%28cropped_2%29.jpg/330px-P20260929DT-1655_%2855561811540%29_%28cropped_2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Facebook"
+ },
+ {
+  "id": "wd-236",
+  "year": 2005,
+  "title": "YouTube goes online",
+  "category": "Video site",
+  "icon": "film",
+  "summary": "YouTube is an American online video-sharing platform owned by Google.",
+  "image": null,
+  "link": "https://en.wikipedia.org/wiki/YouTube"
+ },
+ {
+  "id": "wd-237",
+  "year": 2006,
+  "title": "Pluto stops being a planet",
+  "category": "Vote by astronomers",
+  "icon": "rocket",
+  "summary": "In August 2006, the International Astronomical Union adopted a new definition of the term planet, which stated that, in the Solar System, a planet is…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Pluto_in_True_Color_-_High-Res.png/330px-Pluto_in_True_Color_-_High-Res.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/IAU_definition_of_planet"
+ },
+ {
+  "id": "wd-238",
+  "year": 2007,
+  "title": "The first iPhone goes on sale",
+  "category": "Smartphone",
+  "icon": "invention",
+  "summary": "The iPhone is a smartphone developed and marketed by Apple as the first device in the iPhone lineup of smartphones.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/IPhone_1st_Gen.svg/330px-IPhone_1st_Gen.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)"
+ },
+ {
+  "id": "wd-239",
+  "year": 2008,
+  "title": "The Large Hadron Collider starts up",
+  "category": "Particle accelerator",
+  "icon": "science",
+  "summary": "The Large Hadron Collider is the world's largest and highest-energy particle accelerator as of 2026.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/LHC.svg/330px-LHC.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Large_Hadron_Collider"
+ },
+ {
+  "id": "wd-240",
+  "year": 2009,
+  "title": "Usain Bolt runs 100 m in 9.58 s",
+  "category": "World record",
+  "icon": "sport",
+  "summary": "Usain St. Leo Bolt is a Jamaican retired sprinter.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Usain_Bolt_-_240422_190142_%28cropped%29.jpg/330px-25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Usain_Bolt_-_240422_190142_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Usain_Bolt"
+ },
+ {
+  "id": "wd-241",
+  "year": 2010,
+  "title": "The Burj Khalifa opens",
+  "category": "Tallest building",
+  "icon": "building",
+  "summary": "The Burj Khalifa is a megatall skyscraper in Dubai, United Arab Emirates.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Dubai_skyscrapers_at_night_2011.jpg/330px-Dubai_skyscrapers_at_night_2011.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Burj_Khalifa"
+ },
+ {
+  "id": "wd-242",
+  "year": 2011,
+  "title": "Battlefield 3 is released",
+  "category": "Video game by DICE",
+  "icon": "game",
+  "summary": "Battlefield 3 is a 2011 first-person shooter game developed by DICE and published by Electronic Arts.",
+  "image": null,
+  "link": "https://en.wikipedia.org/wiki/Battlefield_3"
+ },
+ {
+  "id": "wd-243",
+  "year": 2012,
+  "title": "Curiosity lands on Mars",
+  "category": "NASA rover",
+  "icon": "rocket",
+  "summary": "Curiosity is a Mars rover that is exploring Gale crater and Mount Sharp on Mars as part of NASA's Mars Science Laboratory mission.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Curiosity_Self-Portrait_at_%27Big_Sky%27_Drilling_Site.jpg/330px-Curiosity_Self-Portrait_at_%27Big_Sky%27_Drilling_Site.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Curiosity_(rover)"
+ },
+ {
+  "id": "wd-244",
+  "year": 2012,
+  "title": "The Higgs boson is found",
+  "category": "Elementary particle",
+  "icon": "science",
+  "summary": "The Higgs boson, sometimes called the Higgs particle, is an elementary particle in the Standard Model of particle physics produced by the quantum…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Nobel_Prize_24_2013_%28cropped%29.jpg/330px-Nobel_Prize_24_2013_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Higgs_boson"
+ },
+ {
+  "id": "wd-245",
+  "year": 2013,
+  "title": "Grand Theft Auto V is released",
+  "category": "Video game",
+  "icon": "game",
+  "summary": "Grand Theft Auto V is a 2013 action-adventure game developed by Rockstar North and published by Rockstar Games.",
+  "image": null,
+  "link": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_V"
+ },
+ {
+  "id": "wd-246",
+  "year": 2015,
+  "title": "A probe flies past Pluto",
+  "category": "New Horizons",
+  "icon": "rocket",
+  "summary": "New Horizons is an interplanetary space probe launched as a part of NASA's New Frontiers program.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Encounter_01_lg.jpg/330px-Encounter_01_lg.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/New_Horizons"
+ },
+ {
+  "id": "wd-247",
+  "year": 2016,
+  "title": "Pokémon Go is released",
+  "category": "Mobile game",
+  "icon": "game",
+  "summary": "Pokémon Go is a 2016 augmented reality mobile game originally developed and published by Niantic and since 2025 by Scopely Explore, in partnership…",
+  "image": null,
+  "link": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Go"
+ },
+ {
+  "id": "wd-248",
+  "year": 2018,
+  "title": "A car is launched into space",
+  "category": "Falcon Heavy test flight",
+  "icon": "rocket",
+  "summary": "Elon Musk's Tesla Roadster is an electric sports car that served as the dummy payload for the February 2018 Falcon Heavy test flight and became an…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Elon_Musk%27s_Tesla_Roadster_%2840143096241%29.jpg/330px-Elon_Musk%27s_Tesla_Roadster_%2840143096241%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Elon_Musk%27s_Tesla_Roadster"
+ },
+ {
+  "id": "wd-249",
+  "year": 2019,
+  "title": "First image of a black hole",
+  "category": "Event Horizon Telescope",
+  "icon": "rocket",
+  "summary": "Messier 87 is a supergiant elliptical galaxy in the constellation Virgo that contains several trillion stars.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Black_hole_-_Messier_87.jpg/330px-Black_hole_-_Messier_87.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Messier_87"
+ },
+ {
+  "id": "wd-250",
+  "year": 2019,
+  "title": "Notre-Dame burns",
+  "category": "Fire in Paris",
+  "icon": "disaster",
+  "summary": "On 15 April 2019, at 18:18 CEST, a structural fire broke out in the roof space of Notre-Dame de Paris, a medieval Catholic cathedral in Paris…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Incendie_Notre_Dame_de_Paris.jpg/330px-Incendie_Notre_Dame_de_Paris.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Notre-Dame_fire"
+ },
+ {
+  "id": "wd-251",
+  "year": 2021,
+  "title": "The James Webb telescope is launched",
+  "category": "Space observatory",
+  "icon": "rocket",
+  "summary": "The James Webb Space Telescope is a space telescope designed to conduct infrared astronomy.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/JWST_spacecraft_model_3.png/330px-JWST_spacecraft_model_3.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+ },
+ {
+  "id": "wd-252",
+  "year": 2022,
+  "title": "ChatGPT is released",
+  "category": "AI chatbot",
+  "icon": "invention",
+  "summary": "ChatGPT is a generative artificial intelligence chatbot developed by OpenAI.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/OpenAI_logo_2025_%28symbol%29.svg/330px-OpenAI_logo_2025_%28symbol%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/ChatGPT"
+ },
+ {
+  "id": "wd-253",
+  "year": 2022,
+  "title": "Elizabeth II dies",
+  "category": "Queen of the United Kingdom",
+  "icon": "crown",
+  "summary": "Elizabeth II, Queen of the United Kingdom and other Commonwealth realms, died on 8 September 2022 at Balmoral Castle in Scotland, at the age of 96.",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Buckingham_Palace_London_Morning_2020_01_%28cropped%29.jpg/330px-Buckingham_Palace_London_Morning_2020_01_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Death_and_state_funeral_of_Elizabeth_II"
+ },
+ {
+  "id": "wd-254",
+  "year": 2024,
+  "title": "Georgia plays at its first men's Euro",
+  "category": "Football tournament",
+  "icon": "sport",
+  "summary": "The Georgia national football team represents Georgia in men's international football matches, and is controlled by the Georgian Football Federation…",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Kvaratskhelia_asse_psg_2425.png/330px-Kvaratskhelia_asse_psg_2425.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "link": "https://en.wikipedia.org/wiki/Georgia_national_football_team"
+ }
+]

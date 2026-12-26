@@ -29,9 +29,31 @@ function capitalize(str) {
 }
 
 function stripYearFromText(text, year) {
-  return String(text || '')
-    .replace(new RegExp(`\\b(in|on|during)\\s+${year}\\b[,:]?\\s*`, 'gi'), '')
-    .trim();
+  let out = String(text || '');
+  if (year !== undefined && year !== null && String(year).trim() !== '') {
+    const y = String(year).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    out = out
+      .replace(new RegExp(`\\b(in|on|during|of|since|from|by|until|around|circa|c\\.)\\s+${y}\\b[,:]?\\s*`, 'gi'), '')
+      .replace(new RegExp(`\\(\\s*${y}\\s*\\)`, 'g'), '')
+      .replace(new RegExp(`\\b${y}\\b`, 'g'), '')
+      .replace(/\s+([,.;:!?])/g, '$1')
+      .replace(/^\s*[,;:\-–—]+\s*/, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+  }
+  return out;
+}
+
+function containsExactYear(text, year) {
+  if (!text || year === undefined || year === null) return false;
+  const y = String(year).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`\\b${y}\\b`).test(String(text));
+}
+
+function containsAnyYearLike(text) {
+  if (!text) return false;
+  // Matches standalone 3-4 digit years (1000-2099) that could give away the date
+  return /\b(1\d{3}|20\d{2})\b/.test(String(text));
 }
 
 async function fetchWikipediaDay(month, day) {
@@ -63,12 +85,17 @@ async function fetchWikiEralyEvents({ sampleDays = 10, saveToFile = true } = {})
     pickedDates.add(`${m}-${d}`);
   }
 
-  const results = await Promise.allSettled(
-    Array.from(pickedDates).map((key) => {
-      const [m, d] = key.split('-').map(Number);
-      return fetchWikipediaDay(m, d);
-    })
-  );
+  const results = [];
+  for (const key of pickedDates) {
+    const [m, d] = key.split('-').map(Number);
+    try {
+      const value = await fetchWikipediaDay(m, d);
+      results.push({ status: 'fulfilled', value });
+    } catch (reason) {
+      results.push({ status: 'rejected', reason });
+    }
+    await new Promise((resolve) => setTimeout(resolve, 150));
+  }
 
   const seenTitles = new Set();
   const events = [];
@@ -88,9 +115,11 @@ async function fetchWikiEralyEvents({ sampleDays = 10, saveToFile = true } = {})
 
       const title = rawTitle.trim();
       if (!title || seenTitles.has(title.toLowerCase())) continue;
+      if (containsExactYear(title, year) || containsExactYear(ev.text, year)) continue;
       seenTitles.add(title.toLowerCase());
 
       const cleanedDesc = stripYearFromText(ev.text, year);
+      if (cleanedDesc.length < 20) continue;
       const description = cleanedDesc.endsWith('.')
         ? capitalize(cleanedDesc)
         : `${capitalize(cleanedDesc)}.`;
@@ -113,7 +142,14 @@ async function fetchWikiEralyEvents({ sampleDays = 10, saveToFile = true } = {})
   return events;
 }
 
-module.exports = { fetchWikiEralyEvents, getEra, getHint };
+module.exports = {
+  fetchWikiEralyEvents,
+  getEra,
+  getHint,
+  stripYearFromText,
+  containsExactYear,
+  containsAnyYearLike,
+};
 
 if (require.main === module) {
   fetchWikiEralyEvents({ sampleDays: 12, saveToFile: true })

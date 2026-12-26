@@ -11,6 +11,7 @@ const {
   summarizeReview,
   shutdownEngine,
 } = require('./services/stockfish.js');
+const { loadRuns, saveRuns } = require('./services/run_store.js');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -41,59 +42,78 @@ let wordleWords = loadJson('wordle_words.json', []);
 let wordleSet = new Set(wordleWords);
 const { fetchWordleWords } = require('./data/wordle_words.js');
 const { FALLBACK_CHESS_PUZZLES } = require('./data/chess_puzzles.js');
+const { fetchLichessPuzzles, isOpponentInCheck } = require('./data/fetch_lichess_puzzles.js');
 const { FALLBACK_COUNTRIES } = require('./data/countries.js');
 
-// Curated recognizable 5-letter target words (all verified in wordleSet)
+// Curated recognizable everyday 5-letter English target words (all verified in wordleSet)
 const COMMON_TARGETS = [
-  'ABOUT', 'ABOVE', 'ACTOR', 'ACUTE', 'ADMIT', 'ADOPT', 'ADULT', 'AFTER', 'AGAIN', 'AGENT',
-  'AGREE', 'AHEAD', 'ALARM', 'ALBUM', 'ALERT', 'ALIKE', 'ALIVE', 'ALLOW', 'ALONE', 'ALONG',
-  'ALTER', 'AMONG', 'ANGER', 'ANGLE', 'ANGRY', 'APART', 'APPLE', 'APPLY', 'ARENA', 'ARGUE',
-  'ARISE', 'ARRAY', 'ASIDE', 'ASSET', 'AUDIO', 'AUDIT', 'AVOID', 'AWARD', 'AWARE', 'BADLY',
-  'BAKER', 'BASES', 'BASIC', 'BASIS', 'BEACH', 'BEGAN', 'BEGIN', 'BEGUN', 'BEING', 'BELOW',
-  'BENCH', 'BILLY', 'BIRTH', 'BLACK', 'BLAME', 'BLIND', 'BLOCK', 'BLOOD', 'BOARD', 'BOOST',
-  'BOOTH', 'BOUND', 'BRAIN', 'BRAND', 'BREAD', 'BREAK', 'BREED', 'BRIEF', 'BRING', 'BROAD',
-  'BROKE', 'BROWN', 'BUILD', 'BUILT', 'BUYER', 'CABLE', 'CALIF', 'CARRY', 'CATCH', 'CAUSE',
-  'CHAIN', 'CHAIR', 'CHART', 'CHASE', 'CHEAP', 'CHECK', 'CHEST', 'CHIEF', 'CHILD', 'CHINA',
-  'CHOSE', 'CIVIL', 'CLAIM', 'CLASS', 'CLEAN', 'CLEAR', 'CLICK', 'CLOCK', 'CLOSE', 'COACH',
-  'COAST', 'COULD', 'COUNT', 'COURT', 'COVER', 'CRAFT', 'CRASH', 'CREAM', 'CRIME', 'CROSS',
-  'CROWD', 'CROWN', 'CURVE', 'CYCLE', 'DAILY', 'DANCE', 'DATED', 'DEALT', 'DEATH', 'DEBUT',
-  'DELAY', 'DEPTH', 'DOING', 'DOUBT', 'DOZEN', 'DRAFT', 'DRAMA', 'DRAWN', 'DREAM', 'DRESS',
-  'DRINK', 'DRIVE', 'DROVE', 'DYING', 'EAGER', 'EARLY', 'EARTH', 'EIGHT', 'ELITE', 'EMPTY',
-  'ENEMY', 'ENJOY', 'ENTER', 'ENTRY', 'EQUAL', 'ERROR', 'EVENT', 'EVERY', 'EXACT', 'EXIST',
-  'EXTRA', 'FAITH', 'FALSE', 'FAULT', 'FIBER', 'FIELD', 'FIFTH', 'FIFTY', 'FIGHT', 'FINAL',
-  'FIRST', 'FIXED', 'FLASH', 'FLEET', 'FLOOR', 'FLUID', 'FOCUS', 'FORCE', 'FORTH', 'FORTY',
-  'FORUM', 'FOUND', 'FRAME', 'FRANK', 'FRAUD', 'FRESH', 'FRONT', 'FRUIT', 'FULLY', 'FUNNY',
-  'GIANT', 'GIVEN', 'GLASS', 'GLOBE', 'GOING', 'GRACE', 'GRADE', 'GRAND', 'GRANT', 'GRASS',
-  'GREAT', 'GREEN', 'GROSS', 'GROUP', 'GROWN', 'GUARD', 'GUESS', 'GUEST', 'GUIDE', 'HAPPY',
-  'HEART', 'HEAVY', 'HENCE', 'HORSE', 'HOTEL', 'HOUSE', 'HUMAN', 'IDEAL', 'IMAGE', 'INDEX',
-  'INNER', 'INPUT', 'ISSUE', 'JOINT', 'JUDGE', 'KNOWN', 'LABEL', 'LARGE', 'LASER', 'LATER',
-  'LAUGH', 'LAYER', 'LEARN', 'LEASE', 'LEAST', 'LEAVE', 'LEGAL', 'LEVEL', 'LIGHT', 'LIMIT',
-  'LINKS', 'LIVES', 'LOCAL', 'LOGIC', 'LOOSE', 'LOWER', 'LUCKY', 'LUNCH', 'LYING', 'MAGIC',
-  'MAJOR', 'MAKER', 'MARCH', 'MATCH', 'MAYBE', 'MAYOR', 'MEANT', 'MEDIA', 'METAL', 'MIGHT',
-  'MINOR', 'MINUS', 'MIXED', 'MODEL', 'MONEY', 'MONTH', 'MORAL', 'MOTOR', 'MOUNT', 'MOUSE',
-  'MOUTH', 'MOVIE', 'MUSIC', 'NEEDS', 'NEVER', 'NEWLY', 'NIGHT', 'NOISE', 'NORTH', 'NOTED',
-  'NOVEL', 'NURSE', 'OCCUR', 'OCEAN', 'OFFER', 'OFTEN', 'ORDER', 'OTHER', 'OUGHT', 'PAINT',
-  'PANEL', 'PAPER', 'PARTY', 'PEACE', 'PHASE', 'PHONE', 'PHOTO', 'PIECE', 'PILOT', 'PITCH',
-  'PLACE', 'PLAIN', 'PLANE', 'PLANT', 'PLATE', 'POINT', 'POUND', 'POWER', 'PRESS', 'PRICE',
-  'PRIDE', 'PRIME', 'PRINT', 'PRIOR', 'PRIZE', 'PROOF', 'PROUD', 'PROVE', 'QUEEN', 'QUICK',
-  'QUIET', 'QUITE', 'RADIO', 'RAISE', 'RANGE', 'RAPID', 'RATIO', 'REACH', 'REACT', 'READY',
-  'REFER', 'RIGHT', 'RIVAL', 'RIVER', 'ROBIN', 'ROBOT', 'ROUGH', 'ROUND', 'ROUTE', 'ROYAL',
-  'RURAL', 'SCALE', 'SCENE', 'SCOPE', 'SCORE', 'SENSE', 'SERVE', 'SEVEN', 'SHALL', 'SHAPE',
-  'SHARE', 'SHARP', 'SHEET', 'SHELF', 'SHELL', 'SHIFT', 'SHIRT', 'SHOCK', 'SHOOT', 'SHORT',
-  'SHOWN', 'SIGHT', 'SINCE', 'SIXTH', 'SIXTY', 'SIZED', 'SKILL', 'SLEEP', 'SLIDE', 'SMALL',
-  'SMART', 'SMILE', 'SMITH', 'SMOKE', 'SOLID', 'SOLVE', 'SORRY', 'SOUND', 'SOUTH', 'SPACE',
-  'SPARE', 'SPEAK', 'SPEED', 'SPEND', 'SPENT', 'SPLIT', 'SPOKE', 'SPORT', 'STAFF', 'STAGE',
-  'STAKE', 'STAND', 'START', 'STATE', 'STEAM', 'STEEL', 'STICK', 'STILL', 'STOCK', 'STONE',
+  'ABOUT', 'ABOVE', 'ABUSE', 'ACTOR', 'ACUTE', 'ADMIT', 'ADOPT', 'ADULT', 'AFTER', 'AGAIN',
+  'AGENT', 'AGREE', 'AHEAD', 'ALARM', 'ALBUM', 'ALERT', 'ALIEN', 'ALIKE', 'ALIVE', 'ALLOW',
+  'ALONE', 'ALONG', 'ALTER', 'AMONG', 'ANGEL', 'ANGER', 'ANGLE', 'ANGRY', 'APART', 'APPLE',
+  'APPLY', 'ARENA', 'ARGUE', 'ARISE', 'ARMOR', 'ARRAY', 'ARROW', 'ASIDE', 'ASSET', 'AUDIO',
+  'AVOID', 'AWAKE', 'AWARD', 'AWARE', 'BADLY', 'BAKER', 'BASIC', 'BASIS', 'BEACH', 'BEARD',
+  'BEAST', 'BEGAN', 'BEGIN', 'BEGUN', 'BEING', 'BELOW', 'BENCH', 'BERRY', 'BIRTH', 'BLACK',
+  'BLADE', 'BLAME', 'BLANK', 'BLAST', 'BLIND', 'BLOCK', 'BLOOD', 'BLOOM', 'BOARD', 'BOAST',
+  'BONUS', 'BOOST', 'BOOTH', 'BOUND', 'BRAIN', 'BRAND', 'BRAVE', 'BREAD', 'BREAK', 'BREED',
+  'BRICK', 'BRIDE', 'BRIEF', 'BRING', 'BROAD', 'BROKE', 'BROWN', 'BRUSH', 'BUILD', 'BUILT',
+  'BUNCH', 'BUYER', 'CABIN', 'CABLE', 'CAMEL', 'CANDY', 'CARRY', 'CATCH', 'CAUSE', 'CHAIN',
+  'CHAIR', 'CHALK', 'CHARM', 'CHART', 'CHASE', 'CHEAP', 'CHECK', 'CHEEK', 'CHEER', 'CHESS',
+  'CHEST', 'CHICK', 'CHIEF', 'CHILD', 'CHILL', 'CHOSE', 'CIVIL', 'CLAIM', 'CLASS', 'CLEAN',
+  'CLEAR', 'CLERK', 'CLICK', 'CLIFF', 'CLIMB', 'CLOCK', 'CLOSE', 'CLOTH', 'CLOUD', 'CLOWN',
+  'COACH', 'COAST', 'COLOR', 'COMIC', 'COUCH', 'COULD', 'COUNT', 'COURT', 'COVER', 'CRACK',
+  'CRAFT', 'CRANE', 'CRASH', 'CRAZY', 'CREAM', 'CRIME', 'CROSS', 'CROWD', 'CROWN', 'CRUEL',
+  'CRUSH', 'CURVE', 'CYCLE', 'DAILY', 'DANCE', 'DEALT', 'DEATH', 'DEBUT', 'DELAY', 'DEPTH',
+  'DIRTY', 'DOING', 'DONUT', 'DOUBT', 'DOZEN', 'DRAFT', 'DRAIN', 'DRAMA', 'DRAWN', 'DREAM',
+  'DRESS', 'DRIFT', 'DRILL', 'DRINK', 'DRIVE', 'DROVE', 'EAGER', 'EAGLE', 'EARLY', 'EARTH',
+  'EIGHT', 'ELBOW', 'ELITE', 'EMPTY', 'ENEMY', 'ENJOY', 'ENTER', 'ENTRY', 'EQUAL', 'ERROR',
+  'EVENT', 'EVERY', 'EXACT', 'EXIST', 'EXTRA', 'FABLE', 'FAINT', 'FAITH', 'FALSE', 'FANCY',
+  'FAULT', 'FAVOR', 'FEAST', 'FIBER', 'FIELD', 'FIFTH', 'FIFTY', 'FIGHT', 'FINAL', 'FIRST',
+  'FLAME', 'FLASH', 'FLEET', 'FLESH', 'FLOAT', 'FLOOD', 'FLOOR', 'FLOUR', 'FLUID', 'FOCUS',
+  'FORCE', 'FORTH', 'FORTY', 'FORUM', 'FOUND', 'FRAME', 'FRAUD', 'FRESH', 'FRONT', 'FROST',
+  'FRUIT', 'FULLY', 'FUNNY', 'GHOST', 'GIANT', 'GIVEN', 'GLASS', 'GLOBE', 'GLORY', 'GLOVE',
+  'GOING', 'GRACE', 'GRADE', 'GRAIN', 'GRAND', 'GRANT', 'GRAPE', 'GRASS', 'GRAVE', 'GREAT',
+  'GREEN', 'GRIEF', 'GROSS', 'GROUP', 'GROWN', 'GUARD', 'GUESS', 'GUEST', 'GUIDE', 'GUILT',
+  'HABIT', 'HAPPY', 'HARSH', 'HEART', 'HEAVY', 'HELLO', 'HENCE', 'HONEY', 'HONOR', 'HORSE',
+  'HOTEL', 'HOUSE', 'HUMAN', 'HUMOR', 'HURRY', 'IDEAL', 'IMAGE', 'INDEX', 'INNER', 'INPUT',
+  'ISSUE', 'IVORY', 'JELLY', 'JEWEL', 'JOINT', 'JOKER', 'JUDGE', 'JUICE', 'KNIFE', 'KNOCK',
+  'KNOWN', 'LABEL', 'LARGE', 'LASER', 'LATER', 'LAUGH', 'LAYER', 'LEARN', 'LEASE', 'LEAST',
+  'LEAVE', 'LEGAL', 'LEMON', 'LEVEL', 'LIGHT', 'LIMIT', 'LINEN', 'LIVER', 'LOCAL', 'LOGIC',
+  'LOOSE', 'LOVER', 'LOWER', 'LOYAL', 'LUCKY', 'LUNCH', 'MAGIC', 'MAJOR', 'MAKER', 'MANGO',
+  'MAPLE', 'MARCH', 'MARRY', 'MATCH', 'MAYBE', 'MAYOR', 'MEANT', 'MEDAL', 'MEDIA', 'MELON',
+  'MERCY', 'METAL', 'MIGHT', 'MINOR', 'MINUS', 'MODEL', 'MONEY', 'MONTH', 'MORAL', 'MOTOR',
+  'MOUNT', 'MOUSE', 'MOUTH', 'MOVIE', 'MUSIC', 'NAIVE', 'NERVE', 'NEVER', 'NIGHT', 'NOBLE',
+  'NOISE', 'NORTH', 'NOTED', 'NOVEL', 'NURSE', 'OCEAN', 'OFFER', 'OFTEN', 'OLIVE', 'ONION',
+  'OPERA', 'ORBIT', 'ORDER', 'OTHER', 'OUGHT', 'OWNER', 'PAINT', 'PANEL', 'PANIC', 'PAPER',
+  'PARTY', 'PASTA', 'PATCH', 'PAUSE', 'PEACE', 'PEACH', 'PEARL', 'PENNY', 'PHASE', 'PHONE',
+  'PHOTO', 'PIANO', 'PIECE', 'PILOT', 'PITCH', 'PIZZA', 'PLACE', 'PLAIN', 'PLANE', 'PLANT',
+  'PLATE', 'PLAZA', 'POINT', 'POUND', 'POWER', 'PRESS', 'PRICE', 'PRIDE', 'PRIME', 'PRINT',
+  'PRIOR', 'PRIZE', 'PROOF', 'PROUD', 'PROVE', 'PULSE', 'PUNCH', 'PUPPY', 'QUEEN', 'QUEST',
+  'QUICK', 'QUIET', 'QUITE', 'QUOTE', 'RADAR', 'RADIO', 'RAINY', 'RAISE', 'RALLY', 'RANGE',
+  'RAPID', 'RATIO', 'REACH', 'REACT', 'READY', 'REALM', 'REBEL', 'REFER', 'RELAX', 'REPLY',
+  'RIDER', 'RIDGE', 'RIFLE', 'RIGHT', 'RIVAL', 'RIVER', 'ROAST', 'ROBOT', 'ROCKY', 'ROGER',
+  'ROUGH', 'ROUND', 'ROUTE', 'ROYAL', 'RUGBY', 'RULER', 'RURAL', 'SADLY', 'SALAD', 'SALON',
+  'SANDY', 'SAUCE', 'SCALE', 'SCARE', 'SCARF', 'SCENE', 'SCENT', 'SCOPE', 'SCORE', 'SCOUT',
+  'SENSE', 'SERVE', 'SEVEN', 'SHADE', 'SHAKE', 'SHALL', 'SHAME', 'SHAPE', 'SHARE', 'SHARK',
+  'SHARP', 'SHEEP', 'SHEET', 'SHELF', 'SHELL', 'SHIFT', 'SHINE', 'SHIRT', 'SHOCK', 'SHOOT',
+  'SHORT', 'SHOUT', 'SHOWN', 'SIGHT', 'SILLY', 'SINCE', 'SIXTH', 'SIXTY', 'SKILL', 'SKIRT',
+  'SLAVE', 'SLEEP', 'SLICE', 'SLIDE', 'SLOPE', 'SMALL', 'SMART', 'SMELL', 'SMILE', 'SMOKE',
+  'SNAKE', 'SOLAR', 'SOLID', 'SOLVE', 'SORRY', 'SOUND', 'SOUTH', 'SPACE', 'SPARE', 'SPARK',
+  'SPEAK', 'SPEED', 'SPEND', 'SPENT', 'SPICE', 'SPINE', 'SPLIT', 'SPOKE', 'SPOON', 'SPORT',
+  'SQUAD', 'STAFF', 'STAGE', 'STAIN', 'STAKE', 'STAMP', 'STAND', 'STARE', 'START', 'STATE',
+  'STEAK', 'STEAL', 'STEAM', 'STEEL', 'STEEP', 'STICK', 'STIFF', 'STILL', 'STOCK', 'STONE',
   'STOOD', 'STORE', 'STORM', 'STORY', 'STRIP', 'STUCK', 'STUDY', 'STUFF', 'STYLE', 'SUGAR',
-  'SUITE', 'SUPER', 'SWEET', 'TABLE', 'TAKEN', 'TASTE', 'TAXES', 'TEACH', 'TEETH', 'THANK',
-  'THEFT', 'THEIR', 'THEME', 'THERE', 'THESE', 'THICK', 'THING', 'THINK', 'THIRD', 'THOSE',
-  'THREE', 'THREW', 'THROW', 'TIGHT', 'TIMES', 'TIRED', 'TITLE', 'TODAY', 'TOPIC', 'TOTAL',
-  'TOUCH', 'TOUGH', 'TOWER', 'TRACK', 'TRADE', 'TRAIN', 'TREAT', 'TREND', 'TRIAL', 'TRIED',
-  'TRIES', 'TRUCK', 'TRULY', 'TRUST', 'TRUTH', 'TWICE', 'UNDER', 'UNDUE', 'UNION', 'UNITY',
-  'UNTIL', 'UPPER', 'UPSET', 'URBAN', 'USAGE', 'USUAL', 'VALID', 'VALUE', 'VIDEO', 'VIRUS',
-  'VISIT', 'VITAL', 'VOICE', 'WASTE', 'WATCH', 'WATER', 'WHEEL', 'WHERE', 'WHICH', 'WHILE',
-  'WHITE', 'WHOLE', 'WHOSE', 'WOMAN', 'WORLD', 'WORRY', 'WORSE', 'WORST', 'WORTH', 'WOULD',
-  'WOUND', 'WRITE', 'WRONG', 'WROTE', 'YIELD', 'YOUNG', 'YOUTH'
+  'SUITE', 'SUNNY', 'SUPER', 'SURGE', 'SWAMP', 'SWEAR', 'SWEAT', 'SWEET', 'SWELL', 'SWIFT',
+  'SWING', 'SWORD', 'TABLE', 'TASTE', 'TEACH', 'TEETH', 'THANK', 'THEFT', 'THEIR', 'THEME',
+  'THERE', 'THESE', 'THICK', 'THIEF', 'THING', 'THINK', 'THIRD', 'THOSE', 'THREE', 'THREW',
+  'THROW', 'THUMB', 'TIGER', 'TIGHT', 'TIMER', 'TIRED', 'TITLE', 'TOAST', 'TODAY', 'TOKEN',
+  'TOPIC', 'TOTAL', 'TOUCH', 'TOUGH', 'TOWEL', 'TOWER', 'TOXIC', 'TRACE', 'TRACK', 'TRADE',
+  'TRAIL', 'TRAIN', 'TRASH', 'TREAT', 'TREND', 'TRIAL', 'TRIBE', 'TRICK', 'TRIED', 'TRUCK',
+  'TRULY', 'TRUMP', 'TRUST', 'TRUTH', 'TUTOR', 'TWICE', 'TWIST', 'UNCLE', 'UNDER', 'UNION',
+  'UNITY', 'UNTIL', 'UPPER', 'UPSET', 'URBAN', 'USAGE', 'USUAL', 'VALID', 'VALUE', 'VAULT',
+  'VIDEO', 'VIRUS', 'VISIT', 'VITAL', 'VIVID', 'VOCAL', 'VOICE', 'WASTE', 'WATCH', 'WATER',
+  'WHEEL', 'WHERE', 'WHICH', 'WHILE', 'WHITE', 'WHOLE', 'WHOSE', 'WIDTH', 'WOMAN', 'WORLD',
+  'WORRY', 'WORSE', 'WORST', 'WORTH', 'WOULD', 'WOUND', 'WRITE', 'WRONG', 'WROTE', 'YACHT',
+  'YIELD', 'YOUNG', 'YOUTH', 'ZEBRA'
 ];
 
 const filteredCommonTargets = COMMON_TARGETS.filter((w) => wordleSet.has(w));
@@ -105,13 +125,35 @@ let wordleTargets = filteredCommonTargets.length > 0 ? filteredCommonTargets : [
 
 let eralyEvents = loadJson('eraly_events.json', []);
 const { fetchWikiEralyEvents } = require('./data/eraly_events.js');
-let wikiCases = loadJson('wikitrivia_cases.json', []);
-const { fetchWikiTriviaCases } = require('./data/wikitrivia_cases.js');
+// Written by data/build_wiki_deck.js
+const wikiDeck = loadJson('wikitrivia_deck.json', []);
+function isValidPuzzlePosition(p) {
+  if (!p || !p.fen || !Array.isArray(p.solution) || p.solution.length === 0) return false;
+  try {
+    const c = new Chess(p.fen);
+    if (p.setupMove && p.setupMove.length >= 4) {
+      const m = c.move({
+        from: p.setupMove.slice(0, 2),
+        to: p.setupMove.slice(2, 4),
+        promotion: p.setupMove[4] || undefined,
+      });
+      if (!m) return false;
+    }
+    return !isOpponentInCheck(c.fen());
+  } catch {
+    return false;
+  }
+}
+
 const loadedChessPuzzles = loadJson('chess_puzzles.json', []);
-const fallbackChessPuzzles =
+let fallbackChessPuzzles = (
   Array.isArray(loadedChessPuzzles) && loadedChessPuzzles.length > 0
     ? loadedChessPuzzles
-    : FALLBACK_CHESS_PUZZLES;
+    : FALLBACK_CHESS_PUZZLES
+).filter(isValidPuzzlePosition);
+if (fallbackChessPuzzles.length === 0) {
+  fallbackChessPuzzles = FALLBACK_CHESS_PUZZLES.filter(isValidPuzzlePosition);
+}
 const loadedCountries = loadJson('countries.json', []);
 const countries =
   Array.isArray(loadedCountries) && loadedCountries.length > 0
@@ -303,7 +345,32 @@ function sortLeaderboard(entries) {
   });
 }
 
-const activeRuns = new Map();
+const activeRuns = loadRuns(); // also written to disk, so a restart does not end a run
+const recentChessPuzzleIds = [];
+const RECENT_CHESS_LIMIT = 15;
+
+function hasSpoilerDate(text) {
+  const s = String(text || '');
+  return (
+    /\b\d{3,4}s?\b/.test(s) ||
+    /\b(from|since|until|in|between|c\.|circa|born|died)\s+\d/i.test(s) ||
+    /\b\d{1,2}(st|nd|rd|th)[\s-]*century\b/i.test(s) ||
+    /\b(1\d|20)\d*$/.test(s)
+  );
+}
+
+function hasNearbyYear(text, year) {
+  const matches = String(text || '').match(/(?<![,\d])(1\d{3}|20\d{2})(?![,\d])/g);
+  if (!matches) return false;
+  return matches.some((m) => Math.abs(Number(m) - year) <= 10);
+}
+
+function isCleanEventForRun(title, text, year) {
+  if (!title || !text || !Number.isFinite(year)) return false;
+  if (hasNearbyYear(title, year) || hasNearbyYear(text, year)) return false;
+  if (/\b(1\d{3}|20\d{2})\b/.test(title)) return false;
+  return true;
+}
 
 function shuffle(arr) {
   const copy = [...arr];
@@ -316,6 +383,60 @@ function shuffle(arr) {
 
 function pickRandom(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
+}
+
+// One event from each stretch of history, so a run travels through time instead of
+// asking about three recent decades.
+const ERALY_PERIODS = [[1, 1799], [1800, 1944], [1945, 2026]];
+
+function pickEralyEvents(pool) {
+  const picked = [];
+  for (const [from, to] of ERALY_PERIODS) {
+    const options = pool.filter((e) => e.year >= from && e.year <= to);
+    if (options.length > 0) picked.push(pickRandom(options));
+  }
+  for (const e of shuffle(pool)) {
+    if (picked.length >= 3) break;
+    if (!picked.includes(e)) picked.push(e);
+  }
+  return shuffle(picked);
+}
+
+// Nine cards from all of history: one starts on the timeline, eight are dealt.
+// Each period gives a few, so no run is about the 20th century alone.
+const WIKI_PERIODS = [
+  { until: 1500, cards: 2 },
+  { until: 1800, cards: 1 },
+  { until: 1900, cards: 2 },
+  { until: 1960, cards: 2 },
+  { until: Infinity, cards: 2 },
+];
+const WIKI_YEAR_GAP = 10; // events closer than this would be a coin toss
+const WIKI_REMEMBER = 120; // cards that do not come back for a while
+const recentWikiIds = [];
+
+function pickWikiCards() {
+  const chosen = [];
+  const takes = (card, gap) => chosen.every((c) => c.id !== card.id && Math.abs(c.year - card.year) >= gap);
+  let from = -Infinity;
+  for (const { until, cards } of WIKI_PERIODS) {
+    const period = shuffle(wikiDeck.filter((c) => c.year >= from && c.year < until));
+    const fresh = period.filter((c) => !recentWikiIds.includes(c.id));
+    from = until;
+    let left = cards;
+    // Relax the wishes one at a time if a period runs dry.
+    for (const [source, gap] of [[fresh, WIKI_YEAR_GAP], [period, WIKI_YEAR_GAP], [period, 1]]) {
+      for (const card of source) {
+        if (left === 0) break;
+        if (!takes(card, gap)) continue;
+        chosen.push(card);
+        left -= 1;
+      }
+    }
+  }
+  recentWikiIds.push(...chosen.map((c) => c.id));
+  recentWikiIds.splice(0, Math.max(0, recentWikiIds.length - WIKI_REMEMBER));
+  return shuffle(chosen);
 }
 
 function haversineKm(lat1, lon1, lat2, lon2) {
@@ -344,7 +465,7 @@ function getBearing(lat1, lon1, lat2, lon2) {
 function getMissingDatasets() {
   const missing = [];
   if (eralyEvents.length < 3) missing.push('eralyEvents');
-  if (wikiCases.length < 2) missing.push('wikiCases');
+  if (wikiDeck.length < 2) missing.push('wikiDeck');
   if (wordleTargets.length === 0) missing.push('wordleWords');
   if (countries.length === 0) missing.push('countries');
   if (LICHESS_CSV_SIZE === 0 && fallbackChessPuzzles.length === 0) missing.push('chessPuzzles');
@@ -359,7 +480,7 @@ app.get('/api/health', (_req, res) => {
     wordleTargetCount: wordleTargets.length,
     countryCount: countries.length,
     eralyEventCount: eralyEvents.length,
-    wikiCaseCount: wikiCases.length,
+    wikiDeckCount: wikiDeck.length,
     chessFallbackCount: fallbackChessPuzzles.length,
     lichessCsvAvailable: LICHESS_CSV_SIZE > 0,
     stockfishFlavor: ENGINE_FLAVOR,
@@ -383,16 +504,33 @@ app.get('/api/run/new', (_req, res) => {
   const runId = crypto.randomUUID();
   const gameOrder = shuffle(['eraly', 'wordle', 'chess', 'wikitrivia', 'globle']);
 
-  const eralySelection = shuffle(eralyEvents).slice(0, 3);
+  const cleanEralyPool = eralyEvents.filter((e) => isCleanEventForRun(e.title, e.description, e.year));
+  const eralySelection = pickEralyEvents(cleanEralyPool.length >= 3 ? cleanEralyPool : eralyEvents);
   const wordleTarget = pickRandom(wordleTargets);
   const chessPuzzles = [];
   const seenChessIds = new Set();
-  for (let attempt = 0; attempt < 20 && chessPuzzles.length < 3; attempt++) {
-    const p = pickRandomLichessPuzzle();
-    if (!p) break;
-    if (!seenChessIds.has(p.id)) {
-      seenChessIds.add(p.id);
-      chessPuzzles.push(p);
+  if (LICHESS_CSV_SIZE > 0) {
+    for (let attempt = 0; attempt < 25 && chessPuzzles.length < 3; attempt++) {
+      const p = pickRandomLichessPuzzle();
+      if (!p) break;
+      if (!seenChessIds.has(p.id) && !recentChessPuzzleIds.includes(p.id)) {
+        seenChessIds.add(p.id);
+        chessPuzzles.push(p);
+      }
+    }
+  } else {
+    const freshFallback = fallbackChessPuzzles.filter((p) => !recentChessPuzzleIds.includes(p.id));
+    const pool = shuffle(freshFallback.length >= 3 ? freshFallback : fallbackChessPuzzles);
+    for (const fb of pool) {
+      if (seenChessIds.has(fb.id)) continue;
+      seenChessIds.add(fb.id);
+      chessPuzzles.push({
+        ...fb,
+        setupMove: fb.setupMove ?? null,
+        opponentReplies: Array.isArray(fb.opponentReplies) ? fb.opponentReplies : [],
+        isMate: fb.isMate ?? true,
+      });
+      if (chessPuzzles.length >= 3) break;
     }
   }
   if (chessPuzzles.length > 0) {
@@ -400,20 +538,17 @@ app.get('/api/run/new', (_req, res) => {
     while (chessPuzzles.length < 3) {
       chessPuzzles.push(chessPuzzles[chessPuzzles.length % uniqueCount]);
     }
+    for (const p of chessPuzzles) {
+      if (!recentChessPuzzleIds.includes(p.id)) recentChessPuzzleIds.push(p.id);
+    }
+    while (recentChessPuzzleIds.length > Math.min(RECENT_CHESS_LIMIT, Math.max(0, fallbackChessPuzzles.length - 3))) {
+      recentChessPuzzleIds.shift();
+    }
   }
   const globleTarget = pickRandom(countries);
 
-  const wikiShuffled = [];
-  const usedWikiYears = new Set();
-  for (const c of shuffle(wikiCases)) {
-    if (!usedWikiYears.has(c.year)) {
-      usedWikiYears.add(c.year);
-      wikiShuffled.push(c);
-      if (wikiShuffled.length >= 5) break;
-    }
-  }
-  const wikiAnchor = wikiShuffled[0];
-  const wikiQueue = wikiShuffled.slice(1);
+  const wikiCards = pickWikiCards();
+  const [wikiAnchor, ...wikiQueue] = wikiCards;
 
   if (
     eralySelection.length === 0 ||
@@ -432,7 +567,7 @@ app.get('/api/run/new', (_req, res) => {
     chessPuzzles,
     chessReviews: chessPuzzles.map(() => []),
     globleTarget,
-    wikiCases: new Map(wikiShuffled.map((c) => [c.id, c])),
+    wikiCards: new Map(wikiCards.map((c) => [c.id, c])),
   });
 
   if (activeRuns.size > 500) {
@@ -441,6 +576,7 @@ app.get('/api/run/new', (_req, res) => {
       if (r.createdAt < cutoff) activeRuns.delete(id);
     }
   }
+  saveRuns(activeRuns);
 
   res.json({
     runId,
@@ -475,13 +611,15 @@ app.get('/api/run/new', (_req, res) => {
     },
     wikitrivia: {
       anchor: wikiAnchor,
-      queue: wikiQueue.map(({ id, title, category, summary }) => ({
+      // No year and no story here: both would give the answer away.
+      queue: wikiQueue.map(({ id, title, category, icon, image }) => ({
         id,
         title,
         category,
-        summary,
+        icon,
+        image,
       })),
-      maxAttempts: 4,
+      maxAttempts: 3,
     },
     globle: {
       totalCountries: countries.length,
@@ -516,19 +654,32 @@ app.post('/api/eraly/guess', (req, res) => {
 
   const diff = Math.abs(actualYear - guessedYear);
 
-  let score = 10;
-  let tier = '3rd grader';
+  // Smooth, fair scoring curve without harsh cliff drops
+  let score;
   if (diff === 0) {
     score = 100;
+  } else if (diff <= 10) {
+    score = Math.round(100 - diff * 1.5); // 100 -> 85
+  } else if (diff <= 25) {
+    score = Math.round(85 - (diff - 10) * 1.0); // 85 -> 70
+  } else if (diff <= 60) {
+    score = Math.round(70 - (diff - 25) * (20 / 35)); // 70 -> 50
+  } else if (diff <= 150) {
+    score = Math.round(50 - (diff - 60) * (25 / 90)); // 50 -> 25
+  } else if (diff <= 400) {
+    score = Math.round(25 - (diff - 150) * (15 / 250)); // 25 -> 10
+  } else {
+    score = Math.max(5, Math.round(10 - (diff - 400) / 200));
+  }
+
+  let tier = 'Explorer';
+  if (diff === 0) {
     tier = 'Time traveler';
-  } else if (diff <= 5) {
-    score = 85;
+  } else if (diff <= 10) {
     tier = 'StoryTeller';
-  } else if (diff <= 15) {
-    score = 60;
+  } else if (diff <= 30) {
     tier = 'Adventurer';
-  } else if (diff <= 40) {
-    score = 30;
+  } else if (diff <= 100) {
     tier = 'Traveler';
   }
 
@@ -551,7 +702,7 @@ app.post('/api/wordle/guess', (req, res) => {
     return res.status(400).json({ error: 'Enter a 5-letter word' });
   }
   if (!wordleSet.has(word)) {
-    return res.status(400).json({ error: 'Not in word dictionary' });
+    return res.status(400).json({ error: `${word} is not in the word list` });
   }
 
   const target = run.wordleTarget;
@@ -583,6 +734,21 @@ app.post('/api/wordle/guess', (req, res) => {
     won,
     target: reveal,
   });
+});
+
+// The answers for a game the clock ended, like the globle and wikitrivia ones further down.
+app.post('/api/wordle/reveal', (req, res) => {
+  const run = activeRuns.get(req.body.runId);
+  if (!run) return res.status(404).json({ error: 'Run not found' });
+  res.json({ target: run.wordleTarget });
+});
+
+app.post('/api/chess/reveal', (req, res) => {
+  const run = activeRuns.get(req.body.runId);
+  if (!run) return res.status(404).json({ error: 'Run not found' });
+  const puzzle = run.chessPuzzles?.[Number(req.body.puzzleIndex) || 0];
+  if (!puzzle) return res.status(404).json({ error: 'Puzzle not found' });
+  res.json({ solution: puzzle.solution });
 });
 
 function getPuzzleFenAtStep(puzzle, stepIdx) {
@@ -626,7 +792,24 @@ app.post('/api/chess/guess', async (req, res) => {
   const stepIdx = Number(step) || 0;
   const expected = (puzzle.solution[stepIdx] || '').toLowerCase();
   const uci = `${from}${to}${promotion || ''}`.toLowerCase();
-  const correct = Boolean(expected) && (uci === expected || uci.slice(0, 4) === expected.slice(0, 4));
+  let isAltMate = false;
+  if (puzzle.isMate && puzzle.solution.length === 1 && stepIdx === 0) {
+    try {
+      const checkBoard = new Chess(getPuzzleFenAtStep(puzzle, stepIdx));
+      const piece = checkBoard.get(from);
+      const mv = checkBoard.move({
+        from,
+        to,
+        promotion: piece && piece.type === 'p' && (to[1] === '8' || to[1] === '1') ? promotion || 'q' : undefined,
+      });
+      isAltMate = Boolean(mv && checkBoard.isCheckmate());
+    } catch {
+      isAltMate = false;
+    }
+  }
+  const correct =
+    isAltMate ||
+    (Boolean(expected) && (uci === expected || uci.slice(0, 4) === expected.slice(0, 4)));
   const isLastStep = correct && stepIdx + 1 >= puzzle.solution.length;
   const outOfAttempts = !correct && Number(attempt) >= 5;
   const completed = isLastStep || outOfAttempts;
@@ -677,6 +860,7 @@ app.post('/api/chess/guess', async (req, res) => {
         evalAfter: fullAnalysis.evalAfter,
         explanation: fullAnalysis.explanation,
       });
+      saveRuns(activeRuns);
     }
   } catch (err) {
     console.warn('Stockfish move rating failed:', err.message);
@@ -720,25 +904,21 @@ app.post('/api/wikitrivia/place', (req, res) => {
   const run = activeRuns.get(runId);
   if (!run) return res.status(404).json({ error: 'Run not found' });
 
-  const card = run.wikiCases.get(cardId);
+  const card = run.wikiCards.get(cardId);
   if (!card) return res.status(404).json({ error: 'Card not found' });
 
-  const placed = (timelineIds || [])
-    .map((id) => run.wikiCases.get(id))
-    .filter(Boolean)
+  const placed = (Array.isArray(timelineIds) ? timelineIds : [])
+    .map((id) => run.wikiCards.get(id))
+    .filter((c) => c && c.id !== card.id)
     .sort((a, b) => a.year - b.year);
+  if (!Number.isInteger(positionIndex) || positionIndex < 0 || positionIndex > placed.length) {
+    return res.status(400).json({ error: 'Invalid position' });
+  }
 
-  const prev = positionIndex > 0 ? placed[positionIndex - 1] : null;
-  const next = positionIndex < placed.length ? placed[positionIndex] : null;
-
-  const afterPrev = !prev || card.year >= prev.year;
-  const beforeNext = !next || card.year <= next.year;
-  const correct = afterPrev && beforeNext;
-
-  res.json({
-    correct,
-    card,
-  });
+  const before = placed[positionIndex - 1];
+  const after = placed[positionIndex];
+  const correct = (!before || before.year <= card.year) && (!after || card.year <= after.year);
+  res.json({ correct, card });
 });
 
 app.post('/api/globle/guess', (req, res) => {
@@ -775,7 +955,7 @@ app.post('/api/wikitrivia/reveal', (req, res) => {
   const { runId } = req.body;
   const run = activeRuns.get(runId);
   if (!run) return res.status(404).json({ error: 'Run not found' });
-  res.json({ cases: Array.from(run.wikiCases.values()) });
+  res.json({ cases: Array.from(run.wikiCards.values()) });
 });
 
 app.get('/api/leaderboard', (req, res) => {
@@ -833,28 +1013,31 @@ app.listen(PORT, () => {
       console.warn('Using cached eraly_events.json (Wikipedia fetch failed):', err.message);
     });
 
-  fetchWikiTriviaCases({ sampleDays: 10, saveToFile: true })
-    .then((cases) => {
-      if (cases.length > 0) {
-        wikiCases = cases;
-        console.log(`Loaded ${cases.length} WikiTrivia cases from Wikipedia`);
-      }
-    })
-    .catch((err) => {
-      console.warn('Using cached wikitrivia_cases.json (Wikipedia fetch failed):', err.message);
-    });
-
   fetchWordleWords({ saveToFile: true })
-    .then(({ words, targets }) => {
+    .then(({ words }) => {
       if (words.length > 0) {
         wordleWords = words;
         wordleSet = new Set(words);
-        wordleTargets = targets.length > 0 ? targets : words;
-        console.log(`Loaded ${words.length} Wordle words (${wordleTargets.length} targets)`);
+        // Keep targets strictly from curated everyday words so obscure words are never picked
+        const curated = COMMON_TARGETS.filter((w) => wordleSet.has(w));
+        wordleTargets = curated.length > 0 ? curated : [...COMMON_TARGETS];
+        console.log(`Loaded ${words.length} Wordle words (${wordleTargets.length} curated common targets)`);
       }
     })
     .catch((err) => {
       console.warn('Using cached wordle_words.json:', err.message);
+    });
+
+  fetchLichessPuzzles({ saveToFile: true })
+    .then((puzzles) => {
+      const valid = puzzles.filter(isValidPuzzlePosition);
+      if (valid.length >= 20) {
+        fallbackChessPuzzles = valid;
+        console.log(`Loaded ${valid.length} verified Lichess (Stockfish) chess puzzles`);
+      }
+    })
+    .catch((err) => {
+      console.warn('Using cached chess_puzzles.json:', err.message);
     });
 });
 

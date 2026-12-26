@@ -6,6 +6,7 @@ export const GAME_META = {
     name: 'Eraly',
     subtitle: '3 Historical Questions (30s each)',
     timeRate: 0, // Eraly has its own 200-pt timer pool (-2 pts/sec, max 90s)
+    maxTimeSec: 90,
     maxAttempts: 3,
     penaltyLabel: '30s/კითხვა | 1s = -2 ქულა (200-დან)',
   },
@@ -14,6 +15,7 @@ export const GAME_META = {
     name: 'Wordle',
     subtitle: '5-Letter Word (20,000+)',
     timeRate: 0, // Wordle has its own 200-pt timer pool (-1 pt/sec)
+    maxTimeSec: 200,
     maxAttempts: 6,
     penaltyLabel: '300→50 ქულა | 1s = -1 ქულა (200-დან)',
   },
@@ -22,22 +24,25 @@ export const GAME_META = {
     name: 'Chess Puzzle',
     subtitle: '3 Tactical Puzzles (Lichess DB)',
     timeRate: 2, // -2 pts/sec
+    maxTimeSec: 100,
     maxAttempts: 5,
     penaltyLabel: '1s = -2 ქულა | -20 / შეცდომა',
   },
   wikitrivia: {
     id: 'wikitrivia',
     name: 'WikiTrivia',
-    subtitle: 'Chronological Timeline',
-    timeRate: 0, // WikiTrivia has its own 200-pt timer pool (-2 pts/sec)
-    maxAttempts: 4,
-    penaltyLabel: '300-დან -50 / შეცდომა | 1s = -2 (200-დან)',
+    subtitle: 'Build a timeline, card by card',
+    timeRate: 0, // WikiTrivia has its own 180-pt timer pool (-2 pts/sec, max 90s)
+    maxTimeSec: 90,
+    maxAttempts: 3,
+    penaltyLabel: '320-დან -40 / შეცდომა | 1s = -2 (180-დან)',
   },
   globle: {
     id: 'globle',
     name: 'Globle',
-    subtitle: '195 Countries Map',
+    subtitle: 'All World Countries Map',
     timeRate: 0, // Globle has its own 200-pt timer pool (-1 pt/sec)
+    maxTimeSec: 200,
     maxAttempts: Infinity,
     penaltyLabel: '300-დან -1 / მცდარი | 1s = -1 (200-დან)',
   },
@@ -71,10 +76,12 @@ export function formatTime(totalSeconds) {
   return `${mins}:${secs.toString().padStart(2, '0')}`;
 }
 
-export function getTensionStage(seconds) {
-  if (seconds < 15) return 'calm';
-  if (seconds < 30) return 'warm';
-  if (seconds < 50) return 'urgent';
+// How tense things are, as a share of the time allowed.
+export function getTensionStage(seconds, maxSeconds = 100) {
+  const used = seconds / maxSeconds;
+  if (used < 0.25) return 'calm';
+  if (used < 0.5) return 'warm';
+  if (used < 0.75) return 'urgent';
   return 'critical';
 }
 

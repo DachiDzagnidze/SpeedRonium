@@ -1,17 +1,11 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
-const { getEra } = require('./eraly_events.js');
+const { getEra, stripYearFromText, containsExactYear } = require('./eraly_events.js');
 
 const OUTPUT_PATH = path.join(__dirname, 'wikitrivia_cases.json');
 
 function capitalize(str) {
   return str ? str.charAt(0).toUpperCase() + str.slice(1) : '';
-}
-
-function stripYearFromText(text, year) {
-  return String(text || '')
-    .replace(new RegExp(`\\b(in|on|during)\\s+${year}\\b[,:]?\\s*`, 'gi'), '')
-    .trim();
 }
 
 async function fetchWikipediaDay(month, day) {
@@ -40,12 +34,18 @@ async function fetchWikiTriviaCases({ sampleDays = 10, saveToFile = true } = {})
     pickedDates.add(`${m}-${d}`);
   }
 
-  const results = await Promise.allSettled(
-    Array.from(pickedDates).map((key) => {
-      const [m, d] = key.split('-').map(Number);
-      return fetchWikipediaDay(m, d);
-    })
-  );
+  const results = [];
+  for (const key of pickedDates) {
+    const [m, d] = key.split('-').map(Number);
+    try {
+      const value = await fetchWikipediaDay(m, d);
+      results.push({ status: 'fulfilled', value });
+    } catch (reason) {
+      console.warn(`WikiTrivia fetch failed for ${m}/${d}:`, reason.message);
+      results.push({ status: 'rejected', reason });
+    }
+    await new Promise((resolve) => setTimeout(resolve, 150));
+  }
 
   const seenTitles = new Set();
   const cases = [];
@@ -65,17 +65,24 @@ async function fetchWikiTriviaCases({ sampleDays = 10, saveToFile = true } = {})
 
       const title = rawTitle.trim();
       if (!title || seenTitles.has(title.toLowerCase())) continue;
+      if (containsExactYear(title, year) || containsExactYear(ev.text, year)) continue;
       seenTitles.add(title.toLowerCase());
 
       const cleaned = stripYearFromText(ev.text, year);
+      if (cleaned.length < 20) continue;
       const summary = cleaned.endsWith('.')
         ? capitalize(cleaned)
         : `${capitalize(cleaned)}.`;
 
-      const rawCat = primaryPage?.description || '';
-      const category = rawCat
-        ? capitalize(rawCat.split(',')[0].slice(0, 36))
-        : getEra(year);
+      const rawCat = String(primaryPage?.description || '').split(',')[0].trim();
+      const catHasSpoiler =
+        /\b\d{3,4}s?\b/.test(rawCat) ||
+        /\b(from|since|until|in|between|c\.|circa)\s+\d/i.test(rawCat) ||
+        /\b\d{1,2}(st|nd|rd|th)[\s-]*century\b/i.test(rawCat) ||
+        /\b(1\d|20)\d*$/.test(rawCat);
+      const category = rawCat && !catHasSpoiler
+        ? capitalize(rawCat.slice(0, 36))
+        : 'Historical Event';
 
       cases.push({
         id: `wt-${year}-${cases.length + 1}`,

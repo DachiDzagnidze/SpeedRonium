@@ -1,3 +1,9 @@
+require('dotenv').config({
+  path:
+  require('path').join(__dirname, 'leaderboards.env')
+});
+
+const pool = require('./db/pool.cjs')
 const express = require('express');
 const cors = require('cors');
 const fs = require('fs');

@@ -8,32 +8,35 @@ import {
   formatTime,
   getTensionStage,
 } from './utils/scoring';
-import EralyGame from './components/games/EralyGame';
-import WordleGame from './components/games/WordleGame';
-import ChessGame from './components/games/ChessGame';
-import WikiTriviaGame from './components/games/WikiTriviaGame';
-import GlobleGame from './components/games/GlobleGame';
+import EralyGame from './games/eraly/EralyGame';
+import WordleGame from './games/wordle/WordleGame';
+import ChessGame from './games/chess/ChessGame';
+import WikiTriviaGame from './games/wikitrivia/WikiTriviaGame';
+import GlobleGame from './games/globle/GlobleGame';
 import SummaryView from './components/SummaryView';
 import LeaderboardPanel from './components/LeaderboardPanel';
-import Scene from './pixel/Scene';
-import FxOverlay from './pixel/FxOverlay';
-import StageCard from './pixel/StageCard';
+import Scene from './scene/Scene';
+import FxOverlay from './effects/FxOverlay';
+import StageCard from './components/StageCard';
+import SettingsDialog from './components/SettingsDialog';
+import ServerTrouble from './components/errors/ServerTrouble';
 import TimeUp from './components/TimeUp';
-import PixelIcon from './pixel/PixelIcon';
-import FrontFx from './pixel/FrontFx';
-import GlassFx from './pixel/GlassFx';
-import Postcard from './pixel/Postcard';
-import { wipe } from './pixel/front';
-import HeroBubble from './pixel/HeroBubble';
-import RunnerChip from './pixel/RunnerChip';
-import { Combo, ScorePlate } from './pixel/Hud';
-import { Rank } from './pixel/ui';
-import { loadGlobe } from './pixel/globeLoader';
-import { loadPicture } from './pixel/pixelate';
-import { fx, setStage } from './pixel/fx';
-import { isMuted, setMuted } from './pixel/sfx';
+import PixelIcon from './components/ui/PixelIcon';
+import FrontFx from './effects/FrontFx';
+import GlassFx from './effects/GlassFx';
+import Postcard from './components/ui/Postcard';
+import { wipe } from './effects/front';
+import HeroBubble from './components/HeroBubble';
+import RunnerChip from './components/ui/RunnerChip';
+import { Combo, ScorePlate } from './components/ui/Hud';
+import { Rank } from './components/ui/ui';
+import { prepareMaps } from './games/globle/globeLoader';
+import { loadPicture } from './games/wikitrivia/pixelate';
+import { fx, setStage } from './effects/fx';
+import { isMuted, setMuted } from './effects/sfx';
 import { loadRecords, saveRun } from './utils/records';
 import { api, onServer } from './utils/api';
+import { useSettings } from './utils/settings';
 
 // Which landscape each game is played in. 'era' follows the year the player picks.
 const GAME_WORLD = { eraly: 'era', wordle: 'grove', chess: 'kingdom', wikitrivia: 'museum', globle: 'moon' };
@@ -48,8 +51,11 @@ export default function App() {
   const [totalSeconds, setTotalSeconds] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [trouble, setTrouble] = useState(null); // 'offline' | 'away' | 'fault' when a run cannot start because of the server
   const [transition, setTransition] = useState(null); // { prev: result | null, nextIdx, recap } while running to the next stage
   const [muted, setMutedState] = useState(isMuted);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const { region } = useSettings();
   const [settled, setSettled] = useState(false); // the current game is decided, so its clock has stopped
   const [records, setRecords] = useState(loadRecords);
   const [server, setServer] = useState('ok'); // 'ok' | 'waiting' for an answer | 'lost' when it no longer knows this run
@@ -69,17 +75,14 @@ export default function App() {
 
   useEffect(() => onServer((state) => setServer((was) => (state !== 'back' ? state : was === 'lost' ? was : 'ok'))), []);
 
-  // Shape the globe while the player is still on the title screen, so no game has to wait for it.
-  useEffect(() => {
-    const id = setTimeout(() => loadGlobe().catch(() => {}), 1800);
-    return () => clearTimeout(id);
-  }, []);
+  useEffect(() => prepareMaps(), []);
 
   const handleSettled = useCallback(() => setSettled(true), []);
 
   async function startNewRun() {
     setLoading(true);
     setError('');
+    setTrouble(null);
     try {
       const data = await api('/api/run/new');
       setRunData(data);
@@ -97,7 +100,12 @@ export default function App() {
       window.scrollTo(0, 0);
       fx('start');
     } catch (err) {
-      setError(err.message);
+      if (err.kind) {
+        setTrouble(err.kind);
+        setPhase('home');
+        setTransition(null);
+        window.scrollTo(0, 0);
+      } else setError(err.message);
     } finally {
       setLoading(false);
     }
@@ -181,6 +189,7 @@ export default function App() {
   }
 
   function showHome() {
+    setTrouble(null);
     setServer('ok');
     setTransition(null);
     advancingRef.current = false;
@@ -191,11 +200,22 @@ export default function App() {
     window.scrollTo(0, 0);
   }
 
+  function changeMuted(next) {
+    setMuted(next);
+    setMutedState(next);
+  }
+
   function toggleSound() {
-    setMuted(!muted);
-    setMutedState(!muted);
+    changeMuted(!muted);
     if (muted) fx('click');
   }
+
+  function openSettings(e) {
+    e.stopPropagation(); // a click anywhere else skips the stage card
+    setSettingsOpen(true);
+    fx('click');
+  }
+
   const finalTotalScore = Math.max(
     0,
     Math.min(1000, BASE_SCORE + completedEarned - completedTimePenalty)
@@ -209,10 +229,11 @@ export default function App() {
   const mood = ['D', 'F'].includes(finalTotalRank) ? 'low' : null;
   useEffect(() => {
     setStage({ preview: null });
-    if (phase === 'home') setStage({ world: 'home', running: true, mood: null });
+    if (trouble) setStage({ world: 'canyon', running: false, mood: null });
+    else if (phase === 'home') setStage({ world: 'home', running: true, mood: null });
     else if (phase === 'summary' || !stageGame) setStage({ world: 'finish', running: Boolean(transition), mood });
     else setStage({ world: GAME_WORLD[stageGame], year: 1750, running: Boolean(transition) && !late, mood: late ? 'dazed' : null });
-  }, [late, mood, phase, stageGame, transition]);
+  }, [late, mood, phase, stageGame, transition, trouble]);
 
   useEffect(() => {
     if (phase === 'playing' && !transition && (tension === 'critical' || tension === 'urgent')) fx('tick');
@@ -237,7 +258,7 @@ export default function App() {
       <div className="app">
         <header className="hud">
           <div className="hud__side">
-            {phase !== 'home' && (
+            {(phase !== 'home' || trouble) && (
               <button className="btn btn--icon" type="button" onClick={goHome} title={phase === 'playing' ? 'Quit this run' : 'Home'} aria-label={phase === 'playing' ? 'Quit this run' : 'Home'}>
                 <PixelIcon name="home" size={20} />
               </button>
@@ -276,10 +297,15 @@ export default function App() {
             <button className="btn btn--icon" type="button" onClick={toggleSound} aria-pressed={!muted} title={muted ? 'Turn sound on' : 'Turn sound off'} aria-label="Sound">
               <PixelIcon name={muted ? 'mute' : 'sound'} size={20} />
             </button>
+            <button className="btn btn--icon" type="button" onClick={openSettings} title="Settings" aria-label="Settings" aria-haspopup="dialog">
+              <PixelIcon name="gear" size={20} />
+            </button>
           </div>
         </header>
 
-        {phase === 'home' && (
+        {trouble && <ServerTrouble kind={trouble} onRetry={startNewRun} onHome={goHome} />}
+
+        {phase === 'home' && !trouble && (
           <main className="home">
             <section className="home__hero">
               <h1 className="logo">
@@ -312,7 +338,7 @@ export default function App() {
             </section>
 
             <section className="home__more">
-              <LeaderboardPanel />
+              <LeaderboardPanel key={region} defaultRegion={region} />
               <div className="panel rules">
                 <h2>How points work</h2>
                 {Object.values(GAME_META).map((g) => (
@@ -369,6 +395,15 @@ export default function App() {
               </>
             )}
           </main>
+        )}
+
+        {settingsOpen && (
+          <SettingsDialog
+            playing={phase === 'playing'}
+            muted={muted}
+            onMute={changeMuted}
+            onClose={() => setSettingsOpen(false)}
+          />
         )}
 
         {server === 'waiting' && <p className="notice notice--warn away" role="status">Waiting for the game server…</p>}

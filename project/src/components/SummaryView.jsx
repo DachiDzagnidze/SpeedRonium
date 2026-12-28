@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import PixelIcon from '../pixel/PixelIcon';
-import { Rank } from '../pixel/ui';
-import { reducedMotion } from '../pixel/fx';
-import { burstFrom } from '../pixel/front';
+import PixelIcon from './ui/PixelIcon';
+import { Rank } from './ui/ui';
+import { reducedMotion } from '../effects/fx';
+import { burstFrom } from '../effects/front';
 import { api } from '../utils/api';
 import { BASE_SCORE, GAME_META, formatTime } from '../utils/scoring';
+import { REGIONS, getSettings, saveSettings } from '../utils/settings';
 import LeaderboardPanel from './LeaderboardPanel';
-
-const REGIONS = ['Georgia', 'Europe', 'North America', 'Asia', 'South America', 'Africa', 'Oceania'];
 
 const VERDICT = {
   'S+': 'Time itself is impressed.',
@@ -52,8 +51,8 @@ function bestLine(outcome, score) {
 }
 
 export default function SummaryView({ results, totalScore, totalTimeSec, totalRank, outcome, onPlayAgain }) {
-  const [playerName, setPlayerName] = useState('');
-  const [region, setRegion] = useState('Georgia');
+  const [playerName, setPlayerName] = useState(() => getSettings().name);
+  const [region, setRegion] = useState(() => getSettings().region);
   const [submittedPos, setSubmittedPos] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -92,6 +91,7 @@ export default function SummaryView({ results, totalScore, totalTimeSec, totalRa
       for (const r of results) gamesMap[r.gameId] = r.rank;
 
       const data = await api('/api/leaderboard', { playerName: playerName.trim(), region, totalScore, totalTimeSec, games: gamesMap });
+      saveSettings({ name: playerName.trim(), region }); // next time they are already filled in
       setSubmittedPos(data.position);
       setRefreshKey((k) => k + 1);
     } catch (err) {

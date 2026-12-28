@@ -742,11 +742,8 @@ function summarizeReview(moves) {
 
 module.exports = {
   ENGINE_FLAVOR,
-  RATING_META,
   warmEngine,
-  evaluatePosition,
   rateMove,
   summarizeReview,
-  computeAccuracy,
   shutdownEngine,
 };

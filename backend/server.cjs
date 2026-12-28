@@ -46,10 +46,10 @@ const loadJson = (filename, fallback = null) => {
 
 let wordleWords = loadJson('wordle_words.json', []);
 let wordleSet = new Set(wordleWords);
-const { fetchWordleWords } = require('./data/wordle_words.js');
-const { FALLBACK_CHESS_PUZZLES } = require('./data/chess_puzzles.js');
-const { fetchLichessPuzzles, isOpponentInCheck } = require('./data/fetch_lichess_puzzles.js');
-const { FALLBACK_COUNTRIES } = require('./data/countries.js');
+const { fetchWordleWords } = require('./sources/wordle_words.js');
+const { FALLBACK_CHESS_PUZZLES } = require('./sources/chess_puzzles.js');
+const { fetchLichessPuzzles, isOpponentInCheck } = require('./sources/fetch_lichess_puzzles.js');
+const { FALLBACK_COUNTRIES } = require('./sources/countries.js');
 
 // Curated recognizable everyday 5-letter English target words (all verified in wordleSet)
 const COMMON_TARGETS = [
@@ -130,8 +130,8 @@ if (wordleWords.length === 0) {
 let wordleTargets = filteredCommonTargets.length > 0 ? filteredCommonTargets : [...COMMON_TARGETS];
 
 let eralyEvents = loadJson('eraly_events.json', []);
-const { fetchWikiEralyEvents } = require('./data/eraly_events.js');
-// Written by data/build_wiki_deck.js
+const { fetchWikiEralyEvents } = require('./sources/eraly_events.js');
+// Written by scripts/build_wiki_deck.js
 const wikiDeck = loadJson('wikitrivia_deck.json', []);
 function isValidPuzzlePosition(p) {
   if (!p || !p.fen || !Array.isArray(p.solution) || p.solution.length === 0) return false;
@@ -250,78 +250,14 @@ function pickRandomLichessPuzzle() {
 
 const LEADERBOARD_PATH = path.join(DATA_DIR, 'leaderboard.json');
 
-const SEED_LEADERBOARD = [
-  {
-    id: 'seed-1',
-    playerName: 'გიგა',
-    region: 'Georgia',
-    totalScore: 982,
-    totalTimeSec: 130,
-    totalRank: 'S+',
-    games: { eraly: 'S+', wordle: 'S+', globle: 'S', chess: 'S+', wikitrivia: 'S+' },
-    createdAt: '2026-12-16T10:00:00Z'
-  },
-  {
-    id: 'seed-2',
-    playerName: 'ნიკა',
-    region: 'Georgia',
-    totalScore: 974,
-    totalTimeSec: 141,
-    totalRank: 'S+',
-    games: { eraly: 'S+', wordle: 'S', globle: 'S+', chess: 'S+', wikitrivia: 'S' },
-    createdAt: '2026-12-16T10:15:00Z'
-  },
-  {
-    id: 'seed-3',
-    playerName: 'Elena_V',
-    region: 'Europe',
-    totalScore: 918,
-    totalTimeSec: 165,
-    totalRank: 'S',
-    games: { eraly: 'S', wordle: 'S+', globle: 'A', chess: 'S', wikitrivia: 'S' },
-    createdAt: '2026-12-16T11:00:00Z'
-  },
-  {
-    id: 'seed-4',
-    playerName: 'Marcus_K',
-    region: 'North America',
-    totalScore: 865,
-    totalTimeSec: 188,
-    totalRank: 'S',
-    games: { eraly: 'A', wordle: 'S', globle: 'S', chess: 'A', wikitrivia: 'S' },
-    createdAt: '2026-12-16T11:30:00Z'
-  },
-  {
-    id: 'seed-5',
-    playerName: 'Sora_T',
-    region: 'Asia',
-    totalScore: 795,
-    totalTimeSec: 212,
-    totalRank: 'A',
-    games: { eraly: 'A', wordle: 'B', globle: 'S', chess: 'S+', wikitrivia: 'C' },
-    createdAt: '2026-12-16T12:00:00Z'
-  },
-  {
-    id: 'seed-6',
-    playerName: 'ლუკა',
-    region: 'Georgia',
-    totalScore: 740,
-    totalTimeSec: 245,
-    totalRank: 'A',
-    games: { eraly: 'B', wordle: 'A', globle: 'A', chess: 'B', wikitrivia: 'A' },
-    createdAt: '2026-12-16T12:20:00Z'
-  }
-];
-
 function readLeaderboard() {
   if (!fs.existsSync(LEADERBOARD_PATH)) {
-    fs.writeFileSync(LEADERBOARD_PATH, JSON.stringify(SEED_LEADERBOARD, null, 2));
-    return SEED_LEADERBOARD;
+    return [];
   }
   try {
     return JSON.parse(fs.readFileSync(LEADERBOARD_PATH, 'utf8'));
   } catch {
-    return SEED_LEADERBOARD;
+    return [];
   }
 }
 
@@ -354,16 +290,6 @@ function sortLeaderboard(entries) {
 const activeRuns = loadRuns(); // also written to disk, so a restart does not end a run
 const recentChessPuzzleIds = [];
 const RECENT_CHESS_LIMIT = 15;
-
-function hasSpoilerDate(text) {
-  const s = String(text || '');
-  return (
-    /\b\d{3,4}s?\b/.test(s) ||
-    /\b(from|since|until|in|between|c\.|circa|born|died)\s+\d/i.test(s) ||
-    /\b\d{1,2}(st|nd|rd|th)[\s-]*century\b/i.test(s) ||
-    /\b(1\d|20)\d*$/.test(s)
-  );
-}
 
 function hasNearbyYear(text, year) {
   const matches = String(text || '').match(/(?<![,\d])(1\d{3}|20\d{2})(?![,\d])/g);
@@ -1001,6 +927,15 @@ app.post('/api/leaderboard', (req, res) => {
   const position = sorted.findIndex((e) => e.id === entry.id) + 1;
 
   res.status(201).json({ entry, position, leaderboard: sorted });
+});
+
+// Errors answer in JSON too, so the game can always read them.
+app.use('/api', (_req, res) => res.status(404).json({ error: 'There is nothing at this address' }));
+app.use((err, _req, res, next) => {
+  if (res.headersSent) return next(err);
+  const status = err.status >= 400 && err.status < 500 ? err.status : 500;
+  if (status === 500) console.error(err);
+  res.status(status).json({ error: status === 500 ? 'Something went wrong on the server' : 'The server could not read this request' });
 });
 
 app.listen(PORT, () => {

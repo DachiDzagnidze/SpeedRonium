@@ -15,10 +15,22 @@ export function onServer(cb) {
 async function ask(path, body) {
   try {
     const res = await fetch(path, body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    return { ok: res.ok, data: await res.json() };
+    return { ok: res.ok, status: res.status, data: await res.json() };
   } catch {
     return null; // nobody there: no connection, or the empty page the dev server sends in its place
   }
+}
+
+/**
+ * What went wrong, for the error page: 'offline' without internet, 'away' when the server does not answer,
+ * 'fault' when it answers with a failure of its own. Anything else is about the request and has no kind.
+ */
+const trouble = (message, kind) => Object.assign(new Error(message), { kind });
+
+/** One quick look whether the server is there and ready for a run. */
+export async function serverIsUp() {
+  const answer = await ask('/api/health');
+  return Boolean(answer?.ok && answer.data.ok);
 }
 
 /** Gets `path`, or posts `body` to it. Throws an Error with a message for the player when that fails. */
@@ -33,10 +45,10 @@ export async function api(path, body) {
     }
     if (--waiting === 0) tell('back');
   }
-  if (!answer) throw new Error('The game server is not answering. Is the backend running?');
+  if (!answer) throw trouble('The game server is not answering. Is the backend running?', navigator.onLine ? 'away' : 'offline');
   if (!answer.ok) {
     if (answer.data.error === 'Run not found') tell('lost');
-    throw new Error(answer.data.error || 'Something went wrong on the server');
+    throw trouble(answer.data.error || 'Something went wrong on the server', answer.status >= 500 ? 'fault' : undefined);
   }
   return answer.data;
 }

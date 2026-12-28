@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Rank } from '../pixel/ui';
+import { Rank } from './ui/ui';
 import { api } from '../utils/api';
 import { formatTime } from '../utils/scoring';
+import { REGIONS } from '../utils/settings';
 
-const REGIONS = ['Georgia', 'Europe', 'North America', 'Asia', 'South America', 'Africa', 'Oceania'];
 
 export default function LeaderboardPanel({ refreshKey = 0, defaultRegion = 'Georgia' }) {
   const [scope, setScope] = useState('global');

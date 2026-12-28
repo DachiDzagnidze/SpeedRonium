@@ -4,12 +4,133 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#14203c" />
     <title>CHRONO TRIVIA — Daily Gauntlet</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Noto+Sans+Georgian:wght@500;700&family=Jersey+15&display=swap" rel="stylesheet" />  </head>
+    <!-- "print" until it has arrived, so that waiting for the fonts does not hold back the loading screen. -->
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Noto+Sans+Georgian:wght@500;700&family=Jersey+15&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <!-- The loading screen. It stands on its own, so it shows before any code of the game is here.
+         Everything moves by transform and opacity only: the browser keeps that smooth while the game is busy loading. -->
+    <style>
+      html { background: #14203c; }
+      .boot { --u: 4px; position: fixed; inset: 0; z-index: 200; overflow: hidden; display: grid; place-content: center; justify-items: center; background: #14203c; color: #fdf3dc; font: 23px/1.25 'Jersey 15', ui-monospace, monospace; text-align: center; user-select: none; -webkit-user-select: none; }
+      .boot > * { position: relative; }
+      .boot__logo { z-index: 1; width: calc(203 * var(--u)); height: calc(27 * var(--u)); background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMsAAAAbCAYAAADSxXscAAAEkElEQVR4AeyazY1cNxCEx4rBvjsQ5+QIfHIEzsCR+OQMnIABnww4Bkuqwyc0Smyy+cg3swtRUKH/qpr9uOp52IE+PAp/vv/xp4+zoG1PB+fYfTfQu+9RbWWKXu+Vvmiz/tSfYUvLokH+/ev3RxXiR7R0sX78vTfQuu9RbscErTN29KWH9yf/LNtdFrb5yjAr2ivnHc25gbtvoLssOpxtll/FFU219+GdG3jVDQyX5c7BePtklrOzei+PNtoev1Vb0dIv9sCnVrXo7rbVeSKvMlPkR7+ljfXot7iei/yK7/pRPFiWvvzDz788IvrsdpW3kFtne10xHPkR5Fs28np+RQsn60O9ZTON51vaUS7+TPBdQx5L3c9XnNXIY+kVLTX1iSDfspEnH07sK598tOJXEDVV//KyZMNWD67w+HSocJ2DNlrnjGK0I16vHntEv6fx2lWd97kjfvVsnC87+3zSCFXd9LJoSYTWAcpHtDjk2H5it6O6+BnH88Sy0lUgrtDjqi5kHNWEWFcsxFzPF1foce6u6XzBz1FOIP//b78+HNR22Ky3ZgDVc2b56ju9LBIdnBv4Fm9gaVl++OOfR8TMBcY3UPRnesBFn8Xko0XjNnJGvmuJR7pYR+M2cmb9+DPB9x7ksV5vxcxIzWPyz7bMUbErs11eFl3y4/PJ//3953fCZ/f8fQM3oJ+FIxurysv031p+elm0JIIuSpctC5SPIH+X5ZOE/h6TP3btBvxePV7rvlftv9d4vHLa9LLoMC2JIB8oboH6secG3vsNXFqWHQ8d30DRv9IbPVqPyUcLx23kjHzXEo90sY7GbeS8FZ8Zmcdj8lWrr20dVW3kMYdszO/2X7YsehB/Eym3C/Tu9YOD7XGzGlpsxuvl0WJ73LdWuzqzf3VLLDv7jNKAWe0M/9Ky8GkQDyIXrfzI2e3rk0Sgr3yB+Ng9N6A7FegmXyB+i5bfq9yuzDq9LHGDfRmoYVcGq2r5ZHNb1R9e7Qb8folr6seX/xbl/N6/Ff6hu+ZV8fSyMKgeUr4WRpD/3qC5I141f5xB/qvmOOf2b+DysqitFiZCufeCOHf0nz1/PDv6z57jWeeN3hbUZVdm8q+MiVd6Li3LysFHe27gvd3AcFm04cLMg4kvDDRPK2sWUD10ln9X37vmqM67i6cvBAT6+XN5LJ74gvwe0MpmPNWErF7JD5el0uRwzg30bmD2y4DYa0Ub++zwy8uirazCB2vpnEPs3CwvHrUZK10FrZ6ua3GUq/Cck8XqtwPeP+vpPMUZ1/PiOpyjN4VAHj6xaoAcFi6WfLTU3MLJ8tR7trwsvSandm6gcgPVtwQ82UrfZ3GGy5JteW/AK5pev9Ua88hWe4krVPlVnnoKd/GrfV/N0x0IzCFfIJ6x0oFMN6pnupjvLos2W4iCqi+dUOV/zduT0QxgtuNVXXbO1X5Xddkcr85nz5Ple/Oike3xdtS6yxIPYDMrNurktzTKt+BcOJ5XTG3GSldBq6frWhzlKjznZLH67YD3z3o6T3HG9by4Dud4DN/zrRgutsJxLjG21SPLfQIAAP//lVYJmwAAAAZJREFUAwBFAaCBL9KmCQAAAABJRU5ErkJggg==") 0 0 / 100% 100%; image-rendering: pixelated; animation: boot-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) backwards; }
+
+      /* Rings of light that grow out of the middle. Each is a thin veil, so where they overlap it gets brighter. */
+      .boot__stage { --s: calc(var(--u) * 1.5); width: calc(46 * var(--s)); height: calc(40 * var(--s)); margin: calc(13 * var(--u)) 0 calc(10 * var(--u)); }
+      .boot__stage > i { position: absolute; left: 50%; top: 50%; width: 150vmax; height: 150vmax; margin: -75vmax; border-radius: 50%; background: rgb(92 132 255 / 0.13); will-change: transform; animation: boot-ring 6s cubic-bezier(0.6, 0.04, 0.9, 0.5) infinite; }
+      .boot__stage > i:nth-child(2) { animation-delay: -1s; }
+      .boot__stage > i:nth-child(3) { animation-delay: -2s; }
+      .boot__stage > i:nth-child(4) { animation-delay: -3s; }
+      .boot__stage > i:nth-child(5) { animation-delay: -4s; }
+      .boot__stage > i:nth-child(6) { animation-delay: -5s; }
+      .boot__hero { position: absolute; inset: 0; left: calc(-10 * var(--s)); right: auto; width: 100%; overflow: hidden; }
+      .boot__hero b { display: block; width: 800%; height: 100%; background: url("data:image/png;base64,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") 0 0 / 100% 100%; image-rendering: pixelated; will-change: transform; animation: boot-run 0.6s steps(8) infinite; }
+
+      /* The years roll by above the bar */
+      .boot__year { height: 28px; overflow: hidden; }
+      .boot__year canvas { display: block; image-rendering: pixelated; will-change: transform; transition: transform 0.9s cubic-bezier(0.3, 0.1, 0.2, 1); }
+      .boot__bar { width: 264px; height: 12px; margin-top: 18px; overflow: hidden; background: #0d1530; box-shadow: 0 0 0 4px #0d1530; }
+      .boot__bar i { display: block; height: 100%; background: #ffcf3f; transform: translateX(-100%); will-change: transform; transition: transform 0.9s cubic-bezier(0.3, 0.1, 0.2, 1); }
+
+      .boot__oops { display: none; padding: 0 24px; }
+      .boot__say { margin: 0 0 18px; text-wrap: balance; }
+      .boot__go { padding: 9px 22px 13px; border: 0; cursor: pointer; font: 30px/1 'Jersey 10', ui-monospace, monospace; color: #14203c; background: #ffcf3f; box-shadow: inset 0 4px 0 #ffe894, inset 0 -6px 0 #c77a1e; }
+      .boot__go:hover { background: #ffdc6b; }
+      .boot__go:focus-visible { outline: 4px solid #58c7f3; outline-offset: 4px; }
+      .boot--stuck .boot__oops { display: block; }
+      .boot--stuck .boot__year, .boot--stuck .boot__bar { display: none; }
+      .boot--stuck .boot__stage *, .boot--calm .boot__stage * { animation-play-state: paused; }
+      .boot--calm .boot__logo { animation: none; }
+
+      /* On the way out everything clears first, so that nothing lies over the game, and then the light opens */
+      .boot--done { opacity: 0; pointer-events: none; transition: opacity 0.3s ease-out 0.18s; }
+      .boot--done .boot__logo, .boot--done .boot__hero, .boot--done .boot__year, .boot--done .boot__bar { opacity: 0; transition: opacity 0.16s ease-out; }
+      @keyframes boot-in { from { transform: translateY(-24px); opacity: 0; } }
+      @keyframes boot-ring { from { transform: scale(0); } to { transform: scale(1); } }
+      @keyframes boot-run { to { transform: translateX(-100%); } }
+      @media (max-width: 860px) { .boot { --u: 3px; } }
+      @media (max-width: 640px) { .boot { --u: min(1.75px, 0.44vw); } .boot__stage { --s: 4px; margin: 40px 0 32px; } }
+      @media (max-height: 560px) { .boot { --u: 2px; } .boot__stage { margin: 20px 0 14px; } }
+    </style>
+  </head>
   <body>
     <div id="root"></div>
+    <div class="boot" id="boot" role="status">
+      <div class="boot__logo" role="img" aria-label="Chrono Trivia"></div>
+      <div class="boot__stage" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><div class="boot__hero"><b></b></div></div>
+      <div class="boot__year" aria-hidden="true"><canvas></canvas></div>
+      <div class="boot__bar" aria-hidden="true"><i></i></div>
+      <div class="boot__oops">
+        <p class="boot__say"></p>
+        <button class="boot__go" type="button" onclick="location.reload()">Try again</button>
+      </div>
+    </div>
+    <script>
+      // Runs the loading screen. src/main.jsx reports how far the game is: boot.step(0 to 1), then boot.done().
+      window.boot = (function () {
+        var el = document.getElementById('boot'), years = el.querySelector('canvas'), bar = el.querySelector('.boot__bar i');
+        var SHORTEST = 1500, ROLL = 900, EXIT = 500; // ms: the least it shows, the last roll of the years, the way out
+        var start = performance.now(), goal = 0, over = false;
+        var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        try { calm = calm || !!JSON.parse(localStorage.getItem('chrono-settings')).calm; } catch (e) { /* nothing saved */ }
+        if (calm) el.classList.add('boot--calm');
+
+        // The years, one under the other in pixel digits. The fonts are not here yet, so the digits are: a row of 5 dots per number.
+        var LIST = ['3000 BC', '2560 BC', '1750 BC', '1200 BC', '776 BC', '490 BC', '221 BC', '44 BC', '79', '476', '793', '1066', '1215', '1347', '1492', '1609', '1776', '1804', '1889', '1912', '1945', '1969', '1989', '2007', '' + new Date().getFullYear()];
+        var DOTS = { 0: [14, 17, 17, 17, 17, 17, 14], 1: [4, 12, 4, 4, 4, 4, 14], 2: [14, 17, 1, 2, 4, 8, 31], 3: [31, 2, 4, 2, 1, 17, 14], 4: [2, 6, 10, 18, 31, 2, 2], 5: [31, 16, 30, 1, 1, 17, 14], 6: [6, 8, 16, 30, 17, 17, 14], 7: [31, 1, 2, 4, 8, 8, 8], 8: [14, 17, 17, 14, 17, 17, 14], 9: [14, 17, 17, 15, 1, 2, 12], B: [30, 17, 17, 30, 17, 17, 30], C: [14, 17, 16, 16, 16, 17, 14] };
+        var ROW = 11, WIDE = 42, g;
+        years.width = WIDE; years.height = LIST.length * ROW;
+        years.style.width = WIDE * 4 + 'px'; years.style.height = LIST.length * ROW * 4 + 'px';
+        g = years.getContext('2d');
+        g.fillStyle = '#fdf3dc';
+        LIST.forEach(function (text, row) {
+          var x = Math.round((WIDE - (text.length * 6 - 1)) / 2);
+          text.split('').forEach(function (ch, n) {
+            (DOTS[ch] || []).forEach(function (bits, y) {
+              for (var k = 0; k < 5; k++) if (bits >> (4 - k) & 1) g.fillRect(x + n * 6 + k, row * ROW + y, 1, 1);
+            });
+          });
+        });
+
+        function step(to) {
+          if (over || to <= goal) return;
+          goal = to;
+          bar.style.transform = 'translateX(' + (goal - 1) * 100 + '%)';
+          years.style.transform = 'translateY(' + -Math.round(goal * (LIST.length - 1)) * ROW * 4 + 'px)';
+        }
+        function stuck(text) {
+          if (over) return;
+          el.classList.add('boot--stuck');
+          el.querySelector('.boot__say').textContent = text;
+        }
+        function fail() {
+          stuck(navigator.onLine ? 'The game did not load. Give it another try.' : 'No internet connection. Check it, then try again.');
+        }
+        function done() {
+          if (over) return;
+          step(1);
+          over = true;
+          clearTimeout(slow);
+          el.classList.remove('boot--stuck');
+          setTimeout(function () {
+            if (!calm) el.classList.add('boot--done');
+            setTimeout(function () { el.remove(); }, calm ? 0 : EXIT);
+          }, calm ? 0 : Math.max(ROLL, SHORTEST - (performance.now() - start)));
+        }
+        // A file of the game is missing, or it broke before it could show anything.
+        window.addEventListener('error', function (e) {
+          var file = e.target && e.target.tagName;
+          if (file === 'SCRIPT' || (!file && !document.getElementById('root').children.length)) fail();
+        }, true);
+        var slow = setTimeout(function () { stuck('This takes longer than usual. Wait a little more, or try again.'); }, 12000);
+        setTimeout(function () { step(0.3); }, 40); // after the first picture, so that it moves there
+        return { step: step, done: done, fail: fail };
+      })();
+    </script>
+    <noscript><style>.boot__oops { display: block; } .boot__year, .boot__bar, .boot__go { display: none; } .boot__say::after { content: 'Chrono Trivia needs JavaScript. Turn it on in your browser and reload the page.'; }</style></noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

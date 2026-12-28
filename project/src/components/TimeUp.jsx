@@ -1,19 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Chess } from 'chess.js';
-import ChessPiece from './games/ChessPiece';
-import { EventCard } from './games/wiki/EventCard';
-import { formatYear } from './games/wiki/cards';
-import PixelIcon from '../pixel/PixelIcon';
-import PixelMap from '../pixel/PixelMap';
-import Postcard from '../pixel/Postcard';
-import Wreck from '../pixel/Wreck';
-import { NextButton, Rank } from '../pixel/ui';
-import { BREAKS } from '../pixel/wreckage';
-import { burstFrom } from '../pixel/front';
-import { cultureOf } from '../pixel/culture';
-import { eraForYear } from '../pixel/worlds';
-import { usePerch } from '../pixel/usePerch';
-import { fx, reducedMotion, setStage } from '../pixel/fx';
+import ChessPiece from '../games/chess/ChessPiece';
+import { EventCard } from '../games/wikitrivia/EventCard';
+import { formatYear } from '../games/wikitrivia/cards';
+import PixelIcon from './ui/PixelIcon';
+import PixelMap from '../games/globle/PixelMap';
+import Postcard from './ui/Postcard';
+import Wreck from './ui/Wreck';
+import { NextButton, Rank } from './ui/ui';
+import { BREAKS } from '../scene/wreckage';
+import { burstFrom } from '../effects/front';
+import { cultureOf } from '../games/globle/culture';
+import { eraForYear } from '../scene/worlds';
+import { usePerch } from '../hooks/usePerch';
+import { fx, reducedMotion, setStage } from '../effects/fx';
 import { api } from '../utils/api';
 import { GAME_META } from '../utils/scoring';
 
@@ -155,7 +155,7 @@ function CardAnswer({ answer, recap: { card, total } }) {
 const SHOW = { wordle: WordAnswer, globle: CountryAnswer, chess: MoveAnswer, eraly: YearAnswer, wikitrivia: CardAnswer };
 
 /**
- * The clock ran out on a whole game: it rings, breaks, and the world behind it falls apart (pixel/doom.js).
+ * The clock ran out on a whole game: it rings, breaks, and the world behind it falls apart (scene/doom.js).
  * Then it shows what the answer was and what the game cost.
  * Nothing moves on by itself here. The run's clock is stopped, so there is time to read.
  */

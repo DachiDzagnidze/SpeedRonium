@@ -15,4 +15,7 @@ const pool = new Pool({
     connectionTimeoutMillis: 10000
 });
 
+// Neon closes connections that rest for a while. Without this the whole server would stop with them.
+pool.on('error', (err) => console.warn('A database connection was closed:', err.message));
+
 module.exports = pool;

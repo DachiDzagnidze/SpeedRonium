@@ -59,6 +59,7 @@ async function fetchLichessPuzzles({ saveToFile = true } = {}) {
         continue;
       }
       if (seen.has(p.id)) continue;
+      await new Promise((resolve) => setImmediate(resolve)); // players who are waiting go first
 
       try {
         const game = new Chess();

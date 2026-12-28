@@ -72,14 +72,18 @@ const RATING_META = {
 
 const ENGINE_FLAVOR = 'lite-single';
 const EVAL_CACHE_LIMIT = 250;
-const DEFAULT_BEFORE_MOVETIME_MS = 260;
-const DEFAULT_AFTER_MOVETIME_MS = 160;
-const DEFAULT_TIMEOUT_MS = 450;
+// The most it may take. A normal computer needs about 5 ms for the full depth, a small web server ten times that.
+const DEFAULT_BEFORE_MOVETIME_MS = 800;
+const DEFAULT_AFTER_MOVETIME_MS = 500;
+const DEFAULT_TIMEOUT_MS = 1000;
+const START_TIMEOUT_MS = 60000; // a small web server needs more than ten seconds
 
 let engine = null;
 let engineBuffer = '';
 let engineReadyPromise = null;
 let activeHandler = null;
+let engineIsReady = false;
+let lateAnswers = 0; // searches that were given up on: their answers still arrive and belong to nobody
 let currentMultiPv = 1;
 let commandQueue = Promise.resolve();
 const evalCache = new Map();
@@ -104,9 +108,15 @@ function getEngine() {
       });
       engine = proc;
       engineBuffer = '';
+      engineIsReady = false;
+      lateAnswers = 0;
 
       const handleLine = (line) => {
-        if (!line) return;
+        if (!line || engine !== proc) return;
+        if (lateAnswers > 0) {
+          if (line.startsWith('bestmove ')) lateAnswers--;
+          return;
+        }
         if (activeHandler) activeHandler(line);
       };
 
@@ -118,6 +128,8 @@ function getEngine() {
       });
 
       proc.on('exit', () => {
+        clearTimeout(timer);
+        reject(new Error('Stockfish stopped')); // counts only while it is starting
         if (engine === proc) {
           engine = null;
           engineReadyPromise = null;
@@ -126,6 +138,7 @@ function getEngine() {
       });
 
       proc.on('error', (err) => {
+        clearTimeout(timer);
         if (engine === proc) {
           engine = null;
           engineReadyPromise = null;
@@ -135,14 +148,19 @@ function getEngine() {
       });
 
       const timer = setTimeout(() => {
+        // Forgotten completely, so the next move starts a new one.
+        engine = null;
+        engineReadyPromise = null;
         activeHandler = null;
+        proc.kill();
         reject(new Error('Stockfish initialization timed out'));
-      }, 15000);
+      }, START_TIMEOUT_MS);
 
       activeHandler = (line) => {
         if (line === 'readyok') {
           clearTimeout(timer);
           activeHandler = null;
+          engineIsReady = true;
           resolve(proc);
         }
       };
@@ -301,6 +319,7 @@ function evaluatePosition(
       };
 
       const timer = setTimeout(() => {
+        lateAnswers++;
         try {
           sendCommand(sf, 'stop');
         } catch {
@@ -610,6 +629,10 @@ async function rateMove({
   afterMoveTimeMs = DEFAULT_AFTER_MOVETIME_MS,
   expectedUci = null,
 }) {
+  if (!engine || !engineIsReady) {
+    warmEngine(); // the player does not wait for it: this move only goes without a rating
+    return null;
+  }
   const startedAt = Date.now();
   const beforeChess = new Chess(fen);
   const moverColor = beforeChess.turn();

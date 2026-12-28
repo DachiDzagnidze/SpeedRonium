@@ -1,0 +1,2298 @@
+[
+  {
+    "id": "lc-JHLYD",
+    "title": "Lichess #JHLYD",
+    "theme": "Middlegame • Morphys Mate • One Move",
+    "rating": 1245,
+    "fen": "2r2b1r/p1B2p2/2B1k1p1/6p1/6N1/4R3/PPP5/2K5 b - - 4 31",
+    "setupMove": "e6f5",
+    "solution": [
+      "c6d7"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-3cLUs",
+    "title": "Lichess #3cLUs",
+    "theme": "Mate In 1 • One Move • Endgame",
+    "rating": 1500,
+    "fen": "6k1/1q3pp1/7p/1P3Q2/8/5bP1/r4B1P/4R1K1 b - - 9 37",
+    "setupMove": "f3h1",
+    "solution": [
+      "e1e8"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-tfi0J",
+    "title": "Lichess #tfi0J",
+    "theme": "One Move • Opening • Mate In 1",
+    "rating": 1257,
+    "fen": "r3kbnr/ppq1pppp/8/3pP3/3n4/3B1Q1P/PP3PP1/RNB1K2R w KQkq - 0 10",
+    "setupMove": "f3d5",
+    "solution": [
+      "c7c1"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-ERhhY",
+    "title": "Lichess #ERhhY",
+    "theme": "Endgame • One Move • Mate In 1",
+    "rating": 1345,
+    "fen": "1r3r1k/5Bp1/pqpp4/4p1pN/4P3/1p1PP2Q/2P4P/2K2R2 b - - 1 25",
+    "setupMove": "f8f7",
+    "solution": [
+      "h5f6"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-D7Jhq",
+    "title": "Lichess #D7Jhq",
+    "theme": "Middlegame • One Move • Mate In 1",
+    "rating": 1309,
+    "fen": "2rq1rk1/p2nbppp/bp2p3/3pP3/1n1P3P/4QNB1/PP1N1PP1/RB2K2R w KQ - 5 16",
+    "setupMove": "a2a3",
+    "solution": [
+      "c8c1"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-kLfC8",
+    "title": "Lichess #kLfC8",
+    "theme": "One Move • Mate In 1 • Middlegame",
+    "rating": 1313,
+    "fen": "b3r2k/6pp/p3r3/5pq1/3Q4/P1B4P/1PP2RP1/5RK1 w - - 3 37",
+    "setupMove": "f2f5",
+    "solution": [
+      "g5g2"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-nQyye",
+    "title": "Lichess #nQyye",
+    "theme": "Middlegame • One Move • Mate In 1",
+    "rating": 1322,
+    "fen": "6kr/4P1p1/p1b3B1/3pP1p1/2nP4/2N5/1r4PP/5RK1 b - - 0 30",
+    "setupMove": "h8h6",
+    "solution": [
+      "f1f8"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-YqY7t",
+    "title": "Lichess #YqY7t",
+    "theme": "One Move • Mate In 1 • Endgame",
+    "rating": 1270,
+    "fen": "2RQ4/1p3pk1/p2p2p1/3r4/1P1q3P/P5P1/5P2/6K1 b - - 1 34",
+    "setupMove": "d5e5",
+    "solution": [
+      "d8h8"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-ih63b",
+    "title": "Lichess #ih63b",
+    "theme": "Mate In 1 • One Move • Endgame",
+    "rating": 1403,
+    "fen": "6k1/1p5p/p1p3p1/2P2r2/1P2Kp2/P1Q5/4qP2/1R1R4 w - - 1 38",
+    "setupMove": "e4d4",
+    "solution": [
+      "f5d5"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-AzQXG",
+    "title": "Lichess #AzQXG",
+    "theme": "One Move • Mate In 1 • Endgame",
+    "rating": 1391,
+    "fen": "8/pp6/2p3Pb/6rP/k1P2p2/2KP4/1P3P2/7R b - - 1 38",
+    "setupMove": "b7b5",
+    "solution": [
+      "h1a1"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-tLmPC",
+    "title": "Lichess #tLmPC",
+    "theme": "Mate In 1 • One Move • Middlegame",
+    "rating": 1373,
+    "fen": "3Q4/p4pp1/k2P4/1p3bP1/2B5/4r3/Pq2N3/3KR3 w - - 0 33",
+    "setupMove": "d8c7",
+    "solution": [
+      "b2c2"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-zOKRw",
+    "title": "Lichess #zOKRw",
+    "theme": "One Move • Mate In 1 • Endgame",
+    "rating": 1745,
+    "fen": "6k1/8/5pp1/NPRp2p1/3P2K1/2P2PPP/7r/5b2 w - - 1 43",
+    "setupMove": "h3h4",
+    "solution": [
+      "f1h3"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-HTkeo",
+    "title": "Lichess #HTkeo",
+    "theme": "Mate In 1 • One Move • Middlegame",
+    "rating": 1532,
+    "fen": "r1b1Qk1r/pppn2p1/3P1n1p/6B1/2B1p2P/2P5/P1P3P1/2KR2NR b - - 0 15",
+    "setupMove": "f6e8",
+    "solution": [
+      "g5e7"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-3wx7B",
+    "title": "Lichess #3wx7B",
+    "theme": "One Move • Mate In 1 • Endgame",
+    "rating": 1552,
+    "fen": "7r/1k5q/1p2p3/2pp4/3P4/2P2QP1/2P2PK1/5R2 w - - 3 33",
+    "setupMove": "f1g1",
+    "solution": [
+      "h7h3"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-5VYYC",
+    "title": "Lichess #5VYYC",
+    "theme": "Mate In 1 • One Move • Endgame",
+    "rating": 1441,
+    "fen": "3R4/6kp/2p3p1/p4p2/4rK2/P1P3P1/1P1Q1P1q/8 w - - 4 30",
+    "setupMove": "f4f3",
+    "solution": [
+      "h2h1"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-X0Uzh",
+    "title": "Lichess #X0Uzh",
+    "theme": "One Move • Mate In 1 • Endgame",
+    "rating": 1464,
+    "fen": "1r6/4bpk1/4pqp1/pp6/3p4/7Q/PPP1BP2/1K5R b - - 2 34",
+    "setupMove": "b8g8",
+    "solution": [
+      "h3h6"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-n7P70",
+    "title": "Lichess #n7P70",
+    "theme": "One Move • Mate In 1 • Middlegame",
+    "rating": 1504,
+    "fen": "r2qk2r/ppp1n1pp/4Qn2/b3N3/3pp3/B1P5/P4PPP/RN2R1K1 b kq - 2 14",
+    "setupMove": "d8d5",
+    "solution": [
+      "e6e7"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-RGzRJ",
+    "title": "Lichess #RGzRJ",
+    "theme": "Middlegame • One Move • Mate In 1",
+    "rating": 1393,
+    "fen": "r4rk1/pb4pp/1p2pn2/2bqQp2/5P2/4B3/PPPNB1PP/3R1RK1 w - - 6 15",
+    "setupMove": "d2c4",
+    "solution": [
+      "d5g2"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-UdQdB",
+    "title": "Lichess #UdQdB",
+    "theme": "Mate In 1 • One Move • Endgame",
+    "rating": 1451,
+    "fen": "3B4/p3Qpkp/3p2pb/2pP3q/2P1P3/8/P1B1KP2/8 w - - 8 37",
+    "setupMove": "e2d3",
+    "solution": [
+      "h5f3"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-29VX2",
+    "title": "Lichess #29VX2",
+    "theme": "Endgame • Master • One Move",
+    "rating": 1641,
+    "fen": "8/2P5/p2R3p/6pk/PPR2p2/5K1P/r7/4r3 w - - 13 54",
+    "setupMove": "c7c8q",
+    "solution": [
+      "e1e3"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-EgWRN",
+    "title": "Lichess #EgWRN",
+    "theme": "Middlegame • One Move • Mate In 1",
+    "rating": 1515,
+    "fen": "r2q2k1/p2nb1pp/1p2p1N1/2p3B1/1nN4P/3P2P1/PP2QPb1/R4RK1 b - - 0 18",
+    "setupMove": "g2f1",
+    "solution": [
+      "e2e6"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-6N68T",
+    "title": "Lichess #6N68T",
+    "theme": "Middlegame • One Move • Mate In 1",
+    "rating": 1436,
+    "fen": "r1bk2nr/ppppb1pp/6B1/4q1B1/4N3/5Q2/PPP2PPP/R3K2R b KQ - 1 12",
+    "setupMove": "h7g6",
+    "solution": [
+      "f3f8"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-iREXI",
+    "title": "Lichess #iREXI",
+    "theme": "Middlegame • One Move • Mate In 1",
+    "rating": 1446,
+    "fen": "3rr1k1/6Pp/Q7/1p3p2/4b1q1/P2B3R/2P3P1/6RK w - - 4 34",
+    "setupMove": "a6b5",
+    "solution": [
+      "g4h3"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-QyOq9",
+    "title": "Lichess #QyOq9",
+    "theme": "Middlegame • Discovered Check • One Move",
+    "rating": 1882,
+    "fen": "r6r/pppbb1pk/2npq2p/4p3/3PN1n1/2P1BN2/PPQ2PPP/R4RK1 b - - 0 17",
+    "setupMove": "g4e3",
+    "solution": [
+      "e4f6"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-GNY0W",
+    "title": "Lichess #GNY0W",
+    "theme": "Middlegame • One Move • Mate In 1",
+    "rating": 1244,
+    "fen": "r4rk1/3qb1pp/1p1p1n2/1PpP2p1/2P2RB1/P1Q4P/1B4P1/5RK1 b - - 1 27",
+    "setupMove": "f6g4",
+    "solution": [
+      "c3g7"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-5wE8Q",
+    "title": "Lichess #5wE8Q",
+    "theme": "Middlegame • Queenside Attack • One Move",
+    "rating": 1296,
+    "fen": "2kr2r1/Q1p1qp1p/Ppb2p2/8/8/2P3B1/2P2P1P/1R4K1 b - - 1 22",
+    "setupMove": "e7c5",
+    "solution": [
+      "a7c7"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-WPLar",
+    "title": "Lichess #WPLar",
+    "theme": "Middlegame • Morphys Mate • One Move",
+    "rating": 1373,
+    "fen": "r4rk1/p5pp/8/7q/3bQK2/8/PPPB1PP1/R3R3 w - - 9 28",
+    "setupMove": "f4g3",
+    "solution": [
+      "d4f2"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-hcyYt",
+    "title": "Lichess #hcyYt",
+    "theme": "One Move • Mate In 1 • Endgame",
+    "rating": 1292,
+    "fen": "5r1k/pQ6/1p1p1qpP/2p3N1/8/KP1P4/P1P5/8 b - - 3 35",
+    "setupMove": "f8g8",
+    "solution": [
+      "b7h7"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-7X73z",
+    "title": "Lichess #7X73z",
+    "theme": "Endgame • One Move • Mate In 1",
+    "rating": 1735,
+    "fen": "6k1/pb3pB1/4p3/1p6/7N/5R2/PP4QP/3q3K w - - 3 39",
+    "setupMove": "g2f1",
+    "solution": [
+      "d1f1"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-Fd6ED",
+    "title": "Lichess #Fd6ED",
+    "theme": "Endgame • Master • Discovered Check",
+    "rating": 1494,
+    "fen": "6rk/p6p/1p1Q4/2pP1p1q/1P5b/2P5/P2N1P1K/4R3 w - - 0 44",
+    "setupMove": "d6e5",
+    "solution": [
+      "h4f6"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-3sG3h",
+    "title": "Lichess #3sG3h",
+    "theme": "One Move • Opening • Mate In 1",
+    "rating": 1464,
+    "fen": "r3kbnr/pp3pp1/2n1p1p1/3pq1B1/3N4/2N5/PPP2PPP/R2Q1RK1 w kq - 0 12",
+    "setupMove": "d4c6",
+    "solution": [
+      "e5h2"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-cQtVg",
+    "title": "Lichess #cQtVg",
+    "theme": "One Move • Mate In 1 • Middlegame",
+    "rating": 1367,
+    "fen": "r2qk2r/ppp3pp/2b5/b2nQ3/8/B1P5/P2P1PPP/RN2R1K1 b - - 0 15",
+    "setupMove": "e8f7",
+    "solution": [
+      "e5e6"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-FaZzt",
+    "title": "Lichess #FaZzt",
+    "theme": "Middlegame • One Move • Mate In 1",
+    "rating": 1327,
+    "fen": "4R2k/2p3rq/1b1p3Q/1p1b4/1P6/1P6/1B1P2PP/7K b - - 2 32",
+    "setupMove": "d5g8",
+    "solution": [
+      "b2g7"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-2iMWi",
+    "title": "Lichess #2iMWi",
+    "theme": "Endgame • Mate In 1 • One Move",
+    "rating": 1346,
+    "fen": "8/8/R4k1b/7P/6P1/6K1/8/7r b - - 10 37",
+    "setupMove": "f6g5",
+    "solution": [
+      "a6g6"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-LCOMB",
+    "title": "Lichess #LCOMB",
+    "theme": "Mate In 1 • One Move • Endgame",
+    "rating": 1597,
+    "fen": "6q1/p7/1pp2Q2/2kb4/2p2PB1/1nN1P3/5K2/8 b - - 12 46",
+    "setupMove": "g8g4",
+    "solution": [
+      "f6e7"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-5YN2M",
+    "title": "Lichess #5YN2M",
+    "theme": "Mate In 1 • One Move • Middlegame",
+    "rating": 1266,
+    "fen": "rnQ2bnr/pp3kpp/2pq1p2/8/2PPpN2/BP2P1P1/P6P/RN3RK1 b - - 2 16",
+    "setupMove": "d6d7",
+    "solution": [
+      "c8f8"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-SDmaW",
+    "title": "Lichess #SDmaW",
+    "theme": "Endgame • One Move • Mate In 1",
+    "rating": 1416,
+    "fen": "3k1r2/R6p/1BbPp3/1p6/5Pp1/6P1/5K1P/8 b - - 1 30",
+    "setupMove": "d8e8",
+    "solution": [
+      "a7e7"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-3lnTy",
+    "title": "Lichess #3lnTy",
+    "theme": "One Move • Mate In 1 • Endgame",
+    "rating": 1837,
+    "fen": "8/4qp2/4p1p1/N2p4/1n1P4/1Q1k3P/5PP1/6K1 b - - 11 46",
+    "setupMove": "d3d4",
+    "solution": [
+      "b3e3"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-BZEtI",
+    "title": "Lichess #BZEtI",
+    "theme": "Advanced Pawn • Middlegame • One Move",
+    "rating": 1249,
+    "fen": "4rr1k/pp2NpQp/5P2/7n/7q/8/P1P4P/3R2RK b - - 2 26",
+    "setupMove": "h5g7",
+    "solution": [
+      "f6g7"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-bKURw",
+    "title": "Lichess #bKURw",
+    "theme": "Middlegame • One Move • Mate In 1",
+    "rating": 1751,
+    "fen": "r6r/pp5p/8/2p2k1Q/2q1nB2/4R2P/PPN5/7K b - - 2 35",
+    "setupMove": "f5f4",
+    "solution": [
+      "e3f3"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-uUGhx",
+    "title": "Lichess #uUGhx",
+    "theme": "Mate In 1 • One Move • Endgame",
+    "rating": 1549,
+    "fen": "3R4/pR2rkbp/2Q1ppp1/5nq1/8/8/P4PPP/6K1 b - - 9 29",
+    "setupMove": "e7b7",
+    "solution": [
+      "c6e8"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-nHXSx",
+    "title": "Lichess #nHXSx",
+    "theme": "One Move • Master • Middlegame",
+    "rating": 1350,
+    "fen": "r4r1k/p3p1bp/2ppP1pQ/2qN1pN1/5P2/1PB4P/P1PP2P1/R4b1K b - - 0 19",
+    "setupMove": "c5c3",
+    "solution": [
+      "h6h7"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-0svVj",
+    "title": "Lichess #0svVj",
+    "theme": "One Move • Mate In 1 • Endgame",
+    "rating": 1267,
+    "fen": "8/8/8/p4B1P/4Q1K1/5P2/1p3kq1/8 w - - 0 92",
+    "setupMove": "g4f4",
+    "solution": [
+      "g2g3"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-aveE9",
+    "title": "Lichess #aveE9",
+    "theme": "One Move • Mate In 1 • Endgame",
+    "rating": 1473,
+    "fen": "8/3Q2pk/2PK2bp/8/2NqP1P1/8/8/8 w - - 6 54",
+    "setupMove": "d6e7",
+    "solution": [
+      "d4f6"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-a1fUi",
+    "title": "Lichess #a1fUi",
+    "theme": "Middlegame • Epaulette Mate • One Move",
+    "rating": 1584,
+    "fen": "1k2r2r/1pp3p1/p7/Qn2Pp1p/3q1P2/N4K2/R4PB1/1R6 w - - 0 28",
+    "setupMove": "a3b5",
+    "solution": [
+      "d4d3"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-PQ5q1",
+    "title": "Lichess #PQ5q1",
+    "theme": "Middlegame • One Move • Mate In 1",
+    "rating": 1654,
+    "fen": "r7/1p2r3/3p1pb1/1NnP4/p1PkP3/P5K1/2B5/1R2R3 b - - 3 52",
+    "setupMove": "d4c4",
+    "solution": [
+      "b1b4"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-SQP0Y",
+    "title": "Lichess #SQP0Y",
+    "theme": "Mate In 1 • One Move • Middlegame",
+    "rating": 1503,
+    "fen": "1rqb2k1/pb5p/6pP/N1p1Qp2/4p3/2P1P3/PP3PP1/1R4K1 b - - 3 28",
+    "setupMove": "c8c7",
+    "solution": [
+      "e5e8"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-ZW5mH",
+    "title": "Lichess #ZW5mH",
+    "theme": "Middlegame • One Move • Mate In 1",
+    "rating": 1263,
+    "fen": "3r1rk1/pb3ppp/2qbp3/1Bp5/5P2/1PN1P1nP/PB2Q1P1/3R1RK1 w - - 3 18",
+    "setupMove": "e2g4",
+    "solution": [
+      "c6g2"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-EBN36",
+    "title": "Lichess #EBN36",
+    "theme": "One Move • Opening • Mate In 1",
+    "rating": 1413,
+    "fen": "r1bqkb1r/pp2pppp/5n2/2pnN3/2B2P2/2N5/PPPP2PP/R1BQK2R b KQkq - 1 7",
+    "setupMove": "d5c3",
+    "solution": [
+      "c4f7"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-bjStG",
+    "title": "Lichess #bjStG",
+    "theme": "Middlegame • One Move • Mate In 1",
+    "rating": 1437,
+    "fen": "1Q4k1/p4pp1/1p2p1p1/6R1/3r3P/8/1q3PP1/1Br2RK1 b - - 4 30",
+    "setupMove": "g8h7",
+    "solution": [
+      "g5h5"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-y9YdO",
+    "title": "Lichess #y9YdO",
+    "theme": "Short • Endgame • Mate In 2",
+    "rating": 1467,
+    "fen": "1R6/6B1/7p/2rk4/p7/b6P/1pK2PP1/8 w - - 14 49",
+    "setupMove": "c2b1",
+    "solution": [
+      "c5c1",
+      "c1a1"
+    ],
+    "opponentReplies": [
+      "b1a2"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-NLZNk",
+    "title": "Lichess #NLZNk",
+    "theme": "Short • Endgame • Mate In 2",
+    "rating": 1451,
+    "fen": "5rk1/ppQR2p1/4qP1p/7K/2P5/1P3R1r/6P1/8 w - - 0 35",
+    "setupMove": "f3h3",
+    "solution": [
+      "e6f5",
+      "f5g5"
+    ],
+    "opponentReplies": [
+      "h5h4"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-Vt1ff",
+    "title": "Lichess #Vt1ff",
+    "theme": "Short • Queen Rook Endgame • Endgame",
+    "rating": 1483,
+    "fen": "8/3k2P1/3p1K1q/8/3R1R2/3P4/8/8 w - - 1 76",
+    "setupMove": "f6f7",
+    "solution": [
+      "h6e6",
+      "e6e8"
+    ],
+    "opponentReplies": [
+      "f7f8"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-AUixj",
+    "title": "Lichess #AUixj",
+    "theme": "Short • Fork • Endgame",
+    "rating": 1411,
+    "fen": "r4rk1/1p3p1p/6p1/1p1NP3/q7/3RK2Q/P5P1/8 b - - 2 31",
+    "setupMove": "a8e8",
+    "solution": [
+      "d5f6",
+      "h3h7"
+    ],
+    "opponentReplies": [
+      "g8g7"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-kKJru",
+    "title": "Lichess #kKJru",
+    "theme": "Short • Endgame • Mate In 2",
+    "rating": 1489,
+    "fen": "6k1/p7/4n1p1/7p/5r2/2P3K1/PB3PPP/3R3R w - - 2 31",
+    "setupMove": "h1e1",
+    "solution": [
+      "h5h4",
+      "e6g5"
+    ],
+    "opponentReplies": [
+      "g3h3"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-ZVwwh",
+    "title": "Lichess #ZVwwh",
+    "theme": "Short • Endgame • Mate In 2",
+    "rating": 1427,
+    "fen": "7k/1b6/p7/1p3B2/1P1pPnp1/P2P2q1/3Q2P1/5K2 b - - 0 31",
+    "setupMove": "f4d3",
+    "solution": [
+      "d2h6",
+      "f5e6"
+    ],
+    "opponentReplies": [
+      "h8g8"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-UlbNo",
+    "title": "Lichess #UlbNo",
+    "theme": "Mate In 2 • Middlegame • Short",
+    "rating": 1451,
+    "fen": "6k1/bppb1pp1/3p3p/p1r5/P2NP1rN/1Q5K/1P3PP1/4RR2 w - - 1 29",
+    "setupMove": "h4f3",
+    "solution": [
+      "c5h5",
+      "h5h4"
+    ],
+    "opponentReplies": [
+      "f3h4"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-h3mJt",
+    "title": "Lichess #h3mJt",
+    "theme": "Short • Rook Endgame • Endgame",
+    "rating": 1493,
+    "fen": "8/8/3p1k2/3Pp1pK/1R2P1P1/r6P/8/8 w - - 1 39",
+    "setupMove": "h3h4",
+    "solution": [
+      "a3h3",
+      "h3h4"
+    ],
+    "opponentReplies": [
+      "h5h6"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-nisuU",
+    "title": "Lichess #nisuU",
+    "theme": "Mate In 2 • Middlegame • Short",
+    "rating": 1502,
+    "fen": "r1b2rk1/pp3ppp/3Qp3/4P1B1/2pR4/8/Pq3PPP/5RK1 b - - 0 17",
+    "setupMove": "b7b6",
+    "solution": [
+      "d6f8",
+      "d4d8"
+    ],
+    "opponentReplies": [
+      "g8f8"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-QwSac",
+    "title": "Lichess #QwSac",
+    "theme": "Mate In 2 • Middlegame • Short",
+    "rating": 1467,
+    "fen": "1r4k1/r1q1nR2/2np1Qpp/8/2PpP2N/1b1P2NP/6PK/q7 b - - 1 33",
+    "setupMove": "e7f5",
+    "solution": [
+      "f6g6",
+      "g6g7"
+    ],
+    "opponentReplies": [
+      "f5g7"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-s2XII",
+    "title": "Lichess #s2XII",
+    "theme": "Mate In 2 • Middlegame • Short",
+    "rating": 1388,
+    "fen": "8/1Q3ppk/8/1pnrp3/1RqB4/2P5/r4PPP/5RK1 w - - 2 35",
+    "setupMove": "d4c5",
+    "solution": [
+      "c4f1",
+      "d5d1"
+    ],
+    "opponentReplies": [
+      "g1f1"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-yyU2u",
+    "title": "Lichess #yyU2u",
+    "theme": "Short • Endgame • Mate In 2",
+    "rating": 1442,
+    "fen": "8/pp5Q/1kp5/6p1/1P3b2/P5pP/3r2B1/5q1K w - - 0 37",
+    "setupMove": "g2f1",
+    "solution": [
+      "d2h2",
+      "f4e3"
+    ],
+    "opponentReplies": [
+      "h1g1"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-49kPb",
+    "title": "Lichess #49kPb",
+    "theme": "Short • Rook Endgame • Endgame",
+    "rating": 1374,
+    "fen": "8/8/1R6/R5k1/p5P1/r1r5/6PK/8 b - - 3 46",
+    "setupMove": "g5g4",
+    "solution": [
+      "b6b4",
+      "b4c4"
+    ],
+    "opponentReplies": [
+      "c3c4"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-kt7rw",
+    "title": "Lichess #kt7rw",
+    "theme": "Short • Endgame • Mate In 2",
+    "rating": 1460,
+    "fen": "2r3k1/q4pp1/2RQN2p/1p2P3/3P4/p7/5PPP/6K1 b - - 0 32",
+    "setupMove": "c8c6",
+    "solution": [
+      "d6f8",
+      "f8g7"
+    ],
+    "opponentReplies": [
+      "g8h7"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-ZTgjR",
+    "title": "Lichess #ZTgjR",
+    "theme": "Mate In 2 • Advanced Pawn • Middlegame",
+    "rating": 1454,
+    "fen": "2r3k1/1pq1b2p/p2r1Pp1/4Q1P1/8/5p1P/PPP2RBK/5R2 b - - 1 25",
+    "setupMove": "f3g2",
+    "solution": [
+      "f6f7",
+      "e5h8"
+    ],
+    "opponentReplies": [
+      "g8f8"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-0Uv02",
+    "title": "Lichess #0Uv02",
+    "theme": "Mate In 2 • Middlegame • Short",
+    "rating": 1487,
+    "fen": "r3k3/1p3pp1/2n1p1p1/p2p4/P2Pn1P1/1B1Qq1b1/1PP1N1R1/R3K3 w Qq - 6 21",
+    "setupMove": "g2g3",
+    "solution": [
+      "e3f2",
+      "f2f1"
+    ],
+    "opponentReplies": [
+      "e1d1"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-RBaRX",
+    "title": "Lichess #RBaRX",
+    "theme": "Short • Attraction • Sacrifice",
+    "rating": 1396,
+    "fen": "2k1b3/4P1Qp/p4p2/2rp4/8/qPp5/P1P4P/KR2R3 w - - 1 34",
+    "setupMove": "g7f6",
+    "solution": [
+      "a3a2",
+      "c5a5"
+    ],
+    "opponentReplies": [
+      "a1a2"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-fJpDJ",
+    "title": "Lichess #fJpDJ",
+    "theme": "Mate In 2 • Middlegame • Short",
+    "rating": 1456,
+    "fen": "2k5/1b1p1B2/p4p2/1pp2P2/3p3Q/P2Pq1r1/1PP3P1/R4R1K w - - 0 24",
+    "setupMove": "f1g1",
+    "solution": [
+      "g3h3",
+      "e3h3"
+    ],
+    "opponentReplies": [
+      "h4h3"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-hJTiq",
+    "title": "Lichess #hJTiq",
+    "theme": "Short • Endgame • Mate In 2",
+    "rating": 1390,
+    "fen": "1k6/1pp3r1/p7/8/4p3/4PN2/P1Rb2r1/1R3K2 w - - 0 31",
+    "setupMove": "f3d2",
+    "solution": [
+      "g2g1",
+      "g7g2"
+    ],
+    "opponentReplies": [
+      "f1f2"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-xHOxW",
+    "title": "Lichess #xHOxW",
+    "theme": "Mate In 2 • Middlegame • Short",
+    "rating": 1528,
+    "fen": "r4k2/2pRnp1p/q3bQp1/4N3/2P5/8/Pr3PPP/4R1K1 b - - 3 23",
+    "setupMove": "e7g8",
+    "solution": [
+      "d7f7",
+      "f6f7"
+    ],
+    "opponentReplies": [
+      "e6f7"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-ybEte",
+    "title": "Lichess #ybEte",
+    "theme": "Short • Epaulette Mate • Endgame",
+    "rating": 1415,
+    "fen": "4N3/r7/2k1p3/p2p1p1p/3P1n2/R7/3r3P/2R4K b - - 7 43",
+    "setupMove": "c6b6",
+    "solution": [
+      "a3b3",
+      "c1c6"
+    ],
+    "opponentReplies": [
+      "b6a6"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-TfBIu",
+    "title": "Lichess #TfBIu",
+    "theme": "Deflection • Short • Endgame",
+    "rating": 1422,
+    "fen": "5rk1/1p6/2p2Bp1/2PP4/1P6/3RP2p/r7/5RK1 w - - 1 38",
+    "setupMove": "f6e5",
+    "solution": [
+      "a2g2",
+      "f8f1"
+    ],
+    "opponentReplies": [
+      "g1h1"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-DZjYT",
+    "title": "Lichess #DZjYT",
+    "theme": "Mate In 2 • Middlegame • Short",
+    "rating": 1431,
+    "fen": "2r3k1/1p3p1p/4b1p1/1N6/P1q2PP1/4Q2P/1KBR4/8 w - - 1 34",
+    "setupMove": "f4f5",
+    "solution": [
+      "c4a2",
+      "a2a1"
+    ],
+    "opponentReplies": [
+      "b2c1"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-JE8CM",
+    "title": "Lichess #JE8CM",
+    "theme": "Mate In 2 • Middlegame • Short",
+    "rating": 1493,
+    "fen": "6r1/ppp2k2/1b6/4Pn2/3n1P2/2N5/PP1B2K1/R6R w - - 2 29",
+    "setupMove": "g2h3",
+    "solution": [
+      "g8g3",
+      "d4f3"
+    ],
+    "opponentReplies": [
+      "h3h2"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-xueIU",
+    "title": "Lichess #xueIU",
+    "theme": "Mate In 2 • Middlegame • Short",
+    "rating": 1388,
+    "fen": "7k/pp5p/2pp3r/4bP2/2P1Bp1q/1P1Q2rP/P4RP1/5R1K w - - 3 29",
+    "setupMove": "f2f3",
+    "solution": [
+      "h4h3",
+      "h6h3"
+    ],
+    "opponentReplies": [
+      "g2h3"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-T0sUk",
+    "title": "Lichess #T0sUk",
+    "theme": "Mate In 2 • Middlegame • Short",
+    "rating": 1506,
+    "fen": "6r1/p6k/1pn2Q1B/2pb4/3n4/8/5PPP/4R2K w - - 7 32",
+    "setupMove": "h6f4",
+    "solution": [
+      "d5g2",
+      "d4f3"
+    ],
+    "opponentReplies": [
+      "h1g1"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-XtFGb",
+    "title": "Lichess #XtFGb",
+    "theme": "Short • Corner Mate • Endgame",
+    "rating": 1351,
+    "fen": "4R3/5p2/3b2kp/8/2r1NPK1/7P/8/8 b - - 0 41",
+    "setupMove": "d6c7",
+    "solution": [
+      "e8g8",
+      "e4f6"
+    ],
+    "opponentReplies": [
+      "g6h7"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-IUhHS",
+    "title": "Lichess #IUhHS",
+    "theme": "Mate In 2 • Short • Opening",
+    "rating": 1500,
+    "fen": "rnb2k1N/pppp3p/5q2/7Q/8/2P3P1/PP4KP/RN2nB1R w - - 3 15",
+    "setupMove": "g2g1",
+    "solution": [
+      "f6b6",
+      "b6c5"
+    ],
+    "opponentReplies": [
+      "h5c5"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-DCydz",
+    "title": "Lichess #DCydz",
+    "theme": "Mate In 2 • Middlegame • Short",
+    "rating": 1505,
+    "fen": "R3r2k/1p3npp/1Pp1qnp1/8/1QP1p1B1/4P2P/1B3PP1/6K1 b - - 6 25",
+    "setupMove": "f6g4",
+    "solution": [
+      "b4f8",
+      "a8f8"
+    ],
+    "opponentReplies": [
+      "e8f8"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-FdjK0",
+    "title": "Lichess #FdjK0",
+    "theme": "Advanced Pawn • Master • Short",
+    "rating": 1404,
+    "fen": "2B1k3/7R/P4P2/6p1/5b2/4p3/r7/3K4 w - - 0 53",
+    "setupMove": "c8e6",
+    "solution": [
+      "e3e2",
+      "f4g3"
+    ],
+    "opponentReplies": [
+      "d1e1"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-AONp1",
+    "title": "Lichess #AONp1",
+    "theme": "Short • Kingside Attack • Hanging Piece",
+    "rating": 1413,
+    "fen": "6Q1/ppkr4/2p2pp1/8/1B1qp3/1P6/P1PP1nPP/R4R1K w - - 3 24",
+    "setupMove": "f1f2",
+    "solution": [
+      "d4a1",
+      "a1f1"
+    ],
+    "opponentReplies": [
+      "f2f1"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-OjExk",
+    "title": "Lichess #OjExk",
+    "theme": "Deflection • Mate In 2 • Middlegame",
+    "rating": 1434,
+    "fen": "R7/5rkp/3BQp2/4p3/4q1nN/8/5PPK/8 w - - 0 35",
+    "setupMove": "h2g3",
+    "solution": [
+      "e4f4",
+      "g4f2"
+    ],
+    "opponentReplies": [
+      "g3h3"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-T5LWc",
+    "title": "Lichess #T5LWc",
+    "theme": "Mate In 2 • Middlegame • Short",
+    "rating": 1453,
+    "fen": "r4r1k/p3npR1/nbp4P/1p2p3/2b1P3/P1N2q1P/1PPB1P2/2KR2Q1 b - - 2 21",
+    "setupMove": "b6f2",
+    "solution": [
+      "g7h7",
+      "g1g7"
+    ],
+    "opponentReplies": [
+      "h8h7"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-hIzuX",
+    "title": "Lichess #hIzuX",
+    "theme": "Mate In 2 • Middlegame • Short",
+    "rating": 1424,
+    "fen": "r6k/ppp2R2/2n2Bp1/3pp3/P5q1/1BPP2P1/1P5R/6K1 b - - 1 30",
+    "setupMove": "h8g8",
+    "solution": [
+      "f7g7",
+      "h2h8"
+    ],
+    "opponentReplies": [
+      "g8f8"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-GCiFz",
+    "title": "Lichess #GCiFz",
+    "theme": "Deflection • Mate In 2 • Short",
+    "rating": 1429,
+    "fen": "r4r1k/5p1p/p2Np2q/1p2Pbp1/5Q2/1P4R1/1PP1N2P/1K4R1 b - - 0 28",
+    "setupMove": "g5f4",
+    "solution": [
+      "g3g8",
+      "d6f7"
+    ],
+    "opponentReplies": [
+      "f8g8"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-VPdPC",
+    "title": "Lichess #VPdPC",
+    "theme": "Short • Endgame • Mate In 2",
+    "rating": 1453,
+    "fen": "6k1/5r2/7p/2R1Qbp1/2P2pq1/1P2P3/P4P2/2R3K1 w - - 1 34",
+    "setupMove": "g1f1",
+    "solution": [
+      "f5d3",
+      "g4e2"
+    ],
+    "opponentReplies": [
+      "f1e1"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-xlqDq",
+    "title": "Lichess #xlqDq",
+    "theme": "Short • Back Rank Mate • Endgame",
+    "rating": 1364,
+    "fen": "6k1/p1Q2ppp/5q2/8/8/6Pb/Pr3PBP/5RK1 b - - 5 25",
+    "setupMove": "h3g2",
+    "solution": [
+      "c7c8",
+      "c8d8"
+    ],
+    "opponentReplies": [
+      "f6d8"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-0wLkv",
+    "title": "Lichess #0wLkv",
+    "theme": "Mate In 2 • Middlegame • Short",
+    "rating": 1435,
+    "fen": "5r1k/2pN1p1p/3p4/1pb2Q2/4Pn1q/1B5P/1P3PP1/R5K1 w - - 7 23",
+    "setupMove": "d7f8",
+    "solution": [
+      "h4f2",
+      "f2g2"
+    ],
+    "opponentReplies": [
+      "g1h2"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-yWzq9",
+    "title": "Lichess #yWzq9",
+    "theme": "Mate In 2 • Short • X Ray Attack",
+    "rating": 1438,
+    "fen": "4rr2/p5k1/2p1b3/1p5p/4R1nP/1Q4B1/PPPq1PP1/4R1K1 w - - 0 33",
+    "setupMove": "e4e6",
+    "solution": [
+      "d2e1",
+      "e8e1"
+    ],
+    "opponentReplies": [
+      "e6e1"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-gQCoJ",
+    "title": "Lichess #gQCoJ",
+    "theme": "Short • Back Rank Mate • Endgame",
+    "rating": 1373,
+    "fen": "6k1/3q1ppp/4p3/3p4/3P1Q2/2r1R1PP/5PK1/8 b - - 1 30",
+    "setupMove": "c3e3",
+    "solution": [
+      "f4b8",
+      "b8c8"
+    ],
+    "opponentReplies": [
+      "d7c8"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-R0ZSW",
+    "title": "Lichess #R0ZSW",
+    "theme": "Short • Endgame • Mate In 2",
+    "rating": 1390,
+    "fen": "8/pp3r1k/1n4p1/4Q3/8/P3R3/3r1PPK/2q5 b - - 8 34",
+    "setupMove": "c1c7",
+    "solution": [
+      "e3h3",
+      "h3h8"
+    ],
+    "opponentReplies": [
+      "h7g8"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-ANRLY",
+    "title": "Lichess #ANRLY",
+    "theme": "Mate In 2 • Middlegame • Short",
+    "rating": 1495,
+    "fen": "1r3k2/p1p2pp1/2Bp4/6q1/2PPQnN1/P1Pr4/7P/4R2K b - - 4 35",
+    "setupMove": "g5g4",
+    "solution": [
+      "e4e8",
+      "e1e8"
+    ],
+    "opponentReplies": [
+      "b8e8"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-krUW3",
+    "title": "Lichess #krUW3",
+    "theme": "Mate In 2 • Middlegame • Short",
+    "rating": 1466,
+    "fen": "2r1qr1k/4b1p1/p3pn1p/1p1pB3/7N/1PN1Q2P/1PP2PP1/3R2K1 b - - 0 22",
+    "setupMove": "f6e4",
+    "solution": [
+      "e3h6",
+      "h6g7"
+    ],
+    "opponentReplies": [
+      "h8g8"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-OzKnL",
+    "title": "Lichess #OzKnL",
+    "theme": "Master • Short • Fork",
+    "rating": 1402,
+    "fen": "8/2R2pk1/2b3p1/2P4p/r4K1P/4N1P1/8/8 w - - 3 41",
+    "setupMove": "f4e5",
+    "solution": [
+      "a4e4",
+      "e4e6"
+    ],
+    "opponentReplies": [
+      "e5d6"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-2sOmE",
+    "title": "Lichess #2sOmE",
+    "theme": "Master • Short • Endgame",
+    "rating": 1476,
+    "fen": "r7/3R2p1/r4p2/1p4kp/2bN4/P1P3P1/1K1R3P/8 b - - 17 37",
+    "setupMove": "a6a3",
+    "solution": [
+      "d7g7",
+      "d4f5"
+    ],
+    "opponentReplies": [
+      "g5h6"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-0XnjR",
+    "title": "Lichess #0XnjR",
+    "theme": "Short • Fork • Endgame",
+    "rating": 1403,
+    "fen": "1b4k1/pb4p1/1p2Q2p/2p3P1/2P4P/3p1N2/Pq2BK2/8 b - - 1 40",
+    "setupMove": "g8h8",
+    "solution": [
+      "e6e8",
+      "g5g6"
+    ],
+    "opponentReplies": [
+      "h8h7"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-0aDG8",
+    "title": "Lichess #0aDG8",
+    "theme": "Short • Fork • Endgame",
+    "rating": 1451,
+    "fen": "8/2r2nkp/6p1/3p2P1/2rN3P/2P2RR1/8/7K b - - 2 42",
+    "setupMove": "f7e5",
+    "solution": [
+      "d4e6",
+      "f3f8"
+    ],
+    "opponentReplies": [
+      "g7h8"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-TUrzW",
+    "title": "Lichess #TUrzW",
+    "theme": "Mate In 2 • Short • Opera Mate",
+    "rating": 1485,
+    "fen": "2kr1b1r/ppp2ppp/5n2/3qn3/6b1/2P1BN2/PP2BPPP/RN1QK2R w KQ - 0 9",
+    "setupMove": "f3e5",
+    "solution": [
+      "d5d1",
+      "d8d1"
+    ],
+    "opponentReplies": [
+      "e2d1"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-qthmA",
+    "title": "Lichess #qthmA",
+    "theme": "Advanced Pawn • Short • Promotion",
+    "rating": 1402,
+    "fen": "8/1P2k3/2PRp3/3pPp2/5K2/2r5/p7/8 b - - 0 64",
+    "setupMove": "a2a1q",
+    "solution": [
+      "d6d7",
+      "b7b8q"
+    ],
+    "opponentReplies": [
+      "e7e8"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-tzK1N",
+    "title": "Lichess #tzK1N",
+    "theme": "Short • Kingside Attack • Endgame",
+    "rating": 1349,
+    "fen": "r5k1/pp2QN1p/2pp1np1/8/1qPP1B2/1P6/P4PPP/6K1 b - - 0 26",
+    "setupMove": "a8e8",
+    "solution": [
+      "f7h6",
+      "e7f6"
+    ],
+    "opponentReplies": [
+      "g8h8"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-MNCxr",
+    "title": "Lichess #MNCxr",
+    "theme": "Middlegame • Discovered Check • Attraction",
+    "rating": 1619,
+    "fen": "2kN3r/ppp3p1/2np4/4p2n/2B1P1pq/P1P1B3/1PP2PP1/R2Q1RK1 w - - 1 16",
+    "setupMove": "e3g5",
+    "solution": [
+      "h4h1",
+      "h5g3",
+      "h8h1"
+    ],
+    "opponentReplies": [
+      "g1h1",
+      "h1g1"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-9e3OF",
+    "title": "Lichess #9e3OF",
+    "theme": "Middlegame • Advantage • Attraction",
+    "rating": 1584,
+    "fen": "1r4k1/q4ppp/3b2b1/1rpB1p2/p7/2PP2P1/P2NQ2P/1R3R1K b - - 1 30",
+    "setupMove": "a7c7",
+    "solution": [
+      "b1b5",
+      "e2e8",
+      "e8b5"
+    ],
+    "opponentReplies": [
+      "b8b5",
+      "d6f8"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-6fjLZ",
+    "title": "Lichess #6fjLZ",
+    "theme": "Short • Pillsburys Mate • Endgame",
+    "rating": 1317,
+    "fen": "5r2/p3R2R/1p3k2/2pB1p2/2P3pP/6P1/P2r1b2/5K2 b - - 11 36",
+    "setupMove": "f5f4",
+    "solution": [
+      "e7e6",
+      "h7h5"
+    ],
+    "opponentReplies": [
+      "f6f5"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-ZZStl",
+    "title": "Lichess #ZZStl",
+    "theme": "Endgame • Short • Crushing",
+    "rating": 1275,
+    "fen": "3r2k1/7p/5pp1/R2Pn3/3K4/2P2B2/6PP/8 w - - 1 38",
+    "setupMove": "c3c4",
+    "solution": [
+      "e5c6",
+      "c6a5"
+    ],
+    "opponentReplies": [
+      "d4c5"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-d0xFa",
+    "title": "Lichess #d0xFa",
+    "theme": "Endgame • Master • Advantage",
+    "rating": 1583,
+    "fen": "8/pp4pk/8/6q1/7p/2P1rQ1P/PP3RPK/8 w - - 11 35",
+    "setupMove": "f3f4",
+    "solution": [
+      "g5g3",
+      "e3e1",
+      "g3f4"
+    ],
+    "opponentReplies": [
+      "h2h1",
+      "f2f1"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-aXTX1",
+    "title": "Lichess #aXTX1",
+    "theme": "Short • Endgame • Mate In 2",
+    "rating": 1628,
+    "fen": "8/6r1/8/1N2R3/5p2/8/5kPK/8 w - - 4 57",
+    "setupMove": "e5e6",
+    "solution": [
+      "g7h7",
+      "h7h6"
+    ],
+    "opponentReplies": [
+      "e6h6"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-y9Cy0",
+    "title": "Lichess #y9Cy0",
+    "theme": "Deflection • Endgame • Advanced Pawn",
+    "rating": 1313,
+    "fen": "6k1/R7/1r3K1p/5P2/6P1/8/p7/8 w - - 13 50",
+    "setupMove": "f6e7",
+    "solution": [
+      "b6b7",
+      "a2a1q"
+    ],
+    "opponentReplies": [
+      "a7b7"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-jscVD",
+    "title": "Lichess #jscVD",
+    "theme": "Exposed King • Deflection • Endgame",
+    "rating": 1559,
+    "fen": "r7/p4p2/2R2n1k/1pP1q3/1P2p2p/1P2Pp1P/5P2/1B4QK b - - 1 30",
+    "setupMove": "h6h7",
+    "solution": [
+      "c6f6",
+      "b1e4",
+      "e4a8"
+    ],
+    "opponentReplies": [
+      "e5f6",
+      "h7h6"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-MgX0D",
+    "title": "Lichess #MgX0D",
+    "theme": "Pawn Endgame • Crushing • Long",
+    "rating": 1591,
+    "fen": "8/8/6p1/2kp4/2p2PPP/8/4K3/8 b - - 0 49",
+    "setupMove": "c5d4",
+    "solution": [
+      "h4h5",
+      "g4h5",
+      "h5h6"
+    ],
+    "opponentReplies": [
+      "g6h5",
+      "d4c3"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-uYxwW",
+    "title": "Lichess #uYxwW",
+    "theme": "Very Long • Endgame • Advanced Pawn",
+    "rating": 1551,
+    "fen": "8/KB6/P2k4/2r5/7p/7P/6P1/8 b - - 10 80",
+    "setupMove": "c5c7",
+    "solution": [
+      "a7b8",
+      "a6a7",
+      "b7c8",
+      "a7a8q"
+    ],
+    "opponentReplies": [
+      "c7g7",
+      "g7g8",
+      "g8g2"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-Nnj4Y",
+    "title": "Lichess #Nnj4Y",
+    "theme": "Endgame • Zugzwang • Crushing",
+    "rating": 1555,
+    "fen": "8/8/8/p2k3p/3p1P2/P2K4/7P/8 w - - 0 39",
+    "setupMove": "h2h4",
+    "solution": [
+      "a5a4",
+      "d5e5",
+      "e5f6"
+    ],
+    "opponentReplies": [
+      "f4f5",
+      "f5f6"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-eDlPg",
+    "title": "Lichess #eDlPg",
+    "theme": "Mate In 2 • Middlegame • Short",
+    "rating": 1572,
+    "fen": "r1bq1bkr/pp4pp/2np4/4pN2/4P3/2N1P3/PPP3PP/R2Q1RK1 b - - 1 11",
+    "setupMove": "c8f5",
+    "solution": [
+      "d1d5",
+      "d5e6"
+    ],
+    "opponentReplies": [
+      "f5e6"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-Lxss3",
+    "title": "Lichess #Lxss3",
+    "theme": "Endgame • Advanced Pawn • Short",
+    "rating": 1619,
+    "fen": "8/8/4kP2/4B1p1/2p2p2/2P2K1p/8/8 w - - 2 55",
+    "setupMove": "e5d4",
+    "solution": [
+      "g5g4",
+      "h3h2"
+    ],
+    "opponentReplies": [
+      "f3g4"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-MgATO",
+    "title": "Lichess #MgATO",
+    "theme": "Endgame • Short • Crushing",
+    "rating": 1585,
+    "fen": "5r2/1P1K2p1/8/k1P1b3/7p/8/6PP/1R6 b - - 2 42",
+    "setupMove": "f8f7",
+    "solution": [
+      "d7e6",
+      "b1b7"
+    ],
+    "opponentReplies": [
+      "f7b7"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-tLIxg",
+    "title": "Lichess #tLIxg",
+    "theme": "Master • Short • Endgame",
+    "rating": 1555,
+    "fen": "2Q5/p7/1pk1r3/5p2/8/1P2P1P1/P1P1RK1P/3r3q b - - 8 44",
+    "setupMove": "c6b5",
+    "solution": [
+      "c8c4",
+      "c4a4"
+    ],
+    "opponentReplies": [
+      "b5a5"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-NFwzR",
+    "title": "Lichess #NFwzR",
+    "theme": "One Move • Mate In 1 • Pillsburys Mate",
+    "rating": 1318,
+    "fen": "6k1/1Qp1n1pp/p2pP3/8/NPP5/4b1pq/PB3rB1/7K w - - 0 28",
+    "setupMove": "g2h3",
+    "solution": [
+      "f2h2"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-Y0OkC",
+    "title": "Lichess #Y0OkC",
+    "theme": "Short • Crushing • Defensive Move",
+    "rating": 1324,
+    "fen": "5r2/2r1k3/Q2p2p1/1n2p1Pp/4P2P/2P3q1/1P6/1K1R1R2 b - - 0 32",
+    "setupMove": "g3d3",
+    "solution": [
+      "d1d3",
+      "b1c2"
+    ],
+    "opponentReplies": [
+      "f8f1"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-Qltiq",
+    "title": "Lichess #Qltiq",
+    "theme": "Deflection • Middlegame • Advantage",
+    "rating": 1573,
+    "fen": "3rr1k1/1p3ppp/p7/3pb3/8/2PQN2q/PP3P1N/R2R2K1 w - - 2 20",
+    "setupMove": "e3g4",
+    "solution": [
+      "e5h2",
+      "e8e1",
+      "h3d3"
+    ],
+    "opponentReplies": [
+      "g4h2",
+      "d1e1"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-GIOPx",
+    "title": "Lichess #GIOPx",
+    "theme": "Middlegame • Crushing • Fork",
+    "rating": 1605,
+    "fen": "2r2r1k/1p1b1pp1/p3p3/3pPnN1/3q4/2N2Q2/PP3PPP/R4RK1 b - - 1 19",
+    "setupMove": "d4e5",
+    "solution": [
+      "f3h5",
+      "g5f7",
+      "h5e5"
+    ],
+    "opponentReplies": [
+      "f5h6",
+      "f8f7"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-45iqE",
+    "title": "Lichess #45iqE",
+    "theme": "One Move • Mate In 1 • Endgame",
+    "rating": 1565,
+    "fen": "8/p2Q2pp/4p1k1/2P2p2/2q2P2/4PKP1/7P/8 w - - 1 33",
+    "setupMove": "c5c6",
+    "solution": [
+      "c4f1"
+    ],
+    "opponentReplies": [],
+    "isMate": true
+  },
+  {
+    "id": "lc-YKUgi",
+    "title": "Lichess #YKUgi",
+    "theme": "Short • Advantage • Intermezzo",
+    "rating": 1604,
+    "fen": "2kr1b1r/ppp1qppp/5n2/5b2/3nB3/2NQ1P2/PPP1N1PP/R1B1K2R b KQ - 6 11",
+    "setupMove": "d4e2",
+    "solution": [
+      "e4f5",
+      "d3e2"
+    ],
+    "opponentReplies": [
+      "c8b8"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-2AsH3",
+    "title": "Lichess #2AsH3",
+    "theme": "Very Long • Endgame • Crushing",
+    "rating": 1557,
+    "fen": "2k4r/1p6/5p2/pP1p4/P1p2R2/2P4q/3N1P2/3QR1K1 w - - 1 33",
+    "setupMove": "d1f3",
+    "solution": [
+      "h8g8",
+      "g8g3",
+      "h3g3",
+      "g3f4"
+    ],
+    "opponentReplies": [
+      "f3g3",
+      "f2g3",
+      "g1f1"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-1iSkm",
+    "title": "Lichess #1iSkm",
+    "theme": "Endgame • Master • Short",
+    "rating": 1547,
+    "fen": "4bk2/8/4p1p1/4b1P1/PN2p3/1P1p4/3R1P2/6K1 w - - 0 45",
+    "setupMove": "g1f1",
+    "solution": [
+      "e5c3",
+      "e4d3"
+    ],
+    "opponentReplies": [
+      "d2d3"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-PNnu7",
+    "title": "Lichess #PNnu7",
+    "theme": "Middlegame • Short • Crushing",
+    "rating": 1605,
+    "fen": "rb6/1pq2pk1/p1p3p1/3p2n1/1P1P4/P3PBN1/2QB1KPr/R6R w - - 0 27",
+    "setupMove": "g3e2",
+    "solution": [
+      "g5h3",
+      "h2h1"
+    ],
+    "opponentReplies": [
+      "f2e1"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-2tLm2",
+    "title": "Lichess #2tLm2",
+    "theme": "Exposed King • Deflection • Endgame",
+    "rating": 1607,
+    "fen": "R7/5k2/p7/7N/P3r1p1/4b1K1/6P1/8 b - - 3 43",
+    "setupMove": "f7e6",
+    "solution": [
+      "a8e8",
+      "h5g7",
+      "e8e4"
+    ],
+    "opponentReplies": [
+      "e6f5",
+      "f5g6"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-ZjfI2",
+    "title": "Lichess #ZjfI2",
+    "theme": "Endgame • Short • Crushing",
+    "rating": 1578,
+    "fen": "6k1/8/1p4K1/p3P3/1P4P1/7P/8/8 w - - 0 48",
+    "setupMove": "g6f6",
+    "solution": [
+      "a5a4",
+      "a4a3"
+    ],
+    "opponentReplies": [
+      "f6e7"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-Xs2yz",
+    "title": "Lichess #Xs2yz",
+    "theme": "Deflection • Endgame • Advanced Pawn",
+    "rating": 1610,
+    "fen": "8/8/2b4p/2P4P/6k1/4Kp1N/8/8 w - - 6 54",
+    "setupMove": "h3f4",
+    "solution": [
+      "f3f2",
+      "g4f4"
+    ],
+    "opponentReplies": [
+      "e3f2"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-AJHXF",
+    "title": "Lichess #AJHXF",
+    "theme": "Short • Advantage • Discovered Attack",
+    "rating": 1273,
+    "fen": "r2r2k1/5pRp/P2Qp3/2NnP3/8/q7/5PPP/5RK1 b - - 0 24",
+    "setupMove": "g8g7",
+    "solution": [
+      "c5e6",
+      "d6a3"
+    ],
+    "opponentReplies": [
+      "f7e6"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-raRiM",
+    "title": "Lichess #raRiM",
+    "theme": "Very Long • Endgame • Crushing",
+    "rating": 1323,
+    "fen": "3r1r1k/pp3pp1/8/6N1/5PnP/2PB2P1/P1PR4/2K5 b - - 2 24",
+    "setupMove": "h8g8",
+    "solution": [
+      "d3h7",
+      "d2d8",
+      "g5f7",
+      "f7d8"
+    ],
+    "opponentReplies": [
+      "g8h8",
+      "f8d8",
+      "h8h7"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-m5XU0",
+    "title": "Lichess #m5XU0",
+    "theme": "Long • Advantage • Discovered Attack",
+    "rating": 1284,
+    "fen": "3b1r1k/7b/p1p1Q2p/2p3pP/2P1P3/NP6/P5P1/6K1 w - - 2 31",
+    "setupMove": "e6h6",
+    "solution": [
+      "f8f6",
+      "f6f1",
+      "d8g5"
+    ],
+    "opponentReplies": [
+      "h6g5",
+      "g1f1"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-qjnVI",
+    "title": "Lichess #qjnVI",
+    "theme": "Mate In 2 • Advanced Pawn • Middlegame",
+    "rating": 1550,
+    "fen": "1br1r1k1/1p1Rq1pp/p7/2P5/1P4Q1/P6P/1B3pP1/2R3K1 w - - 0 28",
+    "setupMove": "g1f1",
+    "solution": [
+      "e7e1",
+      "f2e1q"
+    ],
+    "opponentReplies": [
+      "c1e1"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-xiYSV",
+    "title": "Lichess #xiYSV",
+    "theme": "Long • Advantage • Middlegame",
+    "rating": 1597,
+    "fen": "r2r2k1/p2R1pp1/2nN2b1/R1N4p/8/P7/1P3PPP/6K1 w - - 8 27",
+    "setupMove": "d7d8",
+    "solution": [
+      "a8d8",
+      "d8d6",
+      "c6a5"
+    ],
+    "opponentReplies": [
+      "c5b7",
+      "b7d6"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-cqmb4",
+    "title": "Lichess #cqmb4",
+    "theme": "Endgame • Master • Short",
+    "rating": 1608,
+    "fen": "R7/5pp1/3bp1kp/pr1p4/3P2P1/4BP1P/1P2PK2/8 b - - 0 32",
+    "setupMove": "e6e5",
+    "solution": [
+      "a8a6",
+      "a6d6"
+    ],
+    "opponentReplies": [
+      "f7f6"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-jRTVh",
+    "title": "Lichess #jRTVh",
+    "theme": "Advantage • Long • Opening",
+    "rating": 1635,
+    "fen": "r2q1rk1/pp2bppp/4p3/2p5/3nPPn1/5N2/PPPB2PP/R2QRBK1 w - - 1 14",
+    "setupMove": "f3d4",
+    "solution": [
+      "d8d4",
+      "g4e3",
+      "c5d4"
+    ],
+    "opponentReplies": [
+      "d2e3",
+      "d1d4"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-iO6hC",
+    "title": "Lichess #iO6hC",
+    "theme": "Endgame",
+    "rating": 1511,
+    "fen": "5bk1/7p/p1q3p1/1p1R4/2pR1P1r/5Q2/PP4KP/8 w - - 13 32",
+    "setupMove": "d5d8",
+    "solution": [
+      "h4h2",
+      "c6f3"
+    ],
+    "opponentReplies": [
+      "g2h2"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-ICJ0b",
+    "title": "Lichess #ICJ0b",
+    "theme": "Short • Sacrifice • Endgame",
+    "rating": 1548,
+    "fen": "7k/6p1/P3Q3/3B4/2P4p/6qP/r4rP1/6RK w - - 1 43",
+    "setupMove": "e6c6",
+    "solution": [
+      "g3h3",
+      "f2h2"
+    ],
+    "opponentReplies": [
+      "g2h3"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-5Ax1T",
+    "title": "Lichess #5Ax1T",
+    "theme": "Crushing • Short • Endgame",
+    "rating": 1332,
+    "fen": "4r1k1/5pp1/1N1b3p/1b6/3P2P1/5N1P/5P2/R5K1 w - - 2 32",
+    "setupMove": "b6d5",
+    "solution": [
+      "b5c6",
+      "g7f6"
+    ],
+    "opponentReplies": [
+      "d5f6"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-5w1xd",
+    "title": "Lichess #5w1xd",
+    "theme": "Long • Advantage • Endgame",
+    "rating": 1550,
+    "fen": "6rq/pp2p1k1/2n1Pp2/3p3p/3P1Q2/2PP4/P3KP2/R7 b - - 2 23",
+    "setupMove": "h8h6",
+    "solution": [
+      "a1g1",
+      "f4h6",
+      "g1g8"
+    ],
+    "opponentReplies": [
+      "g7h7",
+      "h7h6"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-ahZFb",
+    "title": "Lichess #ahZFb",
+    "theme": "Endgame • Master • Short",
+    "rating": 1664,
+    "fen": "8/R6p/8/3r4/3k1p2/3p1P2/3K3P/8 b - - 5 43",
+    "setupMove": "d5h5",
+    "solution": [
+      "a7a4",
+      "a4a5"
+    ],
+    "opponentReplies": [
+      "d4e5"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-S2ZGi",
+    "title": "Lichess #S2ZGi",
+    "theme": "Short • Advantage • Discovered Attack",
+    "rating": 1292,
+    "fen": "2kr3r/ppp2pbp/2n5/7R/3p2Q1/2P3B1/PP1N1Pq1/R3K3 b Q - 1 18",
+    "setupMove": "c8b8",
+    "solution": [
+      "g3c7",
+      "g4g2"
+    ],
+    "opponentReplies": [
+      "b8c7"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-WVyKD",
+    "title": "Lichess #WVyKD",
+    "theme": "Middlegame • Crushing • Long",
+    "rating": 1592,
+    "fen": "r2q2k1/pp3ppp/2bb4/8/3pr3/P1Q2N1P/1PPB1PP1/R4RK1 w - - 0 18",
+    "setupMove": "f3d4",
+    "solution": [
+      "e4d4",
+      "d6h2",
+      "d8d4"
+    ],
+    "opponentReplies": [
+      "c3d4",
+      "g1h2"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-3zssq",
+    "title": "Lichess #3zssq",
+    "theme": "Short • Pin • Crushing",
+    "rating": 1553,
+    "fen": "7k/5B2/p6P/8/1P5q/P7/6R1/6K1 b - - 1 60",
+    "setupMove": "h4h6",
+    "solution": [
+      "g2h2",
+      "h2h6"
+    ],
+    "opponentReplies": [
+      "h8g7"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-r48Xh",
+    "title": "Lichess #r48Xh",
+    "theme": "Short • Endgame • Mate In 2",
+    "rating": 1571,
+    "fen": "8/Q6p/p1b1qpk1/3R2pN/2p5/5P2/1P4PP/6K1 b - - 0 33",
+    "setupMove": "e6d5",
+    "solution": [
+      "a7g7",
+      "g7f6"
+    ],
+    "opponentReplies": [
+      "g6f5"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-RNBAX",
+    "title": "Lichess #RNBAX",
+    "theme": "Advantage • Fork • Long",
+    "rating": 1607,
+    "fen": "rnbqkb1r/ppp3pp/5n2/3P4/4p3/2N5/PP4PP/R1BQKBNR b KQkq - 0 8",
+    "setupMove": "f8b4",
+    "solution": [
+      "d1a4",
+      "d5c6",
+      "b2c3"
+    ],
+    "opponentReplies": [
+      "b8c6",
+      "b4c3"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-QUdF4",
+    "title": "Lichess #QUdF4",
+    "theme": "Crushing • Discovered Attack • Long",
+    "rating": 1611,
+    "fen": "r3rbk1/1bqn1ppp/5n2/1pp1p3/4P3/1PPBNN2/4QPPP/2BRR1K1 b - - 1 18",
+    "setupMove": "b7e4",
+    "solution": [
+      "d3e4",
+      "e3d5",
+      "e2e4"
+    ],
+    "opponentReplies": [
+      "f6e4",
+      "c7d8"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-5QKIp",
+    "title": "Lichess #5QKIp",
+    "theme": "Advantage • Long • Middlegame",
+    "rating": 1610,
+    "fen": "R3rb1r/3k2p1/2p1N1pp/7n/1p6/1P2B3/1PP2PPP/4R1K1 w - - 3 24",
+    "setupMove": "e6c5",
+    "solution": [
+      "f8c5",
+      "c5d6",
+      "h8e8"
+    ],
+    "opponentReplies": [
+      "e1d1",
+      "a8e8"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-f3wd0",
+    "title": "Lichess #f3wd0",
+    "theme": "Endgame • Crushing • Long",
+    "rating": 1315,
+    "fen": "4r1k1/2p3p1/p2b2q1/1pp3B1/6Q1/2P4P/PP3PP1/R4K2 w - - 2 27",
+    "setupMove": "g4d7",
+    "solution": [
+      "g6d3",
+      "d6h2",
+      "d3d7"
+    ],
+    "opponentReplies": [
+      "f1g1",
+      "g1h2"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-a9IwS",
+    "title": "Lichess #a9IwS",
+    "theme": "Endgame • Advanced Pawn • Crushing",
+    "rating": 1623,
+    "fen": "8/2bPK3/8/2k5/1p5p/p4B1P/P7/8 w - - 3 53",
+    "setupMove": "d7d8q",
+    "solution": [
+      "c7d8",
+      "b4b3",
+      "b3b2"
+    ],
+    "opponentReplies": [
+      "e7e6",
+      "f3d5"
+    ],
+    "isMate": false
+  },
+  {
+    "id": "lc-VnQOq",
+    "title": "Lichess #VnQOq",
+    "theme": "Mate In 2 • Middlegame • Short",
+    "rating": 1600,
+    "fen": "5r1k/1b1q1pp1/p1rp3p/1p2B3/1P2P3/P6P/3Q1PP1/2R1R1K1 b - - 0 20",
+    "setupMove": "c6c1",
+    "solution": [
+      "d2h6",
+      "h6g7"
+    ],
+    "opponentReplies": [
+      "h8g8"
+    ],
+    "isMate": true
+  },
+  {
+    "id": "lc-gO6El",
+    "title": "Lichess #gO6El",
+    "theme": "Middlegame • Queenside Attack • Long",
+    "rating": 1299,
+    "fen": "rn5r/3pkN2/2p1pN2/2q1Pn2/1R3P1p/Pp3Q1P/1P4P1/1K1R4 w - - 4 29",
+    "setupMove": "f7h8",
+    "solution": [
+      "c5c2",
+      "a8a3",
+      "c2a2"
+    ],
+    "opponentReplies": [
+      "b1a1",
+      "b2a3"
+    ],
+    "isMate": true
+  }
+]

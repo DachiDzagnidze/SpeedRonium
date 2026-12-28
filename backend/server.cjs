@@ -3,7 +3,6 @@ require('dotenv').config({
   require('path').join(__dirname, 'leaderboards.env')
 });
 
-const pool = require('./db/pool.cjs')
 const express = require('express');
 const cors = require('cors');
 const fs = require('fs');
@@ -18,6 +17,8 @@ const {
   shutdownEngine,
 } = require('./services/stockfish.js');
 const { loadRuns, saveRuns } = require('./services/run_store.js');
+const { readLeaderboard, addToLeaderboard } = require('./services/leaderboard.js');
+const { serveSite } = require('./services/site.js');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -26,12 +27,14 @@ app.use(cors());
 app.use(express.json());
 
 const DATA_DIR = path.join(__dirname, 'data');
+// Copies that come with the project, so the game is playable before the first download is done.
+const STARTER_DIR = path.join(DATA_DIR, 'starter');
 
 const loadJson = (filename, fallback = null) => {
-  const filePath = path.join(DATA_DIR, filename);
-  if (!fs.existsSync(filePath)) {
+  const filePath = [DATA_DIR, STARTER_DIR].map((dir) => path.join(dir, filename)).find((file) => fs.existsSync(file));
+  if (!filePath) {
     if (fallback !== null) return fallback;
-    throw new Error(`Required data file missing: ${filePath}`);
+    throw new Error(`Required data file missing: ${filename}`);
   }
   try {
     return JSON.parse(fs.readFileSync(filePath, 'utf8'));
@@ -246,23 +249,6 @@ function pickRandomLichessPuzzle() {
     opponentReplies: Array.isArray(fb.opponentReplies) ? fb.opponentReplies : [],
     isMate: fb.isMate ?? true,
   };
-}
-
-const LEADERBOARD_PATH = path.join(DATA_DIR, 'leaderboard.json');
-
-function readLeaderboard() {
-  if (!fs.existsSync(LEADERBOARD_PATH)) {
-    return [];
-  }
-  try {
-    return JSON.parse(fs.readFileSync(LEADERBOARD_PATH, 'utf8'));
-  } catch {
-    return [];
-  }
-}
-
-function writeLeaderboard(entries) {
-  fs.writeFileSync(LEADERBOARD_PATH, JSON.stringify(entries, null, 2));
 }
 
 const RANK_ORDER = { 'S+': 7, S: 6, A: 5, B: 4, C: 3, D: 2, F: 1 };
@@ -890,16 +876,16 @@ app.post('/api/wikitrivia/reveal', (req, res) => {
   res.json({ cases: Array.from(run.wikiCards.values()) });
 });
 
-app.get('/api/leaderboard', (req, res) => {
+app.get('/api/leaderboard', async (req, res) => {
   const { scope = 'global', region = 'Georgia' } = req.query;
-  let entries = readLeaderboard();
+  let entries = await readLeaderboard();
   if (scope === 'regional' && region) {
     entries = entries.filter((e) => e.region.toLowerCase() === String(region).toLowerCase());
   }
   res.json(sortLeaderboard(entries));
 });
 
-app.post('/api/leaderboard', (req, res) => {
+app.post('/api/leaderboard', async (req, res) => {
   const { playerName, region = 'Georgia', totalScore, totalTimeSec, games } = req.body;
   const name = String(playerName || '').trim().slice(0, 24);
   if (!name) return res.status(400).json({ error: 'Player name is required' });
@@ -911,7 +897,7 @@ app.post('/api/leaderboard', (req, res) => {
   const entry = {
     id: crypto.randomUUID(),
     playerName: name,
-    region: String(region || 'Georgia'),
+    region: String(region || 'Georgia').slice(0, 40),
     totalScore: score,
     totalTimeSec: timeSec,
     totalRank,
@@ -919,11 +905,9 @@ app.post('/api/leaderboard', (req, res) => {
     createdAt: new Date().toISOString(),
   };
 
-  const entries = readLeaderboard();
-  entries.push(entry);
-  writeLeaderboard(entries);
+  await addToLeaderboard(entry);
 
-  const sorted = sortLeaderboard(entries);
+  const sorted = sortLeaderboard(await readLeaderboard());
   const position = sorted.findIndex((e) => e.id === entry.id) + 1;
 
   res.status(201).json({ entry, position, leaderboard: sorted });
@@ -931,6 +915,7 @@ app.post('/api/leaderboard', (req, res) => {
 
 // Errors answer in JSON too, so the game can always read them.
 app.use('/api', (_req, res) => res.status(404).json({ error: 'There is nothing at this address' }));
+serveSite(app);
 app.use((err, _req, res, next) => {
   if (res.headersSent) return next(err);
   const status = err.status >= 400 && err.status < 500 ? err.status : 500;
@@ -938,12 +923,11 @@ app.use((err, _req, res, next) => {
   res.status(status).json({ error: status === 500 ? 'Something went wrong on the server' : 'The server could not read this request' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Daily Trivia backend running on http://localhost:${PORT}`);
-  warmEngine().then((sf) => {
-    if (sf) console.log(`Stockfish 19 (${ENGINE_FLAVOR}) warmed up and ready`);
-  });
-  fetchWikiEralyEvents({ sampleDays: 10, saveToFile: true })
+// Checking many puzzles takes a small server seconds. Between two of them it answers the players who are waiting.
+const letOthersIn = () => new Promise((resolve) => setImmediate(resolve));
+
+function refreshEraly() {
+  return fetchWikiEralyEvents({ sampleDays: 10, saveToFile: true })
     .then((wikiEvents) => {
       if (wikiEvents.length > 0) {
         eralyEvents = wikiEvents;
@@ -953,8 +937,10 @@ app.listen(PORT, () => {
     .catch((err) => {
       console.warn('Using cached eraly_events.json (Wikipedia fetch failed):', err.message);
     });
+}
 
-  fetchWordleWords({ saveToFile: true })
+function refreshWords() {
+  return fetchWordleWords({ saveToFile: true })
     .then(({ words }) => {
       if (words.length > 0) {
         wordleWords = words;
@@ -968,10 +954,16 @@ app.listen(PORT, () => {
     .catch((err) => {
       console.warn('Using cached wordle_words.json:', err.message);
     });
+}
 
-  fetchLichessPuzzles({ saveToFile: true })
-    .then((puzzles) => {
-      const valid = puzzles.filter(isValidPuzzlePosition);
+function refreshPuzzles() {
+  return fetchLichessPuzzles({ saveToFile: true })
+    .then(async (puzzles) => {
+      const valid = [];
+      for (const puzzle of puzzles) {
+        if (isValidPuzzlePosition(puzzle)) valid.push(puzzle);
+        await letOthersIn();
+      }
       if (valid.length >= 20) {
         fallbackChessPuzzles = valid;
         console.log(`Loaded ${valid.length} verified Lichess (Stockfish) chess puzzles`);
@@ -980,7 +972,21 @@ app.listen(PORT, () => {
     .catch((err) => {
       console.warn('Using cached chess_puzzles.json:', err.message);
     });
+}
+
+const server = app.listen(PORT, async () => {
+  console.log(`Daily Trivia backend running on http://localhost:${PORT}`);
+  const sf = await warmEngine();
+  if (sf) console.log(`Stockfish 19 (${ENGINE_FLAVOR}) warmed up and ready`);
+  // One after another: the game is playable with the data it has, so none of this is in a hurry.
+  await refreshEraly();
+  await refreshWords();
+  await refreshPuzzles();
 });
+
+// Longer than the proxy of a web host keeps its connections, or it now and then asks on one that was just closed.
+server.keepAliveTimeout = 120000;
+server.headersTimeout = 125000;
 
 process.on('SIGINT', () => {
   shutdownEngine();

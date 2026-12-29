@@ -21,7 +21,7 @@ function extractFiveLetterWords(text) {
 
 async function fetchWordList(url) {
   const res = await fetch(url, {
-    headers: { 'User-Agent': 'ChronoTrivia/1.0' },
+    headers: { 'User-Agent': 'TriviaGame/1.0' },
   });
   if (!res.ok) {
     throw new Error(`HTTP ${res.status} from ${url}`);

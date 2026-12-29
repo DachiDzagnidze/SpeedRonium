@@ -9,6 +9,7 @@ import { burstFrom } from '../../effects/front';
 import { LEDGE_TOP, drawLedge, drawSlab } from './stone';
 import { fx, reducedMotion } from '../../effects/fx';
 import { api } from '../../utils/api';
+import { everySecond } from '../../utils/clock';
 import { EMPTY, LENGTH, erase, isFull, pick, step, swap, type } from './draft';
 
 const KEY_ROWS = [
@@ -58,17 +59,18 @@ export default function WordleGame({ runId, onComplete, onSkip, onSettled }) {
   useEffect(() => {
     if (ending) onSettled();
   }, [ending, onSettled]);
-  const timeUp = useEffectEvent(() => onSkip(true, { guesses }));
+  const skip = (timedOut) => onSkip(timedOut, { guesses });
+  const timeUp = useEffectEvent(() => skip(true));
   useEffect(() => {
     if (ending) return undefined;
     let seconds = 0;
-    const id = setInterval(() => {
+    const stop = everySecond(() => {
       setElapsed(++seconds);
       if (seconds < MAX_TIMER_SCORE) return;
-      clearInterval(id);
+      stop();
       timeUp();
-    }, 1000);
-    return () => clearInterval(id);
+    });
+    return stop;
   }, [ending]);
 
   /* ---------- Trying a word ---------- */
@@ -91,7 +93,7 @@ export default function WordleGame({ runId, onComplete, onSkip, onSettled }) {
       const data = await api('/api/wordle/guess', { runId, guess: draft.cells.join(''), attempt: tries });
       setGuesses([...guesses, { word: data.guess, result: data.result }]);
       setDraft(EMPTY);
-      if (data.won || tries === TRIES) setEnding({ won: data.won, target: data.target, score: data.won ? PAYS[tries - 1] : 0 });
+      if (data.target) setEnding({ won: data.won, target: data.target, score: data.won ? PAYS[tries - 1] : 0 });
     } catch (err) {
       complain(err.message);
     } finally {
@@ -241,7 +243,7 @@ export default function WordleGame({ runId, onComplete, onSkip, onSettled }) {
           <Fuse left={timerScore} max={MAX_TIMER_SCORE} rate={1} burning={!ending} />
           {!ending && <Stake value={gained} />}
         </div>
-        {!ending && <SkipButton onSkip={onSkip} />}
+        {!ending && <SkipButton onSkip={() => skip(false)} />}
       </div>
 
       <div className="slab" ref={slabRef}>
@@ -274,7 +276,7 @@ export default function WordleGame({ runId, onComplete, onSkip, onSettled }) {
 
       <div className="ledge" ref={ledgeRef}>
         <Backdrop draw={drawLedge} />
-        <p key={error} className={`sign ${error ? 'sign--bad' : ending?.won && finished ? 'sign--good' : ''}`} role="status">{message}</p>
+        <p key={error} className={`sign ${error ? 'sign--bad' : !ending ? 'sign--idle' : ending.won && finished ? 'sign--good' : ''}`} role="status">{message}</p>
       </div>
       <p className="sr-only" role="status">
         {seen > 0 && [...guesses[seen - 1].word].map((ch, i) => `${ch} ${MEANING[guesses[seen - 1].result[i]]}`).join(', ')}

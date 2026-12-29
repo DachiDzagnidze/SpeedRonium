@@ -18,11 +18,14 @@ const RISE = 0.085; // how far the closest guess rises out of the ground
 const POOL = 1100;
 const GROUND = 1.055; // where wheels touch down
 const MAX_ZOOM = 16;
+const GRIP = Math.sqrt((DISTANCE - 1) / (DISTANCE + 1)); // how far the ground in the middle turns, in radians, when it is dragged by one radius
 const FINER = [1.9, 3.8, 7.6]; // zoom from which the land gets finer blocks
 const DENSER = [1.7, 3.3, 6.4, 12]; // zoom from which each layer of the landscape shows
 const CROWD = 500; // most things of one kind in the landscape
 // The best known places get a spot first, then the biggest countries.
 const FAMOUS = '818 840 250 268 076 356 156 036 392 643 404 124 604 484 380 792 300 710 578 826 554 682 398 360 764 528 276 724 352 504 566 032 152 180 450 496 598 170 364'.split(' ');
+// Where the planet can be facing when it appears: always some land, and never a hint.
+const FACES = [-100, -65, 15, 50, 85, 115, 140];
 const COMPASS = { N: 0, NE: 45, E: 90, SE: 135, S: 180, SW: 225, W: 270, NW: 315 };
 const INK = hex('#14203c');
 const BONE = hex('#fdf3dc');
@@ -281,13 +284,14 @@ export class Globe {
     this.onLand = onLand;
 
     this.lat = 0;
-    this.lng = 12;
+    this.lng = FACES[Math.floor(Math.random() * FACES.length)];
     this.k = 1;
     this.raise = 0.156; // how far above the middle of the globe the player is looking, as a share of its radius
     this.zoom = 1;
     this.zoomTo = 1;
     this.spin = [0, 0]; // leftover speed after a drag, in degrees a second
-    this.held = false;
+    this.held = null; // where the player has hold of it: { x, y, trail }
+    this.touched = false; // once the player has turned it, it no longer turns by itself
     this.idle = 9; // seconds since the player last touched it
     this.t = 0;
     this.bump = 0;
@@ -635,7 +639,7 @@ export class Globe {
     const end = [guess.country.lat, guess.country.lng];
     const route = routeBetween(from, end, guess.won ? 1 : 0);
     const arc = lengthOf(route);
-    this.held = false;
+    this.held = null;
     this.spin = [0, 0];
     this.pan = null;
     this.path = null;
@@ -699,34 +703,57 @@ export class Globe {
 
   // ---------- What the player does to it ----------
 
-  grab() {
+  /** Takes hold of the globe at a point of the canvas, at the time t in ms. False while a plane is in the air. */
+  grab(x, y, t) {
     if (this.flight) return false;
     this.pan = null;
     this.anchor = null;
-    this.held = true;
+    this.held = { x, y, trail: [{ t, lat: this.lat, lng: this.lng }] };
+    this.touched = true;
     this.idle = 0;
     this.spin = [0, 0];
     return true;
   }
 
-  drag(dx, dy) {
-    if (!this.held) return;
-    const k = (1 / this.radius / this.zoom / RAD) * 0.9;
-    this.lng = wrap(this.lng - dx * k);
-    this.lat = this.bound(this.lat + dy * k);
+  /** Turns the globe so that the ground stays under the finger. */
+  drag(x, y, t) {
+    const { held } = this;
+    if (!held) return;
+    const k = GRIP / this.radius / this.zoom / RAD;
+    let [dLat, dLng] = [(y - held.y) * k, (held.x - x) * k];
+    const [from, to] = [this.under(held.x, held.y), this.under(x, y)];
+    if (from && to) {
+      // The globe can only tip and turn, so there is just one way to bring a place from one point to the other.
+      const [sin, cos] = [Math.sin(this.lat * RAD), Math.cos(this.lat * RAD)];
+      const high = from.y * cos + from.z * sin;
+      const deep = from.z * cos - from.y * sin;
+      const next = Math.sqrt(Math.max(0, 1 - high * high - to.x * to.x)) * (deep < 0 ? -1 : 1);
+      const turn = [wrap((Math.atan2(high, next) - Math.atan2(to.y, to.z)) / RAD - this.lat), wrap((Math.atan2(from.x, deep) - Math.atan2(to.x, next)) / RAD)];
+      // Along the rim and around the poles that would be a wild turn for a small step.
+      const calmer = Math.min(1, (2.2 * Math.hypot(dLat, dLng)) / (Math.hypot(...turn) || 1));
+      [dLat, dLng] = turn.map((v) => v * calmer);
+    }
+    this.lat = this.bound(this.lat + dLat);
+    this.lng = wrap(this.lng + dLng);
     this.idle = 0;
-    this.speed = -dx * k * 60;
+    this.speed = dLng * 60;
+    Object.assign(held, { x, y, trail: [...held.trail.filter((p) => t - p.t < 90), { t, lat: this.lat, lng: this.lng }] });
   }
 
-  release(vx, vy) {
-    if (!this.held) return;
-    this.held = false;
-    const k = 1 / this.radius / this.zoom / RAD;
-    this.spin = this.calm ? [0, 0] : [clamp(vy * k, -260, 260), clamp(-vx * k, -420, 420)];
+  /** Lets go. With the time of it, the globe goes on turning the way it was thrown. */
+  release(t) {
+    const { held } = this;
+    if (!held) return;
+    this.held = null;
+    const [first, last] = [held.trail[0], held.trail.at(-1)];
+    if (this.calm || t === undefined || t - last.t > 90) return;
+    const dt = Math.max(16, last.t - first.t) / 1000;
+    this.spin = [clamp((last.lat - first.lat) / dt, -260, 260), clamp(wrap(last.lng - first.lng) / dt, -420, 420)];
   }
 
   nudge(dLat, dLng) {
     if (this.flight) return;
+    this.touched = true;
     const [lat, lng] = this.focus();
     this.look(clamp(lat + dLat / this.zoom, -72, 82), lng + dLng / this.zoom);
   }
@@ -735,6 +762,7 @@ export class Globe {
   setZoom(z, x, y) {
     this.zoomTo = clamp(z, 1, MAX_ZOOM);
     this.idle = 0;
+    this.pose(); // a drag may have turned it since the last frame
     this.anchor = x === undefined || this.flight ? null : { x, y, spot: this.spotAt(x, y) };
     if (this.anchor) this.pan = null;
   }
@@ -747,7 +775,7 @@ export class Globe {
   rezoom(dt) {
     const was = this.zoom;
     if (was === this.zoomTo) return;
-    this.zoom *= (this.zoomTo / was) ** (this.calm ? 1 : Math.min(1, dt * 10));
+    this.zoom *= (this.zoomTo / was) ** (this.calm ? 1 : Math.min(1, dt * (this.held ? 30 : 10)));
     if (Math.abs(this.zoomTo / this.zoom - 1) < 0.002) this.zoom = this.zoomTo;
     const { anchor } = this;
     if (!anchor) {
@@ -784,15 +812,26 @@ export class Globe {
     return n ? this.planet.ids[n - 1] : null;
   }
 
-  spotAt(x, y) {
-    if (!this.w || Math.hypot(x - this.cx, y - this.cy) > this.radius * this.zoom * 1.02) return null;
+  /** Whether a point is on the globe. With more room around it, it may be a little beside it. */
+  near(x, y, room = 1.02) {
+    return Boolean(this.w) && Math.hypot(x - this.cx, y - this.cy) <= this.radius * this.zoom * room;
+  }
+
+  // The direction from the middle of the globe to the ground that shows at a point, however the globe is turned
+  under(x, y) {
+    if (!this.near(x, y)) return null;
     const o = this.camera.position.clone();
     const d = new Vector3((x / this.w) * 2 - 1, 1 - (y / this.h) * 2, 0.5).unproject(this.camera).sub(o).normalize();
     const b = o.dot(d);
     const disc = b * b - (o.lengthSq() - 1.03 * 1.03);
     if (disc < 0) return null;
-    const p = o.addScaledVector(d, -b - Math.sqrt(disc));
-    this.ball.worldToLocal(p).normalize();
+    return o.addScaledVector(d, -b - Math.sqrt(disc)).normalize();
+  }
+
+  spotAt(x, y) {
+    const p = this.under(x, y);
+    if (!p) return null;
+    p.applyQuaternion(this.ball.quaternion.clone().invert());
     return toLatLng([p.x, p.y, p.z]);
   }
 
@@ -847,7 +886,7 @@ export class Globe {
       this.spin = this.spin.map((v) => (Math.abs(v) < 0.6 ? 0 : v * slow));
       this.lat = this.bound(this.lat + this.spin[0] * dt);
       this.lng = wrap(this.lng + this.spin[1] * dt);
-      if (!this.latest && !this.calm && this.zoom < 1.2 && this.idle > 1.4) this.lng = wrap(this.lng + 9 * dt * Math.min(1, this.idle - 1.4));
+      if (!this.latest && !this.touched && !this.calm && this.zoom < 1.2 && this.idle > 1.4) this.lng = wrap(this.lng + 9 * dt * Math.min(1, this.idle - 1.4));
     }
     // How fast the ground is moving under the runner on top.
     const now = this.held ? this.speed * Math.exp(-dt * 6) : wrap(this.lng - before) / Math.max(dt, 0.001);
@@ -1292,7 +1331,7 @@ export class Globe {
     this.raf = requestAnimationFrame(this.frame);
     if (!this.w) return;
     // Full speed while something moves, half speed at rest.
-    const busy = this.flight || this.pan || this.held || this.spin[1] || this.zoom !== this.zoomTo || this.bump || this.orbit || this.parting || this.puffs.length || this.wake.length;
+    const busy = this.flight || this.pan || this.held || this.spin[0] || this.spin[1] || this.zoom !== this.zoomTo || this.bump || this.orbit || this.parting || this.puffs.length || this.wake.length;
     if (now - this.last < (busy ? 12 : 30)) return;
     const dt = Math.min(0.06, (now - this.last) / 1000);
     this.last = now;

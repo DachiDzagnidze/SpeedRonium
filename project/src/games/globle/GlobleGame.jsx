@@ -7,6 +7,8 @@ import { Meter, ResultCard, SkipButton } from '../../components/ui/ui';
 import { useDanger } from '../../hooks/useDanger';
 import { fx } from '../../effects/fx';
 import { api } from '../../utils/api';
+import { everySecond } from '../../utils/clock';
+import { isTouch } from '../../utils/phone';
 
 function closenessToColor(closeness, won) {
   if (won) return '#4fd17a'; // exact match green
@@ -47,16 +49,16 @@ function Thermometer({ latest, previous, best }) {
         <strong key={latest?.country.id}>{!latest ? 'No reading' : latest.won ? 'Found it!' : heatWord(latest.closeness)}</strong>
         <span>
           {!latest
-            ? 'Guess a country to take the temperature.'
+            ? 'Guess a country first.'
             : latest.won
             ? latest.country.name
             : !previous
             ? 'Follow the arrows on the map.'
             : change > 0.002
-            ? 'Warmer than your last guess'
+            ? 'Warmer than the last'
             : change < -0.002
-            ? 'Colder than your last guess'
-            : 'As warm as your last guess'}
+            ? 'Colder than the last'
+            : 'As warm as the last'}
         </span>
       </div>
     </div>
@@ -152,12 +154,12 @@ export default function GlobleGame({ runId, onComplete, onSkip, onSettled }) {
   }, [finished, onSettled]);
 
   useEffect(() => {
-    if (finished) return;
-    const id = setInterval(() => setElapsed((t) => Math.min(MAX_TIMER_SCORE, t + 1)), 1000);
-    return () => clearInterval(id);
+    if (finished) return undefined;
+    return everySecond(() => setElapsed((t) => Math.min(MAX_TIMER_SCORE, t + 1)));
   }, [finished]);
 
-  const timeUp = useEffectEvent(() => onSkip(true, { guesses, colorOf: closenessToColor }));
+  const skip = (timedOut) => onSkip(timedOut, { guesses, colorOf: closenessToColor });
+  const timeUp = useEffectEvent(() => skip(true));
   useEffect(() => {
     if (finished || autoSkippedRef.current) return;
     if (elapsed >= MAX_TIMER_SCORE) {
@@ -276,7 +278,7 @@ export default function GlobleGame({ runId, onComplete, onSkip, onSettled }) {
         {!finished && <Stake value={normalizedGauntletScore} />}
         <Meter label="Hunt" value={triviaScore} max={MAX_TRIVIA_SCORE} />
         <Thermometer latest={shown[0]} previous={shown[1]} best={ranked[0]} />
-        {!finished && <SkipButton onSkip={onSkip} />}
+        {!finished && <SkipButton onSkip={() => skip(false)} />}
       </div>
 
       <Globe3D ref={globeRef} guesses={guesses} countries={countries} colorOf={closenessToColor} onTakeOff={() => fx('roll')} onLand={handleLand} />
@@ -327,7 +329,7 @@ export default function GlobleGame({ runId, onComplete, onSkip, onSettled }) {
             <input
               ref={inputRef}
               type="text"
-              autoFocus
+              autoFocus={!isTouch()}
               autoComplete="off"
               aria-label="Country name"
               placeholder="Type a country"
@@ -339,13 +341,14 @@ export default function GlobleGame({ runId, onComplete, onSkip, onSettled }) {
               }}
             />
           </div>
-          <button className="btn btn--go" type="submit" disabled={submitting || !query.trim()}>Guess</button>
+          <button className="btn btn--go" type="submit" disabled={submitting || !query.trim()} onMouseDown={(e) => e.preventDefault()}>Guess</button>
           {filteredCountries.length > 0 && (
             <div className="hunt__list">
               {filteredCountries.map((c) => (
                 <button
                   key={c.id}
                   type="button"
+                  onMouseDown={(e) => e.preventDefault()} // the box keeps the focus, and a phone its keyboard
                   onClick={() => {
                     guessCountry(c.id);
                     inputRef.current?.focus({ preventScroll: true });

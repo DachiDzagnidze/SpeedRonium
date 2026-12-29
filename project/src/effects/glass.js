@@ -5,6 +5,7 @@ import { drawBig, hatTop } from './bighero';
 import { Crack, dropShards, line, shard } from './crack';
 import { makeCanvas, rect } from '../utils/draw';
 import { isMuted } from './sfx';
+import { isSmall, screenSize } from '../utils/phone';
 
 const GASP = 0.2; // seconds: they see the clock,
 const BACK = 0.34; // take a few steps back,
@@ -14,6 +15,7 @@ const STOP = 0.09; // everything holds its breath on impact
 const SLIP = 0.8;
 const SMASH = 1.9;
 const FINAL = 5; // the last seconds are counted out loud
+const ROOM = 0.08; // without a free place on a phone the hero does not jump, see BUSY_SMALL
 
 // What they shout: at first, when it gets worse, and what each game needs.
 const CALLS = ['Hey! You!', 'Tick tock!', 'Hello?!', 'Look at the clock!', 'Can you hear me?', 'Let’s go!'];
@@ -33,6 +35,11 @@ const BUSY = [
   ['.kb-key, .question, .dock__row, .countdown', 7],
   ['.chess-board-wrap, .hand, .gap, .stop', 14],
   ['.wordle-row:not(.is-used, .is-current)', 1], // still empty
+];
+// On a phone the hero hangs over the landscape and nothing else. The box of the planet has free corners.
+const BUSY_SMALL = [
+  ['.world__spot', 2],
+  ['.hud, .gamebar, .globle__dials, .question, .dock, .slab, .kb, .sign:not(.sign--idle), .brief, .verdict, .result, .chess-board-wrap, .pile, .stop, .gap, .flatmap__box, .hunt, .trail', 10],
 ];
 
 const lerp = (a, b, k) => a + (b - a) * k;
@@ -69,7 +76,10 @@ export class Glass {
   }
 
   resize() {
-    const [vw, vh] = [window.innerWidth, window.innerHeight];
+    const { w: vw, low: vh } = screenSize();
+    const size = `${vw} ${vh}`;
+    if (size === this.size) return;
+    this.size = size;
     this.px = Math.max(2, Math.round(Math.min(vh / 225, vw / 230))); // as big as the pixels of the scene behind
     this.w = Math.ceil(vw / this.px);
     this.h = Math.ceil(vh / this.px);
@@ -121,14 +131,20 @@ export class Glass {
     if (this.phase !== 'idle' || reducedMotion() || document.hidden) return;
     this.start = { x: stage.hero.x / this.px, y: stage.hero.y / this.px + 23 };
     this.world = null;
+    this.small = isSmall();
     this.settle();
-    Object.assign(this, { steps: 0, trail: [], heat: 0, skipped: false, cracks: [], shards: [], cues: [], raps: [], mood: null, gesture: null, both: false });
+    if (this.small && this.spot.cover > ROOM) {
+      this.start = null;
+      return;
+    }
+    Object.assign(this, { at: null, steps: 0, trail: [], heat: 0, skipped: false, cracks: [], shards: [], cues: [], raps: [], mood: null, gesture: null, both: false });
     this.begin('leap');
     stage.away = true;
     fx('gasp');
     this.cue(GASP, () => {
       fx('runup');
       // The whole landscape rushes along with them
+      if (this.small) return;
       const origin = `${this.start.x * this.px}px ${this.start.y * this.px}px`;
       this.zoom = document.querySelector('.scene')?.animate({ scale: [1, 1.05, 1.22], transformOrigin: [origin, origin, origin] }, { duration: (LAND - GASP) * 1000, easing: 'steps(14)', fill: 'forwards' });
     });
@@ -155,9 +171,9 @@ export class Glass {
     Object.assign(this, { cracks: [], knock: 0, other: null, groups: 0, gaze: { at: 'player', until: 1 }, blinkAt: 2, shoutUntil: 0, dropped: brief ? null : 0, nextAct: brief ? 0.45 : 1.6 });
     this.crack(this.spot.side);
     this.zoom?.cancel();
-    this.zoom = document.querySelector('.scene')?.animate({ scale: [1.1, 0.985, 1] }, { duration: 240, easing: 'steps(5)' });
+    if (!this.small) this.zoom = document.querySelector('.scene')?.animate({ scale: [1.1, 0.985, 1] }, { duration: 240, easing: 'steps(5)' });
     this.jolt(14, 340);
-    this.chip(this.cracks[0], 56, 84);
+    this.chip(this.cracks[0], this.small ? 14 : 56, this.small ? 40 : 84);
     fx('splat');
     buzz(130);
     if (brief) return;
@@ -169,7 +185,8 @@ export class Glass {
   crack(side) {
     const { x, y, R } = this.spot;
     const main = side === this.spot.side;
-    const crack = new Crack(clamp(x + side * R * 1.5, 4, this.w - 4), y - R * 0.3, Math.hypot(this.w, this.h) * (main ? 0.5 : 0.3), main ? 13 : 10);
+    const far = this.small ? R * 2.4 : Math.hypot(this.w, this.h);
+    const crack = new Crack(clamp(x + side * R * 1.5, 4, this.w - 4), y - R * 0.3, far * (main ? 0.5 : 0.3), main ? 13 : 10);
     crack.reach = R * (main ? 1.9 : 0.9);
     this.cracks.push(crack);
   }
@@ -210,6 +227,10 @@ export class Glass {
 
   slip() {
     if (this.phase === 'slip' || this.phase === 'smash') return;
+    if (!this.at) { // the game was decided before they left the ground
+      this.rest();
+      return;
+    }
     this.dive = this.phase === 'leap';
     this.zoom?.cancel();
     this.begin('slip');
@@ -224,14 +245,14 @@ export class Glass {
     }
     this.from = { ...this.at };
     for (const crack of this.cracks) {
-      for (let i = 0; i < 40; i++) {
+      for (let i = 0; i < (this.small ? 16 : 40); i++) {
         const a = Math.random() * Math.PI * 2;
         const d = Math.random() ** 0.7 * Math.max(40, crack.shown * 1.1);
         this.shards.push(shard(crack.x + Math.cos(a) * d, crack.y + Math.sin(a) * d, { out: 95, up: 30, size: 7 }));
       }
     }
     // Teeth of glass stay in the frame a little longer, and then let go one by one.
-    for (let i = 0; i < 34; i++) {
+    for (let i = 0; i < (this.small ? 0 : 34); i++) {
       const side = i % 4;
       const k = Math.random();
       const [x, y] = [[k * this.w, 1], [k * this.w, this.h - 1], [1, k * this.h], [this.w - 1, k * this.h]][side];
@@ -253,6 +274,7 @@ export class Glass {
   }
 
   jolt(by, ms) {
+    if (this.small) return; // the player is about to tap something
     document.querySelector('.app')?.animate(
       { translate: ['0 0', `${-by}px ${by}px`, `${by * 0.8}px ${-by * 0.7}px`, `${-by * 0.5}px ${by * 0.4}px`, '0 0'] },
       { duration: ms, easing: 'steps(6)' },
@@ -270,7 +292,7 @@ export class Glass {
     const cols = Math.ceil(this.w / CELL);
     const rows = Math.ceil(this.h / CELL);
     const taken = new Uint8Array(cols * rows);
-    for (const [selector, weight] of BUSY) {
+    for (const [selector, weight] of this.small ? BUSY_SMALL : BUSY) {
       for (const el of document.querySelectorAll(selector)) {
         const b = el.getBoundingClientRect();
         if (!b.width || b.bottom < 0 || b.top > window.innerHeight) continue;
@@ -287,19 +309,21 @@ export class Glass {
       return sum[d * (cols + 1) + c] - sum[b * (cols + 1) + c] - sum[d * (cols + 1) + a] + sum[b * (cols + 1) + a];
     };
     const small = Math.min(this.w, this.h);
-    const tall = this.h > this.w; // a phone has no room beside the game, so there they simply hang in front of it
-    const biggest = Math.round(small * (tall ? 0.2 : 0.16));
-    const least = Math.round(small * (tall ? 0.15 : 0.1));
-    const edge = tall ? 1.1 : 1.3; // how close to the side of the screen they may hang
+    const phone = this.small; // no room beside the game: a little hero hangs wherever the landscape shows
+    const biggest = phone ? 15 : Math.round(small * 0.16);
+    const least = phone ? 8 : Math.round(small * 0.1);
+    const edge = phone ? 1.6 : 1.3; // how close to the side of the screen they may hang
     const hat = hatTop(this.world);
     let best = null;
     for (let R = biggest; R >= least; R -= 2) {
       const cells = 4 * (R * 3.4 * R * 2.4 + R * 1.4 * R * 1.8 + R * 2 * R * (hat - 1.1)) / CELL ** 2;
-      for (let y = Math.round(R * Math.min(2, hat)); y <= this.h - R * (tall ? 2 : 1.5); y += 4) {
-        for (let x = Math.round(R * edge); x <= this.w - R * edge; x += 4) {
-          const cover = (count(x - R * 1.7, y - R * 1.1, x + R * 1.7, y + R * 1.3) + count(x - R * 0.7, y + R * 1.3, x + R * 0.7, y + R * 3.1) + count(x - R, y - R * hat, x + R, y - R * 1.1)) / cells;
+      for (let y = Math.round(R * Math.min(2, hat)); y <= this.h - R * (phone ? 3 : 1.5); y += phone ? 2 : 4) {
+        for (let x = Math.round(R * edge); x <= this.w - R * edge; x += phone ? 2 : 4) {
+          const fist = x + (x < this.w / 2 ? 1 : -1) * R * 1.8; // with the cracks around it
+          const cracks = phone ? count(fist - R * 1.2, y - R * 1.5, fist + R * 1.2, y + R * 0.9) : 0;
+          const cover = (cracks + count(x - R * 1.7, y - R * 1.1, x + R * 1.7, y + R * 1.3) + count(x - R * 0.7, y + R * 1.3, x + R * 0.7, y + R * 3.1) + count(x - R, y - R * hat, x + R, y - R * 1.1)) / cells;
           // Covering the game costs the most, then being small, then hanging far from the middle of the height.
-          const cost = Math.max(0, cover - 0.03) * 6 + (1 - R / biggest) * 0.9 + Math.abs(y / this.h - 0.5) * 0.15;
+          const cost = Math.max(0, cover - 0.03) * (phone ? 40 : 6) + (1 - R / biggest) * 0.9 + Math.abs(y / this.h - 0.5) * 0.15;
           if (!best || cost < best.cost) best = { x, y, R, cost, cover };
         }
       }
@@ -356,6 +380,7 @@ export class Glass {
 
   // Lines of speed from the hero to the edges of the screen
   rush(k) {
+    if (this.small) return;
     const { g, w, h, start, clock } = this;
     const far = Math.hypot(w, h) * 0.62;
     for (let i = 0; i < 52; i++) {
@@ -470,7 +495,7 @@ export class Glass {
   }
 
   shock(k) {
-    if (k >= 1) return;
+    if (k >= 1 || this.small) return;
     const { x, y } = this.cracks[0];
     const r = lerp(8, Math.hypot(this.w, this.h) * 0.7, k ** 0.7);
     const n = Math.round(r * 2.2);
@@ -482,6 +507,7 @@ export class Glass {
   }
 
   flash(alpha) {
+    if (this.small) return;
     this.g.globalAlpha = alpha;
     rect(this.g, '#ffffff', 0, 0, this.w, this.h);
     this.g.globalAlpha = 1;

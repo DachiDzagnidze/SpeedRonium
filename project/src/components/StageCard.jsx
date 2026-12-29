@@ -25,11 +25,18 @@ export default function StageCard({ prev, nextId, picture, stageNo, total, onDon
   }, [nextId]);
 
   useEffect(() => {
-    const timer = setTimeout(() => done.current(), wait);
-    const go = (e) => {
-      if (e.repeat || e.key === 'Tab') return;
-      e.preventDefault();
+    // Only once: on a slow phone this still hears the first tap in the next game.
+    let left = false;
+    const leave = () => {
+      if (left) return;
+      left = true;
       done.current();
+    };
+    const timer = setTimeout(leave, wait);
+    const go = (e) => {
+      if (left || e.repeat || e.key === 'Tab') return;
+      e.preventDefault();
+      leave();
     };
     // Ignore the very click or key press that brought us here. Listen for the finished
     // click, not pointerdown, or the same tap would also land on the game underneath.
@@ -44,6 +51,7 @@ export default function StageCard({ prev, nextId, picture, stageNo, total, onDon
       window.removeEventListener('click', go);
     };
   }, [wait]);
+
 
   const tone = !prev ? '' : prev.failed ? 'lost' : prev.skipped ? 'skip' : 'clear';
   const headline = { clear: 'Stage clear!', skip: 'Skipped!', lost: 'Knocked out!' }[tone];

@@ -4,7 +4,6 @@ require('dotenv').config({
 });
 
 const express = require('express');
-const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -16,15 +15,28 @@ const {
   summarizeReview,
   shutdownEngine,
 } = require('./services/stockfish.js');
-const { loadRuns, saveRuns } = require('./services/run_store.js');
-const { readLeaderboard, addToLeaderboard } = require('./services/leaderboard.js');
+const { findRun, addRun, saveRun, allSaved } = require('./services/run_store.js');
+const { readLeaderboard, saveScore } = require('./services/leaderboard.js');
+const { servePlayers, playerOf, ownView, REGIONS } = require('./services/players.js');
+const { limit } = require('./services/limits.js');
+const referee = require('./services/referee.js');
+const { hideCountry } = require('./services/hidden_country.js');
 const { serveSite } = require('./services/site.js');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-app.use(cors());
-app.use(express.json());
+app.disable('x-powered-by');
+app.set('trust proxy', 1); // on Render the request comes through a proxy, which knows whether it was https
+app.use((_req, res, next) => {
+  // Other sites cannot put this one in a frame and trick somebody into a click.
+  res.set({ 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'SAMEORIGIN' });
+  next();
+});
+app.use('/api', limit('everything', 1500, 1), express.json({ limit: '20kb' }), (req, _res, next) => {
+  req.body ??= {}; // a request without a body
+  next();
+});
 
 const DATA_DIR = path.join(__dirname, 'data');
 // Copies that come with the project, so the game is playable before the first download is done.
@@ -251,8 +263,6 @@ function pickRandomLichessPuzzle() {
   };
 }
 
-const RANK_ORDER = { 'S+': 7, S: 6, A: 5, B: 4, C: 3, D: 2, F: 1 };
-
 function computeTotalRank(score) {
   if (score >= 950) return 'S+';
   if (score >= 850) return 'S';
@@ -263,17 +273,6 @@ function computeTotalRank(score) {
   return 'F';
 }
 
-function sortLeaderboard(entries) {
-  return [...entries].sort((a, b) => {
-    const rankDiff = (RANK_ORDER[b.totalRank] || 0) - (RANK_ORDER[a.totalRank] || 0);
-    if (rankDiff !== 0) return rankDiff;
-    const timeDiff = (a.totalTimeSec || 9999) - (b.totalTimeSec || 9999);
-    if (timeDiff !== 0) return timeDiff;
-    return (b.totalScore || 0) - (a.totalScore || 0);
-  });
-}
-
-const activeRuns = loadRuns(); // also written to disk, so a restart does not end a run
 const recentChessPuzzleIds = [];
 const RECENT_CHESS_LIMIT = 15;
 
@@ -410,7 +409,11 @@ app.get('/api/countries', (_req, res) => {
   res.json(countries);
 });
 
-app.get('/api/run/new', (_req, res) => {
+// Only players with an account can play, and a run belongs to the one who started it.
+app.get('/api/run/new', limit('new run', 200, 10), async (req, res) => {
+  const player = await playerOf(req);
+  if (!player) return res.status(401).json({ error: 'Sign up or log in to play.' });
+
   const missing = getMissingDatasets();
   if (missing.length > 0) {
     return res.status(503).json({
@@ -463,7 +466,7 @@ app.get('/api/run/new', (_req, res) => {
       recentChessPuzzleIds.shift();
     }
   }
-  const globleTarget = pickRandom(countries);
+  const globleTarget = await hideCountry(countries, player);
 
   const wikiCards = pickWikiCards();
   const [wikiAnchor, ...wikiQueue] = wikiCards;
@@ -478,23 +481,18 @@ app.get('/api/run/new', (_req, res) => {
     return res.status(503).json({ error: 'Unable to assemble run from current datasets' });
   }
 
-  activeRuns.set(runId, {
-    createdAt: Date.now(),
+  const run = {
+    id: runId,
+    playerId: player.id,
     eralyEvents: new Map(eralySelection.map((e) => [e.id, e])),
     wordleTarget,
     chessPuzzles,
     chessReviews: chessPuzzles.map(() => []),
     globleTarget,
     wikiCards: new Map(wikiCards.map((c) => [c.id, c])),
-  });
-
-  if (activeRuns.size > 500) {
-    const cutoff = Date.now() - 4 * 60 * 60 * 1000;
-    for (const [id, r] of activeRuns.entries()) {
-      if (r.createdAt < cutoff) activeRuns.delete(id);
-    }
-  }
-  saveRuns(activeRuns);
+  };
+  run.notes = referee.newNotes(run);
+  addRun(run);
 
   res.json({
     runId,
@@ -545,18 +543,35 @@ app.get('/api/run/new', (_req, res) => {
   });
 });
 
+// Every move says which run it belongs to.
+app.use(['/api/eraly', '/api/wordle', '/api/chess', '/api/wikitrivia', '/api/globle'], async (req, res, next) => {
+  req.run = await findRun(req.body.runId);
+  if (!req.run) return res.status(404).json({ error: 'Run not found' });
+  next();
+});
+
 app.post('/api/eraly/guess', (req, res) => {
-  const { runId, eventId, year, timedOut } = req.body;
-  const run = activeRuns.get(runId);
-  if (!run) return res.status(404).json({ error: 'Run not found' });
+  const { eventId, year, timedOut } = req.body;
+  const { run } = req;
 
   const event = run.eralyEvents.get(eventId);
   if (!event) return res.status(404).json({ error: 'Event not found' });
 
+  // The first answer to a question counts. Asking again gives the same one.
+  const { answers } = run.notes.eraly;
+  const given = answers.find((a) => a.id === eventId);
+  if (given) return res.json(given.answer);
+  const settle = (answer) => {
+    referee.touch(run.notes.eraly);
+    answers.push({ id: eventId, answer });
+    saveRun(run);
+    res.json(answer);
+  };
+
   const actualYear = event.year;
 
   if (timedOut) {
-    return res.json({
+    return settle({
       guessedYear: null,
       actualYear,
       diff: null,
@@ -566,7 +581,7 @@ app.post('/api/eraly/guess', (req, res) => {
   }
 
   const guessedYear = Number(year);
-  if (!Number.isFinite(guessedYear)) {
+  if (year === null || !Number.isFinite(guessedYear)) {
     return res.status(400).json({ error: 'Invalid year' });
   }
 
@@ -601,7 +616,7 @@ app.post('/api/eraly/guess', (req, res) => {
     tier = 'Traveler';
   }
 
-  res.json({
+  settle({
     guessedYear,
     actualYear,
     diff,
@@ -611,9 +626,8 @@ app.post('/api/eraly/guess', (req, res) => {
 });
 
 app.post('/api/wordle/guess', (req, res) => {
-  const { runId, guess, attempt } = req.body;
-  const run = activeRuns.get(runId);
-  if (!run) return res.status(404).json({ error: 'Run not found' });
+  const { guess, attempt } = req.body;
+  const { run } = req;
 
   const word = String(guess || '').trim().toUpperCase();
   if (word.length !== 5 || !/^[A-Z]{5}$/.test(word)) {
@@ -644,7 +658,9 @@ app.post('/api/wordle/guess', (req, res) => {
   }
 
   const won = word === target;
-  const reveal = won || Number(attempt) >= 6 ? target : undefined;
+  referee.noteWord(run, word, attempt);
+  saveRun(run);
+  const reveal = won || referee.wordleIsOver(run.notes.wordle) ? target : undefined;
 
   res.json({
     guess: word,
@@ -656,17 +672,17 @@ app.post('/api/wordle/guess', (req, res) => {
 
 // The answers for a game the clock ended, like the globle and wikitrivia ones further down.
 app.post('/api/wordle/reveal', (req, res) => {
-  const run = activeRuns.get(req.body.runId);
-  if (!run) return res.status(404).json({ error: 'Run not found' });
+  const { run } = req;
+  referee.giveUp(run, 'wordle');
   res.json({ target: run.wordleTarget });
 });
 
 app.post('/api/chess/reveal', (req, res) => {
-  const run = activeRuns.get(req.body.runId);
-  if (!run) return res.status(404).json({ error: 'Run not found' });
+  const { run } = req;
   const puzzle = run.chessPuzzles?.[Number(req.body.puzzleIndex) || 0];
   if (!puzzle) return res.status(404).json({ error: 'Puzzle not found' });
-  res.json({ solution: puzzle.solution });
+  referee.giveUp(run, 'chess');
+  res.json({ solution: puzzle.solution, replies: puzzle.opponentReplies });
 });
 
 function getPuzzleFenAtStep(puzzle, stepIdx) {
@@ -699,16 +715,21 @@ function getPuzzleFenAtStep(puzzle, stepIdx) {
   return c.fen();
 }
 
+const SQUARE = /^[a-h][1-8]$/;
+
 app.post('/api/chess/guess', async (req, res) => {
-  const { runId, from, to, promotion, attempt, step = 0, puzzleIndex = 0 } = req.body;
-  const run = activeRuns.get(runId);
-  if (!run) return res.status(404).json({ error: 'Run not found' });
+  const { from, to, promotion, attempt, step = 0, puzzleIndex = 0 } = req.body;
+  const { run } = req;
 
   const idx = Number(puzzleIndex) || 0;
   const puzzle = run.chessPuzzles?.[idx];
   if (!puzzle) return res.status(404).json({ error: 'Puzzle not found' });
   const stepIdx = Number(step) || 0;
-  const expected = (puzzle.solution[stepIdx] || '').toLowerCase();
+  const note = run.notes.chess.puzzles[idx];
+  if (!SQUARE.test(from) || !SQUARE.test(to) || (promotion && !/^[qrbn]$/.test(promotion)) || !puzzle.solution[stepIdx] || stepIdx > note.step) {
+    return res.status(400).json({ error: 'This move is not possible' });
+  }
+  const expected = puzzle.solution[stepIdx].toLowerCase();
   const uci = `${from}${to}${promotion || ''}`.toLowerCase();
   let isAltMate = false;
   if (puzzle.isMate && puzzle.solution.length === 1 && stepIdx === 0) {
@@ -729,7 +750,9 @@ app.post('/api/chess/guess', async (req, res) => {
     isAltMate ||
     (Boolean(expected) && (uci === expected || uci.slice(0, 4) === expected.slice(0, 4)));
   const isLastStep = correct && stepIdx + 1 >= puzzle.solution.length;
-  const outOfAttempts = !correct && Number(attempt) >= 5;
+  referee.noteMove(run, idx, { step: stepIdx, move: uci, attempt, correct });
+  saveRun(run);
+  const outOfAttempts = !correct && note.wrong >= referee.CHESS_CHANCES;
   const completed = isLastStep || outOfAttempts;
 
   let analysis = null;
@@ -778,7 +801,7 @@ app.post('/api/chess/guess', async (req, res) => {
         evalAfter: fullAnalysis.evalAfter,
         explanation: fullAnalysis.explanation,
       });
-      saveRuns(activeRuns);
+      saveRun(run);
     }
   } catch (err) {
     console.warn('Stockfish move rating failed:', err.message);
@@ -818,17 +841,21 @@ app.post('/api/chess/guess', async (req, res) => {
 });
 
 app.post('/api/wikitrivia/place', (req, res) => {
-  const { runId, cardId, positionIndex, timelineIds } = req.body;
-  const run = activeRuns.get(runId);
-  if (!run) return res.status(404).json({ error: 'Run not found' });
+  const { cardId, positionIndex } = req.body;
+  const { run } = req;
 
   const card = run.wikiCards.get(cardId);
   if (!card) return res.status(404).json({ error: 'Card not found' });
 
-  const placed = (Array.isArray(timelineIds) ? timelineIds : [])
-    .map((id) => run.wikiCards.get(id))
-    .filter((c) => c && c.id !== card.id)
-    .sort((a, b) => a.year - b.year);
+  // A card is placed once. Asking again gives the same answer.
+  const { cards } = run.notes.wikitrivia;
+  const given = cards.find((c) => c.id === cardId);
+  if (given) return res.json({ correct: given.correct, card });
+
+  // The timeline is the card it started with and every card placed so far, each at its real place.
+  const [anchor] = run.wikiCards.values();
+  if (card === anchor) return res.status(400).json({ error: 'This card is already in place' });
+  const placed = [anchor, ...cards.map((c) => run.wikiCards.get(c.id))].sort((a, b) => a.year - b.year);
   if (!Number.isInteger(positionIndex) || positionIndex < 0 || positionIndex > placed.length) {
     return res.status(400).json({ error: 'Invalid position' });
   }
@@ -836,19 +863,22 @@ app.post('/api/wikitrivia/place', (req, res) => {
   const before = placed[positionIndex - 1];
   const after = placed[positionIndex];
   const correct = (!before || before.year <= card.year) && (!after || card.year <= after.year);
+  referee.noteCard(run, cardId, correct);
+  saveRun(run);
   res.json({ correct, card });
 });
 
 app.post('/api/globle/guess', (req, res) => {
-  const { runId, countryId } = req.body;
-  const run = activeRuns.get(runId);
-  if (!run) return res.status(404).json({ error: 'Run not found' });
+  const { countryId } = req.body;
+  const { run } = req;
 
   const guessed = countryById.get(String(countryId));
   if (!guessed) return res.status(404).json({ error: 'Country not found' });
 
   const target = run.globleTarget;
   const won = guessed.id === target.id;
+  referee.noteCountry(run, guessed.id);
+  saveRun(run);
   const distanceKm = won ? 0 : haversineKm(guessed.lat, guessed.lng, target.lat, target.lng);
   const bearing = won ? null : getBearing(guessed.lat, guessed.lng, target.lat, target.lng);
   const closeness = won ? 1 : Math.max(0.05, Number((1 - Math.min(distanceKm, 16000) / 16000).toFixed(3)));
@@ -863,54 +893,39 @@ app.post('/api/globle/guess', (req, res) => {
 });
 
 app.post('/api/globle/reveal', (req, res) => {
-  const { runId } = req.body;
-  const run = activeRuns.get(runId);
-  if (!run) return res.status(404).json({ error: 'Run not found' });
+  const { run } = req;
+  referee.giveUp(run, 'globle');
   res.json({ target: run.globleTarget });
 });
 
 app.post('/api/wikitrivia/reveal', (req, res) => {
-  const { runId } = req.body;
-  const run = activeRuns.get(runId);
-  if (!run) return res.status(404).json({ error: 'Run not found' });
+  const { run } = req;
+  referee.giveUp(run, 'wikitrivia');
   res.json({ cases: Array.from(run.wikiCards.values()) });
 });
 
+servePlayers(app);
+
 app.get('/api/leaderboard', async (req, res) => {
-  const { scope = 'global', region = 'Georgia' } = req.query;
-  let entries = await readLeaderboard();
-  if (scope === 'regional' && region) {
-    entries = entries.filter((e) => e.region.toLowerCase() === String(region).toLowerCase());
-  }
-  res.json(sortLeaderboard(entries));
+  const { scope, region } = req.query;
+  res.json(await readLeaderboard(scope === 'regional' && REGIONS.includes(region) ? region : null));
 });
 
+const RANKS = ['S+', 'S', 'A', 'B', 'C', 'D', 'F'];
+
+// Saves the run of the player who is logged in. They stay on the board with their best one.
 app.post('/api/leaderboard', async (req, res) => {
-  const { playerName, region = 'Georgia', totalScore, totalTimeSec, games } = req.body;
-  const name = String(playerName || '').trim().slice(0, 24);
-  if (!name) return res.status(400).json({ error: 'Player name is required' });
+  const { runId, totalScore, totalTimeSec, games } = req.body;
+  const player = await playerOf(req);
+  if (!player) return res.status(401).json({ error: 'Log in to save your score.' });
+  const run = await findRun(runId);
+  if (!run) return res.status(410).json({ error: 'The server no longer knows this run, so it cannot check your score.' });
+  if (run.playerId !== player.id) return res.status(409).json({ error: 'This run belongs to another player.' });
 
-  const score = Math.max(0, Math.min(1000, Math.round(Number(totalScore) || 0)));
-  const timeSec = Math.max(1, Math.round(Number(totalTimeSec) || 1));
-  const totalRank = computeTotalRank(score);
-
-  const entry = {
-    id: crypto.randomUUID(),
-    playerName: name,
-    region: String(region || 'Georgia').slice(0, 40),
-    totalScore: score,
-    totalTimeSec: timeSec,
-    totalRank,
-    games: games || {},
-    createdAt: new Date().toISOString(),
-  };
-
-  await addToLeaderboard(entry);
-
-  const sorted = sortLeaderboard(await readLeaderboard());
-  const position = sorted.findIndex((e) => e.id === entry.id) + 1;
-
-  res.status(201).json({ entry, position, leaderboard: sorted });
+  const { score, timeSec } = referee.judge(run, { score: totalScore, timeSec: totalTimeSec });
+  const ranks = Object.fromEntries(Object.keys(run.notes).filter((id) => RANKS.includes(games?.[id])).map((id) => [id, games[id]]));
+  await saveScore(player, { score, timeSec, rank: computeTotalRank(score), games: ranks });
+  res.status(201).json({ saved: { score, timeSec }, player: await ownView(player) });
 });
 
 // Errors answer in JSON too, so the game can always read them.
@@ -975,7 +990,7 @@ function refreshPuzzles() {
 }
 
 const server = app.listen(PORT, async () => {
-  console.log(`Daily Trivia backend running on http://localhost:${PORT}`);
+  console.log(`Speedronium backend running on http://localhost:${PORT}`);
   const sf = await warmEngine();
   if (sf) console.log(`Stockfish 19 (${ENGINE_FLAVOR}) warmed up and ready`);
   // One after another: the game is playable with the data it has, so none of this is in a hurry.
@@ -988,12 +1003,11 @@ const server = app.listen(PORT, async () => {
 server.keepAliveTimeout = 120000;
 server.headersTimeout = 125000;
 
-process.on('SIGINT', () => {
+async function stop() {
+  server.close();
+  await allSaved();
   shutdownEngine();
   process.exit(0);
-});
-
-process.on('SIGTERM', () => {
-  shutdownEngine();
-  process.exit(0);
-});
+}
+process.on('SIGINT', stop);
+process.on('SIGTERM', stop);

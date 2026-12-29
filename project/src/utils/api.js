@@ -23,9 +23,9 @@ async function ask(path, body) {
 
 /**
  * What went wrong, for the error page: 'offline' without internet, 'away' when the server does not answer,
- * 'fault' when it answers with a failure of its own. Anything else is about the request and has no kind.
+ * 'fault' when it answers with a failure of its own. Anything else is about the request and has no kind, only a status.
  */
-const trouble = (message, kind) => Object.assign(new Error(message), { kind });
+const trouble = (message, kind, status) => Object.assign(new Error(message), { kind, status });
 
 /** One quick look whether the server is there and ready for a run. */
 export async function serverIsUp() {
@@ -48,7 +48,7 @@ export async function api(path, body) {
   if (!answer) throw trouble('The game server is not answering. Is the backend running?', navigator.onLine ? 'away' : 'offline');
   if (!answer.ok) {
     if (answer.data.error === 'Run not found') tell('lost');
-    throw trouble(answer.data.error || 'Something went wrong on the server', answer.status >= 500 ? 'fault' : undefined);
+    throw trouble(answer.data.error || 'Something went wrong on the server', answer.status >= 500 ? 'fault' : undefined, answer.status);
   }
   return answer.data;
 }

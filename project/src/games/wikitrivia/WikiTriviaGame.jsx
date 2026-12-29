@@ -7,6 +7,7 @@ import { burst, burstFrom } from '../../effects/front';
 import { loadPicture } from './pixelate';
 import { fx, reducedMotion } from '../../effects/fx';
 import { api } from '../../utils/api';
+import { everySecond } from '../../utils/clock';
 import { EventCard, YearPlate } from './EventCard';
 import { TONES, formatYear } from './cards';
 import { useCarry } from './useCarry';
@@ -86,13 +87,13 @@ export default function WikiTriviaGame({ runId, wikiData, onComplete, onSkip, on
   useEffect(() => {
     if (finished) return undefined;
     let seconds = 0;
-    const id = setInterval(() => {
+    const stop = everySecond(() => {
       setElapsed(++seconds);
       if (seconds < MAX_TIME_SEC) return;
-      clearInterval(id);
+      stop();
       timeUp();
-    }, 1000);
-    return () => clearInterval(id);
+    });
+    return stop;
   }, [finished]);
 
   useEffect(() => {
@@ -149,7 +150,7 @@ export default function WikiTriviaGame({ runId, wikiData, onComplete, onSkip, on
     setAim(at);
     setTurned(null);
     try {
-      const answer = api('/api/wikitrivia/place', { runId, cardId: card.id, positionIndex: at, timelineIds: line.map((c) => c.id) });
+      const answer = api('/api/wikitrivia/place', { runId, cardId: card.id, positionIndex: at });
       const [data] = await Promise.all([answer, flyTo(at)]);
       if (over.current) return;
       const landed = { ...data.card, tone: card.tone };
@@ -213,7 +214,7 @@ export default function WikiTriviaGame({ runId, wikiData, onComplete, onSkip, on
       setAim(null);
       setPhase('ready');
     }
-  }, [card, dealt, finish, flyTo, line, lives, measure, misses, placed, queue.length, ready, runId, slotAt, worth]);
+  }, [card, dealt, finish, flyTo, lives, measure, misses, placed, queue.length, ready, runId, slotAt, worth]);
 
   // After the timeline changes, every card glides from where it was to where it belongs.
   useLayoutEffect(() => {
@@ -375,7 +376,7 @@ export default function WikiTriviaGame({ runId, wikiData, onComplete, onSkip, on
           <Fuse left={timerScore} max={MAX_TIMER_SCORE} rate={2} burning={!finished} />
           {!finished && <Stake value={normalizedGauntletScore} />}
         </div>
-        {!finished && <SkipButton onSkip={onSkip} />}
+        {!finished && <SkipButton onSkip={() => onSkip(false)} />}
       </div>
 
       {counted ? (
@@ -409,7 +410,7 @@ export default function WikiTriviaGame({ runId, wikiData, onComplete, onSkip, on
               </div>
             )}
           </div>
-          <p className={`placard ${note?.ok ? 'placard--good' : note?.ok === false ? 'placard--bad' : ''}`} role="status">
+          <p className={`placard ${note?.ok ? 'placard--good' : note?.ok === false ? 'placard--bad' : note ? '' : 'placard--idle'}`} role="status">
             {note?.text ?? hint}
           </p>
         </div>

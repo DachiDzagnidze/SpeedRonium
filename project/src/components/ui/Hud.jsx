@@ -3,6 +3,7 @@ import PixelIcon from './PixelIcon';
 import { Rank } from './ui';
 import { fx, onFx, reducedMotion } from '../../effects/fx';
 import { flyCoins } from '../../effects/front';
+import { isSmall } from '../../utils/phone';
 
 /** The run's score. It rolls to its new value, and wins arrive as a stream of coins. */
 export function ScorePlate({ score, rank }) {
@@ -16,7 +17,7 @@ export function ScorePlate({ score, rank }) {
     const change = score - from;
     if (!change) return undefined;
     was.current = score;
-    setPop({ change, id: performance.now() });
+    if (Math.abs(change) >= 5 || !isSmall()) setPop({ change, id: performance.now() }); // a phone does not count every second
     if (reducedMotion() || Math.abs(change) < 5) {
       setShown(score);
       return undefined;

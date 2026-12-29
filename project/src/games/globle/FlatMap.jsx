@@ -61,6 +61,14 @@ export default function FlatMap({ guesses, colorOf, onZoom, onTakeOff, onLand, r
     return [across(view.x, x) * view.zoom + w / 2, (y - view.y) * view.zoom + h / 2];
   }, [across]);
 
+  // Where the middle of the map goes, as near to `x` as it can, for a country to be well inside the frame: the arrows may point far away.
+  const showing = useCallback((country, x) => {
+    const { w, world } = map.current;
+    const room = w * (world.w > w + 2 ? 0.12 : 0.4);
+    const off = across(x, world.at([country.lng, country.lat])[0]);
+    return x + off - clamp(off, -room, room);
+  }, [across]);
+
   // Sideways the world has no end. Up and down it does.
   const fit = useCallback((v) => {
     const { h, world } = map.current;
@@ -154,7 +162,8 @@ export default function FlatMap({ guesses, colorOf, onZoom, onTakeOff, onLand, r
       canvas.height = m.h;
       canvas.style.width = `${w * pixel}px`;
       canvas.style.height = `${m.h * pixel}px`;
-      m.view = m.goal = fit({ zoom: was.zoom, x: was.x * world.w, y: was.y * world.h });
+      const last = was.zoom === 1 && live.current.guesses[0]?.country; // a phone's keyboard makes the map wider and narrower
+      m.view = m.goal = fit({ zoom: was.zoom, x: last ? showing(last, was.x * world.w) : was.x * world.w, y: was.y * world.h });
       still = 0;
       repaint();
     };
@@ -346,7 +355,7 @@ export default function FlatMap({ guesses, colorOf, onZoom, onTakeOff, onLand, r
       watch.disconnect();
       canvas.removeEventListener('wheel', wheel);
     };
-  }, [across, fit, land, project, repaint, sizeOf, zoomAt]);
+  }, [across, fit, land, project, repaint, showing, sizeOf, zoomAt]);
 
   /* ---------- Guesses ---------- */
   useEffect(() => {
@@ -366,14 +375,11 @@ export default function FlatMap({ guesses, colorOf, onZoom, onTakeOff, onLand, r
     }
     const before = guesses[1]?.country;
     const to = m.world.at([next.country.lng, next.country.lat]);
-    // Back to the whole width, with the new country well inside the frame: the arrows may point far away.
-    const room = m.w * (m.world.w > m.w + 2 ? 0.12 : 0.4);
-    const off = across(m.goal.x, to[0]);
     const from = before ? m.world.at([before.lng, before.lat]) : [m.goal.x - m.w / 2 - 12, m.world.h * 0.5];
-    go({ zoom: 1, x: m.goal.x + off - clamp(off, -room, room), y: m.world.h / 2 });
+    go({ zoom: 1, x: showing(next.country, m.goal.x), y: m.world.h / 2 }); // back to the whole width
     m.flight = { guess: next, from, start: performance.now(), time: clamp(420 + Math.hypot(across(from[0], to[0]), to[1] - from[1]) * 2, 520, 1000) };
     live.current.onTakeOff?.(next);
-  }, [across, colorOf, go, guesses, land, repaint]);
+  }, [across, colorOf, go, guesses, land, repaint, showing]);
 
   useImperativeHandle(ref, () => {
     const look = ({ lat, lng }, zoom) => {

@@ -11,7 +11,7 @@ const LINES = ['Where are we?', 'This is not the stadium…', 'Hello? Anyone?'];
 /** A wrong address: the hero has run all the way to the Moon. */
 export default function NotFound() {
   useEffect(() => {
-    document.title = 'Page not found — Chrono Trivia';
+    document.title = 'Page not found — Speedronium';
     setStage({ world: 'moon', running: false, mood: null });
     let n = 0;
     // On a narrow screen the bubble would cover the button.

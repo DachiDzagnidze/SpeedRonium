@@ -1,13 +1,15 @@
 import { useEffect, useEffectEvent, useRef, useState, useCallback } from 'react';
 import Postcard from '../../components/ui/Postcard';
 import Timeline from './Timeline';
-import { Meter, NextButton, SkipButton } from '../../components/ui/ui';
+import { Count, Meter, NextButton, SkipButton } from '../../components/ui/ui';
 import { Fuse, Stake } from '../../components/ui/Tension';
 import { useDanger } from '../../hooks/useDanger';
 import { eraForYear } from '../../scene/worlds';
 import { LAST_YEAR, clampYear, eraIndex } from './years';
 import { fx, reducedMotion, setStage } from '../../effects/fx';
 import { api } from '../../utils/api';
+import { everySecond } from '../../utils/clock';
+import { isTouch } from '../../utils/phone';
 
 const QUESTION_TIME = 30;
 const MAX_TIMER_SCORE = 200;
@@ -45,7 +47,7 @@ function Trip({ history }) {
   );
 }
 
-// Moves the year by a fixed amount. Holding it down keeps going.
+// Moves the year by a fixed amount. Holding it down keeps going. A phone only shows −1 and +1, so there it gets faster and faster.
 function StepButton({ by, onStep }) {
   const timer = useRef(null);
   const step = useRef(onStep);
@@ -58,13 +60,14 @@ function StepButton({ by, onStep }) {
     let ticks = 0;
     timer.current = setInterval(() => {
       ticks += 1;
-      if (ticks > 4) step.current(by);
+      const pace = !isTouch() || Math.abs(by) > 1 || ticks < 18 ? 1 : ticks < 40 ? 6 : 25;
+      if (ticks > 4) step.current(by * pace);
     }, 80);
   };
   return (
     <button
       type="button"
-      className="step"
+      className={`step ${Math.abs(by) > 1 ? 'step--far' : ''}`}
       aria-label={`${by > 0 ? 'Later' : 'Earlier'} by ${Math.abs(by)} ${Math.abs(by) === 1 ? 'year' : 'years'}`}
       onPointerDown={start}
       onPointerUp={stop}
@@ -73,8 +76,20 @@ function StepButton({ by, onStep }) {
       onContextMenu={(e) => e.preventDefault()}
       onClick={() => onStep(by)}
     >
-      {by > 0 ? `+${by}` : `−${-by}`}
+      {by > 0 ? '+' : '−'}<span className="step__n">{Math.abs(by)}</span>
     </button>
+  );
+}
+
+// The seconds left for this question. It stands beside the year, and on a phone in the row above the question.
+function Countdown({ left }) {
+  return (
+    <div className={`countdown countdown--${left <= 7 ? 'critical' : left <= 15 ? 'urgent' : 'calm'}`} role="timer" aria-label={`${left} seconds left`}>
+      <svg viewBox="0 0 36 36" shapeRendering="crispEdges" aria-hidden="true">
+        <rect x="2" y="2" width="32" height="32" pathLength="30" strokeDasharray={`${left} 30`} />
+      </svg>
+      <strong>{left}</strong>
+    </div>
   );
 }
 
@@ -131,7 +146,7 @@ export default function EralyGame({ runId, eventData, onComplete, onSkip, onSett
   }, [year, questionResult]);
 
   useEffect(() => {
-    if (!questionResult) inputRef.current?.select();
+    if (!questionResult && !isTouch()) inputRef.current?.select();
   }, [qIdx, questionResult]);
 
   const submitAnswer = useCallback(
@@ -155,15 +170,16 @@ export default function EralyGame({ runId, eventData, onComplete, onSkip, onSett
 
   // Total 90s timer ticks continuously until all 3 questions are finished
   useEffect(() => {
-    if (isAllDone || !currentEvent) return;
-    const id = setInterval(() => {
-      setTotalElapsed((t) => Math.min(90, t + 1));
-    }, 1000);
-    return () => clearInterval(id);
+    if (isAllDone || !currentEvent) return undefined;
+    return everySecond(() => setTotalElapsed((t) => Math.min(90, t + 1)));
   }, [currentEvent, isAllDone]);
 
   // The question still open when the 90s are gone. During a reveal that is the next one.
-  const timeUp = useEffectEvent(() => onSkip(true, { event: events[questionResult ? qIdx + 1 : qIdx], answered: history.filter((h) => h.guessedYear !== null).length, total: events.length }));
+  function skip(timedOut) {
+    const [event, ...later] = events.slice(questionResult ? qIdx + 1 : qIdx);
+    onSkip(timedOut, { event, later, answered: history.filter((h) => h.guessedYear !== null).length, total: events.length });
+  }
+  const timeUp = useEffectEvent(() => skip(true));
 
   // Auto-skip entire Eraly game when 90s total time expires while not yet finished
   useEffect(() => {
@@ -200,9 +216,8 @@ export default function EralyGame({ runId, eventData, onComplete, onSkip, onSett
 
   // Per-question 30s countdown (stops once this question is answered)
   useEffect(() => {
-    if (questionResult || isAllDone || !currentEvent) return;
-    const id = setInterval(() => setTimeLeft((prev) => Math.max(0, prev - 1)), 1000);
-    return () => clearInterval(id);
+    if (questionResult || isAllDone || !currentEvent) return undefined;
+    return everySecond(() => setTimeLeft((prev) => Math.max(0, prev - 1)));
   }, [currentEvent, isAllDone, questionResult]);
 
   const timeoutSentRef = useRef(-1);
@@ -235,18 +250,18 @@ export default function EralyGame({ runId, eventData, onComplete, onSkip, onSett
 
   const r = questionResult;
   const donePins = history.map((h, i) => ({ year: h.actualYear, label: String(i + 1), tone: 'done', title: `${h.title}, ${h.actualYear}` }));
-  const urgency = timeLeft <= 7 ? 'critical' : timeLeft <= 15 ? 'urgent' : 'calm';
 
   return (
     <div className="game eraly">
       <div className="gamebar">
         <div className="gamebar__meters">
-          <span className="chip">Question {qIdx + 1} of {events.length}</span>
+          <Count what="Question" at={qIdx + 1} of={events.length} />
           <Meter label="Answers" value={questionsScore} max={300} low={0} />
           <Fuse left={timerScore} max={MAX_TIMER_SCORE} rate={2} burning={!isAllDone} />
           {!isAllDone && <Stake value={Math.round((bestTotal / 500) * 100)} />}
         </div>
-        {!isAllDone && <SkipButton onSkip={onSkip} />}
+        {!r && <Countdown left={timeLeft} />}
+        {!isAllDone && <SkipButton onSkip={() => skip(false)} />}
       </div>
 
       {isAllDone ? (
@@ -269,12 +284,7 @@ export default function EralyGame({ runId, eventData, onComplete, onSkip, onSett
           }}
         >
           <div className="dock__row">
-            <div className={`countdown countdown--${urgency}`} role="timer" aria-label={`${timeLeft} seconds left`}>
-              <svg viewBox="0 0 36 36" shapeRendering="crispEdges" aria-hidden="true">
-                <rect x="2" y="2" width="32" height="32" pathLength="30" strokeDasharray={`${timeLeft} 30`} />
-              </svg>
-              <strong>{timeLeft}</strong>
-            </div>
+            <Countdown left={timeLeft} />
             <div className="steps">{[-100, -10, -1].map((by) => <StepButton key={by} by={by} onStep={stepYear} />)}</div>
             <label className="yearbox">
               <span className="sr-only">Year</span>
@@ -285,7 +295,8 @@ export default function EralyGame({ runId, eventData, onComplete, onSkip, onSett
                 min={1}
                 max={LAST_YEAR}
                 required
-                autoFocus
+                autoFocus={!isTouch()}
+                onFocus={(e) => e.target.select()}
                 value={year}
                 onChange={(e) => { typedRef.current = true; setYear(e.target.value); fx('key'); }}
               />

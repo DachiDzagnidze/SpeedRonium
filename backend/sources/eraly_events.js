@@ -57,7 +57,7 @@ async function fetchWikipediaDay(month, day) {
   const response = await fetch(url, {
     headers: {
       Accept: 'application/json',
-      'User-Agent': 'ChronoTrivia/1.0 (https://localhost)',
+      'User-Agent': 'TriviaGame/1.0 (https://localhost)',
     },
   });
   if (!response.ok) {

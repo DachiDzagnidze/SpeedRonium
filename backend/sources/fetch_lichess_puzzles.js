@@ -44,7 +44,7 @@ async function fetchLichessPuzzles({ saveToFile = true } = {}) {
     const res = await fetch(url, {
       headers: {
         Accept: 'application/json',
-        'User-Agent': 'ChronoTrivia/1.0 (https://localhost)',
+        'User-Agent': 'TriviaGame/1.0 (https://localhost)',
       },
     });
     if (!res.ok) {

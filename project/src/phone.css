@@ -1,0 +1,597 @@
+/* Phones. index.css draws the whole site; this file refits it for small screens.
+   A phone browser keeps up to a third of the height for its own bars, so every game has to fit in about 550 pixels:
+   the header is one slim row, --head is its height, and each game divides what is left. */
+
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: manipulation; }
+/* Pulling down too far must not reload the page and end the run. */
+html:has(.play) { overscroll-behavior-y: contain; }
+/* Bigger targets for fingers, on tablets too. */
+@media (pointer: coarse) {
+  .slider { height: 28px; }
+  .world__tools .btn { padding: 12px 12px 15px; }
+}
+/* The way out stays in sight while the settings scroll. */
+@media (max-width: 720px), (max-height: 640px) {
+  .window__head { position: sticky; z-index: 1; top: calc(var(--pad) * -1); margin: calc(var(--pad) * -1) calc(var(--pad) * -1) 0; padding: 8px var(--pad); background: var(--hull); }
+  .window .window__box { --pad: 14px; padding: var(--pad); }
+}
+
+/* ==================== Less on the screen, upright and on its side ==================== */
+@media (max-width: 720px), (max-height: 500px) {
+  /* A phone shows what it takes to play and leaves the rest to the landscape. The result card adds up the points. */
+  .fuse, .stake, .meter, .chip__what, .btn--skip .icon, .timer > span, .score > span:not(.rank), .app:has(.route) .hud__sound,
+  .step--far, .countdown svg, .timeline__years, .lamp, .pay, .sign--idle, .chess-eval-bar, .brief__source, .brief__status--idle, .thermo--off, .thermo__read span, .trail--empty,
+  .eraly:has(.reveal) .question p, .reveal__text h3, .band__flag, .band__wreck { display: none; }
+  .placard--idle { visibility: hidden; }
+  /* News takes the place of the task, so the board never moves. */
+  .brief:has(.brief__status:not(.brief__status--idle)) > :is(h2, .brief__move) { display: none; }
+  .panel .brief__status { width: 100%; margin: 0; padding: 0; background: none; font-size: 21px; line-height: 1.15; }
+  /* Two fingers zoom the planet and the map. One button brings it back. */
+  .world__tools .btn:nth-child(1), .world:not(.is-near) .world__tools .btn:nth-child(2) { display: none; }
+
+  /* Everything above the game is glass: no frames, and the sky shows through. */
+  .app:has(.route) .hud :is(.plate, .btn), .chip, .hearts, .countdown, .gamebar .btn--skip, .globle__dials .btn--skip { background: rgba(20, 32, 60, 0.62); box-shadow: none; }
+  .gamebar .btn--skip, .globle__dials .btn--skip { margin: 0 0 0 auto; padding: 3px 12px 6px; font-size: 21px; color: #ffc2bb; }
+  .plate { gap: 7px; min-height: 36px; padding: 3px 10px 4px; }
+  .chip, .hearts { min-height: 32px; margin: 0; padding: 2px 10px 4px; gap: 4px; font-size: 21px; white-space: nowrap; }
+  .hearts .icon { width: 18px; height: 18px; }
+  .gamebar__meters { display: contents; }
+
+  /* The way through the run is a thin line of five pieces, in the colours of the grades. */
+  .route { gap: 5px; }
+  .route li { flex: 1; width: auto; height: 6px; margin: 0; background: rgba(20, 32, 60, 0.62); box-shadow: none; }
+  .route li + li { margin: 0; }
+  .route li + li::before, .route li::after, .route .icon { display: none; }
+  .route .is-active { background: var(--sun); }
+  .route .rank { display: block; width: 100%; min-width: 0; height: 100%; padding: 0; font-size: 0; box-shadow: none; }
+
+  /* Eraly: the seconds stand in the middle of the row above the question. The keyboard hides that row. */
+  .gamebar { position: relative; }
+  .gamebar .countdown { display: grid; position: absolute; left: calc(50% - 26px); width: 52px; height: 32px; margin: 0; }
+  html:not([data-typing]) .dock .countdown { display: none; }
+  .countdown strong { font-size: 32px; }
+  .dock__row { flex-wrap: nowrap; }
+  .step { min-width: 46px; height: auto; align-self: stretch; padding: 0 0 4px; font-size: 40px; }
+  .steps { align-items: stretch; margin: var(--px) 0; }
+  .step__n { display: none; }
+
+  .globle .thermo { order: 0; }
+  .eraly:has(.reveal) .question { min-height: 0; padding-block: 9px 13px; }
+  .eraly:has(.reveal) .question h2 { margin: 0; }
+
+  .wordle-row { grid-template-columns: repeat(5, var(--cell)); }
+
+  /* The banner after an answer is a ribbon under the header and leaves the board alone. */
+  .band { top: calc(var(--head) + 6px); }
+  .band__body { gap: 0 14px; padding: 5px 14px 9px; box-shadow: 0 -3px 0 var(--ink), 0 3px 0 var(--ink), inset 0 4px 0 rgba(255, 255, 255, 0.35); }
+  .band__title { font-size: 40px; }
+  .band__points { padding: 0 10px 4px; font-size: 32px; }
+  .band__sub { font-size: 20px; line-height: 1.1; }
+}
+
+/* ==================== Upright ==================== */
+@media (max-width: 720px) and (min-height: 501px), (max-width: 539px) {
+  :root { --px: 3px; --head: 62px; }
+  body { font-size: 20px; }
+  .panel { padding: 16px 14px; }
+
+  /* ----- Header ----- */
+  .hud { padding: 8px 10px 0; gap: 7px 6px; min-height: 0; }
+  .hud__side { gap: 5px; }
+  .hud .btn--icon { padding: 9px 10px 12px; }
+  .plate strong { font-size: 30px; }
+  .route { padding: 0; }
+  .combo .icon { width: 20px; height: 20px; }
+  .combo strong { font-size: 26px; }
+
+  /* ----- One row above each game ----- */
+  .play { padding: 0 10px 10px; }
+  .gamebar { flex-wrap: nowrap; justify-content: center; gap: 6px; width: 100%; margin: 8px 0 12px; }
+
+  /* ----- Title screen: the hero runs between the text and the button ----- */
+  .home__hero { position: relative; padding: 0 12px 20px; }
+  .home__title { display: flex; flex-direction: column; align-items: center; min-height: calc(74svh - 36px); padding-bottom: 98px; }
+  .logo { font-size: min(18.4vw, 15.5svh, 120px); padding-top: 4px; }
+  .home__pitch { max-width: 36ch; margin: 24px 0 0; padding: 6px 14px 9px; font-size: 20px; }
+  .btn--huge { font-size: 38px; padding: 11px 28px 17px; }
+  .home__best { margin-top: 12px; }
+  .home__gap { flex: none; min-height: 18px; }
+  .purse { position: absolute; top: calc(74svh - 122px); left: calc(50% + 40px); translate: none; margin: 0; padding: 0 9px 3px; gap: 8px; min-height: 30px; font-size: 18px; }
+  .home__games { gap: 8px; }
+  .home__games li { width: auto; font-size: 21px; }
+  .home__games .postcard { display: none; }
+  .home__name { padding: 5px 10px 8px; gap: 7px; }
+  .home__more, .summary__cols { padding: 12px 10px 40px; gap: 16px; }
+  .rules__cost, .rules__row p { overflow-wrap: anywhere; }
+  .board td:nth-child(3), .board th:nth-child(3) { display: none; }
+
+  /* ----- Between two games ----- */
+  .stagecard { gap: clamp(8px, 2dvh, 20px); padding-top: clamp(6px, 3dvh, 40px); }
+  .stagecard__headline { font-size: min(15vw, 9.5dvh); gap: 12px; }
+  .stagecard__score { margin-top: 6px; font-size: 21px; padding: 2px 12px 4px; }
+  .stagecard__next { flex-direction: column; text-align: center; gap: clamp(12px, 2.4dvh, 24px); padding: 14px 14px 18px; }
+  .stagecard__picture { width: 100%; height: clamp(64px, 15dvh, 130px); }
+  .stagecard__picture .icon { right: 0; transform: scale(0.7); transform-origin: 100% 100%; }
+  .stagecard__next h2 { font-size: 48px; margin-bottom: 2px; }
+  .stagecard__next p { font-size: 21px; }
+
+  /* ----- Eraly ----- */
+  /* The question gives way: a long one scrolls inside its card, and the year stays under the thumb. */
+  .app:has(.question) { height: 100dvh; }
+  .play:has(.question), .eraly:has(.question) { min-height: 0; }
+  .question { flex: 0 1 auto; min-height: 84px; padding: 12px 14px 16px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--hull-lit) transparent; }
+  .question h2 { font-size: clamp(25px, 4.4dvh, 34px); margin-bottom: 6px; }
+  .question p { font-size: clamp(19px, 2.8dvh, 22px); line-height: 1.16; }
+  .eraly__gap { min-height: 6px; }
+  .dock { flex: none; gap: 6px; }
+  .dock__row { gap: 11px; }
+  .yearbox { padding: 2px 8px 6px; }
+  .yearbox input { width: 122px; font-size: 54px; height: 44px; }
+  .yearbox__era { font-size: 18px; line-height: 1; }
+  .dock__go { font-size: 34px; padding-inline: 20px; }
+  .timeline { width: calc(100% - 24px); height: 38px; margin: 20px 0 18px; }
+  .dock:has(.reveal) .timeline { margin: 32px 0 30px; }
+  .pin b { font-size: 20px; }
+  .pin--true b { font-size: 26px; }
+  .trip { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .trip__stop { grid-template-columns: 84px 1fr auto; padding: 0; }
+  .trip__stop .postcard { grid-column: 1; grid-row: 1 / 4; height: 100%; min-height: 66px; margin: 0; border: 0; border-right: var(--px) solid var(--ink); }
+  .trip strong { grid-area: 1 / 2; font-size: 32px; padding-left: 4px; }
+  .trip em { grid-area: 1 / 3; font-size: 28px; }
+  .trip h3, .trip p { grid-column: 2 / -1; padding-inline: 4px 10px; font-size: 18px; }
+  .reveal { grid-template-columns: 1fr auto; gap: 2px 14px; padding: 14px 14px 8px; }
+  .reveal__text { grid-column: 1 / -1; grid-row: 2; }
+  .reveal__text p { font-size: 19px; line-height: 1.12; }
+  .reveal__text h3 { font-size: 25px; margin: 0; }
+  .reveal__year { text-align: left; }
+  .reveal__year strong { font-size: 56px; }
+  .reveal .result__gain strong { font-size: 54px; }
+  .reveal .btn { margin-top: 6px; }
+
+  /* ----- Wordle ----- */
+  .wordle { --gap: 6px; --cell: clamp(24px, calc((100dvh - var(--head) - 336px) / 6), 12vw); justify-content: safe space-evenly; }
+  .slab { padding: 22px 14px 14px; }
+  .ledge { height: 58px; }
+  .sign { padding: 3px 14px 6px; font-size: 21px; }
+  .kb { width: 100%; max-width: 520px; gap: 8px; margin-top: 8px; }
+  .kb-row { gap: 6px; }
+  .kb-row:nth-child(2) { padding-inline: 5%; }
+  .kb-key { position: relative; flex: 1 1 0; width: auto; min-width: 0; height: clamp(43px, 7dvh, 56px); font-size: clamp(27px, 4.4dvh, 34px); }
+  .kb-key::before { content: ''; position: absolute; inset: -4px -3px; } /* no dead space between the keys */
+  .kb-key--wide { flex-grow: 1.55; font-size: 21px; }
+
+  /* ----- Chess: the task, the board, and below it what the engine says ----- */
+  .chess__cols { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .chess__side { display: contents; }
+  .chess__side > * { width: calc(100% - var(--px) * 2); margin-block: 0; }
+  .brief { order: -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; padding: 5px 12px 9px; }
+  .brief h2 { margin: 0; font-size: min(24px, 5.85vw); }
+  .brief p { font-size: 18px; }
+  .brief__move { white-space: nowrap; }
+  .chess-board-wrap { margin: 6px 0 14px; }
+  .chess-board { width: min(100vw - 50px, 100dvh - var(--head) - 150px, 560px); min-width: 0; }
+  .chess-coord, .chess-coord.rank { font-size: 14px; }
+  .verdict { grid-template-columns: auto 1fr; gap: 12px; padding: 10px 14px 14px; }
+  .verdict__eval { display: none; }
+
+  /* ----- WikiTrivia: two rows of cards share the height ----- */
+  .play:has(.wiki) { padding-bottom: 0; }
+  .wiki { --cgap: 34px; --plate: 32px; --ch: clamp(112px, calc((100dvh - var(--head) - 218px) / 2), 230px); --cw: round(down, min(var(--ch) * 0.86, 40vw), 2px); }
+  .ecard { padding: 9px 9px 11px; }
+  .ecard h3 { font-size: max(15px, var(--cw) * 0.12); }
+  .ecard p { font-size: max(13px, var(--cw) * 0.095); }
+  .ecard a { font-size: max(13px, var(--cw) * 0.092); }
+  .ecard__picture { margin-top: 3px; }
+  .desk { display: flex; flex-direction: column-reverse; align-items: center; gap: 16px; padding-top: 0; }
+  .desk--done { flex-direction: column; justify-content: flex-end; }
+  .placard { align-self: center; max-width: none; margin: 0; padding: 2px 10px 5px; font-size: min(18px, 4.75vw); white-space: nowrap; }
+  .shelf { height: 24px; }
+  .shelf span { font-size: 20px; }
+  .line { width: calc(100% + 20px); margin-inline: -10px; padding-block: 22px 14px; --rail: calc(14px + var(--plate) / 2 - 7px); }
+  .yplate { min-width: 80px; margin-top: 12px; padding-top: 3px; font-size: 27px; }
+  .wiki .result { display: block; min-height: 0; }
+  .wiki .result__row { margin-bottom: 10px; }
+  .wiki .result .btn { width: calc(100% - var(--px) * 2); }
+
+  /* ----- Globle: gauges, hero, planet and the box to type in ----- */
+  .globle { --orb: min(88vw, calc((100dvh - var(--head) - 172px) / 1.05)); }
+  .globle__dials { width: 100%; flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: 8px; min-height: 32px; margin: 8px 0 0; }
+  .globle__dials .btn--skip { align-self: center; }
+  .thermo { flex: 0 1 auto; min-width: 0; flex-direction: row; align-items: center; gap: 14px; height: 32px; margin: 0; padding: 0 12px 2px 14px; background: rgba(20, 32, 60, 0.62); box-shadow: none; }
+  .thermo__tube { width: min(96px, 24vw); padding: 3px 3px 3px 26px; }
+  .thermo__tube i { height: 10px; }
+  .thermo__bulb { width: 28px; top: -5px; bottom: -5px; outline-width: 3px; }
+  .thermo__tube b { left: calc(26px + (100% - 29px) * var(--at)); }
+  .thermo__read { min-width: 0; flex: 1; }
+  .thermo__read strong { margin: 0; font-size: 26px; line-height: 0.9; white-space: nowrap; }
+  .world { width: 100%; height: calc(var(--orb) * 1.03); margin-top: 52px; }
+  .world .world__spot { top: 0; }
+  .world__tools { bottom: 0; }
+  .world__tools .btn { padding: 11px 11px 14px; }
+  .hunt { gap: 8px; margin-top: 8px; }
+  .hunt__field { padding: 0 12px; gap: 9px; }
+  .hunt input { font-size: 28px; }
+  .hunt .btn { padding-inline: 14px; }
+  .hunt__list { bottom: calc(100% + 9px); max-height: 38dvh; }
+  .hunt__list button { padding: 9px 14px 11px; font-size: 23px; }
+  .globle__side { padding-top: 12px; }
+  .trail button { min-height: 46px; }
+  .globle:has(.world--flat) { --map-h: clamp(170px, calc(100dvh - var(--head) - 192px), 520px); }
+  .world--flat { width: 100%; height: auto; margin-top: 0; padding: 56px var(--px) 4px; }
+  .world--flat .world__tools { display: flex; left: 2px; bottom: calc(100% + 9px); }
+  .flatmap .world__label { padding: 5px 9px 4px; }
+  .flatmap .world__label strong { font-size: 24px; }
+  .flatmap .world__label span { display: none; } /* the list below says how far */
+
+  /* ----- What the hero shouts, and the banner after an answer ----- */
+  .bubble span { font-size: 26px; }
+  .result__wreck { display: none; } /* the banner has shown it, and the card needs the room */
+
+  /* ----- Time's up: the clock sits on top of the words, and everything below it stacks ----- */
+  .timeup { --ch: 168px; --cw: 128px; gap: 14px; padding-bottom: 0; justify-content: flex-start; }
+  .timeup__title { flex-wrap: wrap; font-size: min(25vw, 112px); gap: 0 14px; }
+  .timeup__clock { --dot: 1.5px; order: -1; margin: 0 30% -4px; }
+  .timeup__word { padding-bottom: 14px; }
+  .timeup__panel { padding: 22px 14px 14px; }
+  .timeup__body { flex-direction: column; align-items: stretch; gap: 16px; min-height: 0; }
+  .timeup__answer { flex-direction: column; text-align: center; gap: 14px; }
+  .timeup__answer--wide { flex-direction: column-reverse; align-items: center; }
+  .timeup__answer--slim { flex-direction: row; text-align: left; gap: 20px; }
+  .miniboard { grid-template-columns: repeat(8, 20px); grid-auto-rows: 20px; margin: 8px; }
+  .timeup__answer h2 { font-size: 50px; margin-bottom: 6px; }
+  .timeup__answer p, .timeup__answer .timeup__note { font-size: 20px; }
+  .timeup__wait { text-align: center; }
+  .timeup__cost { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; padding: 8px 14px 10px; }
+  .timeup__cost strong { font-size: 46px; }
+  .timeup__stamp .rank { min-width: 42px; height: 40px; font-size: 40px; padding-bottom: 4px; }
+  .timeup__spot { min-height: 0; }
+  .timeup__go { position: sticky; z-index: 2; bottom: 10px; margin-top: 12px; min-height: 60px; }
+  .tiles { gap: 9px; }
+  .tiles span { width: min(54px, 14vw); height: min(54px, 14vw); font-size: min(48px, 12vw); padding-bottom: 4px; }
+  .timeup__map .pixelmap { width: min(320px, 74vw); }
+  .timeup__postcard { width: min(280px, 100%); height: 110px; }
+
+  /* ----- Results ----- */
+  .summary__top { flex-direction: column; gap: 14px; padding: 8px 12px 0; }
+  .summary__score { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 12px 18px; }
+  .summary__score > div { display: contents; }
+  .summary__record { grid-column: 1 / -1; grid-row: 1; justify-self: center; margin: 0; font-size: 38px; }
+  .summary__score h1 { font-size: min(24vw, 104px); }
+  .summary__score h1 span { font-size: 32px; }
+  .summary__score p { grid-column: 1 / -1; justify-self: center; margin: 6px 0 0; font-size: 20px; text-align: center; }
+  .rank--big { min-width: 76px; height: 76px; font-size: 74px; }
+  .summary__actions { grid-template-columns: 1.35fr 1fr; gap: 4px; width: min(420px, 100%); }
+  .summary__actions .btn { padding: 10px 8px 14px; font-size: min(24px, 6.2vw); white-space: nowrap; }
+  .summary__actions .btn--huge { font-size: 32px; gap: 10px; }
+  .summary__gap { height: max(120px, calc(74svh - 240px)); }
+  .splits table { font-size: 19px; }
+  .splits th { font-size: 18px; }
+  .splits th, .splits td { padding: 7px 4px; }
+  .splits td:first-child { white-space: nowrap; }
+  .splits td .icon { width: 17px; height: 17px; margin-right: 4px; vertical-align: -2px; }
+  .splits td:nth-child(3) { font-size: 23px; }
+
+  /* ----- Error pages and settings ----- */
+  .away { top: 48px; bottom: auto; white-space: nowrap; }
+  .oops__card h1 { font-size: 36px; }
+  .oops__actions .btn { flex: 1 1 auto; }
+  .window { padding: 8px; }
+  .window section { margin-top: 12px; }
+  .slider { width: 160px; }
+}
+
+/* The narrowest phones. */
+@media (max-width: 345px) {
+  .dock__row { gap: 8px; }
+  .yearbox input { width: 98px; font-size: 46px; }
+  .step { min-width: 40px; }
+  .dock__go { padding-inline: 14px; font-size: 32px; }
+  .hunt input::placeholder { font-size: 23px; }
+}
+
+/* Phones with little height: all of the time's up panel fits above the button. */
+@media (max-width: 720px) and (max-height: 860px) and (min-height: 501px), (max-width: 539px) and (max-height: 860px) {
+  .timeup { gap: 8px; }
+  .timeup__title { font-size: min(21vw, 96px); }
+  .timeup__word { padding-bottom: 10px; }
+  .timeup__panel { padding-top: 16px; }
+  .timeup__body, .timeup__answer { gap: 10px; }
+  .timeup__map { padding: 4px; }
+  .timeup__map .pixelmap { width: min(250px, 56vw); }
+  .timeup__answer h2 { font-size: 44px; margin-bottom: 2px; }
+}
+@media (max-width: 720px) and (max-height: 720px) and (min-height: 501px), (max-width: 539px) and (max-height: 720px) {
+  .timeup__clock { --dot: 1px; }
+  .timeup__title { font-size: min(18vw, 84px); }
+  .timeup__postcard { height: 76px; }
+  .timeup__map .pixelmap { width: 44vw; }
+}
+@media (max-width: 720px) and (max-height: 600px) and (min-height: 501px), (max-width: 539px) and (max-height: 600px) {
+  .timeup__title { flex-wrap: nowrap; font-size: min(15.5vw, 60px); gap: 0 12px; }
+  .timeup__clock { --dot: 0.75px; order: 0; margin: 0; }
+}
+
+/* ==================== On its side ==================== */
+/* Wide and very low: every game gets two columns, the thing to look at on the left and the controls on the right. */
+@media (max-height: 500px) and (min-width: 540px) {
+  :root { --px: 3px; --head: 50px; }
+  body { font-size: 19px; }
+  .panel { padding: 12px 14px; }
+
+  .hud { grid-template-columns: auto 1fr auto; min-height: 0; padding: 6px 12px 0; gap: 10px; }
+  .hud__side { gap: 6px; }
+  .hud__side--end { grid-column: 3; }
+  .hud .btn--icon { padding: 8px 10px 11px; }
+  .plate strong { font-size: 29px; }
+  .route { grid-row: 1; grid-column: 2; justify-self: center; width: min(240px, 100%); padding: 0; }
+  .combo .icon { width: 20px; height: 20px; }
+  .combo strong { font-size: 26px; }
+
+  .play { padding: 0 12px 8px; }
+  .game { max-width: 1000px; }
+  .gamebar { grid-area: bar; flex-wrap: nowrap; justify-content: flex-start; gap: 6px; width: 100%; margin: 6px 0; }
+  .result { width: 100%; margin: var(--px) 0; }
+  .result__row { margin-bottom: 8px; }
+  .result__title { font-size: 29px; margin-bottom: 4px; }
+  .result__gain strong { font-size: 54px; }
+  .result__wreck, .wiki .result__wreck { display: none; }
+
+  /* ----- Title screen ----- */
+  .home__hero { position: relative; padding: 0 16px 16px; }
+  .home__title { display: flex; flex-direction: column; align-items: center; min-height: calc(74svh - 34px); padding-bottom: 78px; }
+  .logo { font-size: clamp(64px, 25svh, 110px); padding-top: 0; }
+  .home__pitch { margin: 20px 0 0; padding: 3px 14px 6px; font-size: 19px; line-height: 1.15; }
+  .btn--huge { font-size: 34px; padding: 8px 26px 13px; }
+  .home__best { margin-top: 10px; }
+  .home__gap { flex: none; min-height: 14px; }
+  .purse { position: absolute; top: calc(74svh - 116px); left: calc(50% + 46px); translate: none; margin: 0; padding: 0 9px 3px; gap: 8px; min-height: 28px; font-size: 18px; }
+  .home__games { gap: 8px; }
+  .home__games li { font-size: 20px; }
+  .home__games .postcard { display: none; }
+  .home__more, .summary__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 12px 12px 30px; }
+  .rules__cost, .rules__row p { overflow-wrap: anywhere; }
+
+  /* ----- Between two games: what was, and beside it what comes ----- */
+  .stagecard { gap: 10px; padding-top: 4px; width: 100%; }
+  .stagecard__prev { flex-direction: row; gap: 16px; }
+  .stagecard__headline { font-size: 46px; gap: 12px; }
+  .stagecard__headline .icon { width: 30px; height: 30px; }
+  .stagecard__score { margin: 0; padding: 2px 12px 4px; font-size: 21px; }
+  .stagecard__next { gap: 28px; padding: 14px 24px 18px 18px; }
+  .stagecard__picture { width: 200px; height: 104px; }
+  .stagecard__picture .icon { transform: scale(0.7); transform-origin: 100% 100%; }
+  .stagecard__next h2 { font-size: 46px; margin-bottom: 2px; }
+  .stagecard__next p { font-size: 20px; }
+  .stagecard__bar { height: 16px; }
+  .stagecard__hint { font-size: 18px; }
+
+  /* ----- Eraly ----- */
+  .eraly:has(.question) { display: grid; grid-template: 'bar bar' auto 'ask dock' calc(100dvh - var(--head) - 56px) / minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 0 18px; }
+  .question { grid-area: ask; max-height: 100%; width: auto; margin: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--hull-lit) transparent; }
+  .question h2 { font-size: 28px; margin-bottom: 6px; }
+  .question p { font-size: 20px; line-height: 1.15; }
+  .eraly__gap, .eraly__gap:has(~ .dock .reveal) { display: none; }
+  .dock { gap: 4px; width: 100%; }
+  .eraly:has(.question) .dock { grid-area: dock; }
+  .dock__row { gap: 9px; }
+  .yearbox { padding: 0 6px 4px; }
+  .yearbox input { width: clamp(92px, 14.5vw, 128px); height: 42px; font-size: 46px; }
+  .yearbox__era { font-size: 17px; line-height: 1; }
+  .dock__go { padding-inline: 16px; font-size: 32px; }
+  .timeline { width: calc(100% - 24px); height: 38px; margin: 22px 0 12px; }
+  .dock:has(.reveal) .timeline { margin: 30px 0 28px; }
+  .pin b { font-size: 20px; }
+  .pin--true b { font-size: 25px; }
+  .reveal { grid-template-columns: auto 1fr auto; gap: 0 14px; padding: 8px 14px 6px; }
+  .reveal__year strong { font-size: 46px; min-width: 0; }
+  .reveal__year span { font-size: 17px; }
+  .reveal__text h3 { font-size: 23px; margin: 0; }
+  .reveal__text p { font-size: 18px; line-height: 1.1; }
+  .reveal .btn { margin-top: 3px; padding-block: 4px 7px; }
+  .trip { gap: 12px; margin-bottom: 8px; }
+  .trip__stop .postcard { height: 56px; margin-bottom: 4px; }
+  .trip strong { font-size: 32px; }
+  .trip em { font-size: 28px; }
+  .trip h3, .trip p { font-size: 18px; }
+
+  /* ----- Wordle: the stone, and the keys beside it ----- */
+  .wordle { --gap: 5px; --cell: calc((100dvh - var(--head) - 106px) / 6); display: grid; grid-template: 'bar bar' auto 'slab sign' minmax(0, 1fr) 'slab keys' auto / auto minmax(0, 1fr); gap: 0 18px; }
+  .slab { grid-area: slab; padding: 16px 12px 10px; }
+  .ledge { grid-area: sign; align-self: end; height: auto; margin: 0; }
+  .ledge .backdrop { display: none; }
+  .sign { margin: 0; padding: 3px 14px 6px; font-size: 20px; }
+  .kb { grid-area: keys; align-self: center; width: 100%; max-width: 540px; margin: 12px auto 0; gap: 8px; }
+  .kb-row { gap: 6px; }
+  .kb-row:nth-child(2) { padding-inline: 5%; }
+  .kb-key { position: relative; flex: 1 1 0; width: auto; min-width: 0; height: clamp(38px, 13dvh, 50px); font-size: 28px; }
+  .kb-key::before { content: ''; position: absolute; inset: -4px -3px; }
+  .kb-key--wide { flex-grow: 1.55; font-size: 21px; }
+  .wordle .result { grid-area: keys; margin: 8px 0 0; }
+
+  /* ----- Chess ----- */
+  .chess { display: grid; grid-template: 'board bar' auto 'board side' minmax(0, 1fr) / auto minmax(0, 1fr); gap: 0 16px; }
+  .chess__cols { display: contents; }
+  .chess-board-wrap { grid-area: board; margin: 13px 9px 0; }
+  .chess-board { width: calc(100dvh - var(--head) - 32px); min-width: 0; box-shadow: 0 0 0 6px #6b4682, 0 0 0 9px var(--ink); }
+  .chess-coord, .chess-coord.rank { font-size: 13px; }
+  .chess__side { grid-area: side; width: 100%; max-height: calc(100dvh - var(--head) - 54px); align-content: start; gap: 8px; overflow-y: auto; scrollbar-width: none; }
+  .chess__side .panel { margin-inline: var(--px); }
+  .brief { padding: 8px 12px 13px; }
+  .brief h2 { margin: 0; font-size: 26px; }
+  .brief p, .verdict p { font-size: 18px; line-height: 1.15; }
+  .verdict { grid-template-columns: auto 1fr; gap: 12px; padding: 10px 14px 14px; }
+  .verdict__eval { display: none; }
+  .chess__side .result .btn--go { position: sticky; bottom: 6px; z-index: 1; } /* the list of moves scrolls under it */
+
+  /* ----- WikiTrivia: the deck, and beside it the timeline ----- */
+  .play:has(.wiki) { padding-bottom: 0; }
+  .wiki { --cgap: 34px; --plate: 30px; --ch: clamp(112px, calc(100dvh - var(--head) - 150px), 220px); --cw: round(down, calc(var(--ch) * 0.84), 2px); max-width: none; }
+  .wiki:not(:has(.desk--done)) { display: grid; grid-template: 'bar bar' auto 'pile line' minmax(0, 1fr) / auto minmax(0, 1fr); align-items: center; gap: 0 22px; }
+  .wiki .gamebar { width: auto; margin-bottom: 8px; }
+  .ecard { padding: 8px 9px 10px; }
+  .ecard h3 { font-size: max(15px, var(--cw) * 0.115); }
+  .ecard p { font-size: max(13px, var(--cw) * 0.09); }
+  .ecard a { font-size: max(13px, var(--cw) * 0.09); }
+  .ecard__picture { margin-top: 3px; }
+  .desk:not(.desk--done) { display: contents; }
+  .pile { grid-area: pile; z-index: 4; margin: 16px 0 0 6px; align-self: start; }
+  .desk--up .pile { z-index: 6; }
+  .placard { position: absolute; z-index: 3; top: 4px; right: 0; max-width: calc(100% - 250px); margin: var(--px) 80px var(--px) 0; pointer-events: none; padding: 1px 10px 4px; font-size: 18px; line-height: 1.05; }
+  .wiki:not(:has(.desk--done)) .shelf { display: none; }
+  .line { grid-area: line; align-self: start; width: auto; min-width: 0; margin: 0 -12px 0 0; padding-block: 16px 14px; --rail: calc(14px + var(--plate) / 2 - 7px); }
+  .yplate { min-width: 80px; margin-top: 11px; padding-top: 2px; font-size: 26px; }
+  .wiki:has(.desk--done) .line { width: calc(100% + 24px); margin-inline: -12px; }
+  .desk--done { min-height: 0; }
+  .wiki .result { padding: 14px 18px 16px; gap: 22px; }
+
+  /* ----- Globle: the planet, and beside it the gauges and the box ----- */
+  .globle, .globle:has(.world--flat) { --orb: min(100dvh - var(--head) - 66px, 44vw); --map-w: 100%; --map-h: calc(100dvh - var(--head) - 72px); display: grid; grid-template: 'world dials' auto 'world hunt' auto 'world side' minmax(0, 1fr) / minmax(0, 1fr) minmax(270px, 42vw); align-items: start; gap: 0 14px; }
+  .globle > .world { grid-area: world; align-self: start; width: 100%; height: auto; min-height: 0; margin: 0; padding: 0 var(--px); }
+  .world .world__frame { height: calc(100dvh - var(--head) - 14px); min-height: 0; }
+  .world .world__spot { top: 48px; }
+  .world .world__tools, .world--flat .world__tools { display: grid; left: 0; right: auto; bottom: 6px; }
+  .world__tools .btn { padding: 11px 11px 14px; }
+  .globle > .world--flat { padding-top: 52px; }
+  .world--flat .world__frame { height: auto; }
+  .world--flat .world__tools { left: 10px; bottom: 10px; }
+  .globle .globle__dials { grid-area: dials; justify-self: stretch; flex-flow: row nowrap; align-items: center; justify-content: flex-start; gap: 6px; width: 100%; height: auto; min-height: 32px; margin: 6px 0 0; padding: 0; }
+  .globle__dials .btn--skip { align-self: center; }
+  .globle .thermo { flex: 0 1 auto; max-width: none; min-width: 0; flex-direction: row; align-items: center; gap: 14px; height: 32px; margin: 0; padding: 0 12px 2px 14px; background: rgba(20, 32, 60, 0.62); box-shadow: none; }
+  .thermo__tube { flex-direction: row; width: 90px; padding: 3px 3px 3px 26px; }
+  .thermo__tube i { flex: 1; height: 10px; }
+  .thermo__bulb { left: -6px; right: auto; width: 28px; height: auto; top: -5px; bottom: -5px; outline-width: 3px; }
+  .thermo__tube b { left: calc(26px + (100% - 29px) * var(--at)); right: auto; top: -7px; bottom: -7px; width: 4px; height: auto; }
+  .thermo__read { min-width: 0; flex: 1; }
+  .thermo__read strong { margin: 0; font-size: 24px; line-height: 0.9; white-space: nowrap; }
+  .globle .hunt { grid-area: hunt; justify-self: stretch; align-self: start; width: 100%; margin: 6px 0 0; gap: 8px; }
+  .hunt__field { padding: 0 12px; gap: 9px; }
+  .hunt input { font-size: 27px; }
+  .hunt input::placeholder { font-size: 22px; }
+  .hunt .btn { padding: 8px 13px 11px; }
+  .hunt__list { top: calc(100% + 9px); bottom: auto; max-height: calc(100dvh - var(--head) - 170px); }
+  .hunt__list button { padding: 8px 14px 10px; font-size: 21px; }
+  .globle .globle__side { grid-area: side; justify-self: stretch; align-self: start; position: relative; width: 100%; min-width: 0; padding-top: 8px; gap: 8px; }
+  .globle .globle__side .result { position: static; width: calc(100% - var(--px) * 2); max-height: none; margin: var(--px); padding: 10px 14px 12px; }
+  .globle__side .result__title { font-size: 27px; }
+  .globle__side .sums { flex-flow: row wrap; gap: 0 14px; }
+  .globle__known { margin-bottom: 6px; }
+  .globle__known img { width: 52px; height: 52px; }
+  .trail { padding: 8px 10px 10px; }
+  .trail h2 { font-size: 23px; margin-bottom: 5px; }
+  .trail p { font-size: 18px; line-height: 1.15; }
+  .trail ol, .globle--done .trail ol { max-height: none; }
+  .flatmap .world__label strong { font-size: 23px; }
+
+  /* ----- What the hero shouts, and the banner after an answer ----- */
+  .bubble span { font-size: 25px; }
+
+  /* ----- Time's up ----- */
+  .timeup { --ch: 150px; --cw: 116px; gap: 4px; padding: 0; justify-content: flex-start; }
+  .timeup__title { margin: 0; font-size: 58px; gap: 0 12px; }
+  .timeup__clock { --dot: 0.75px; margin-bottom: 0; }
+  .timeup__word { padding-bottom: 14px; }
+  .timeup__spot { min-height: 0; }
+  .timeup__panel { padding: 14px 16px 10px; }
+  .timeup__body { gap: 18px; min-height: 0; }
+  .timeup__answer, .timeup__answer--wide { gap: 18px; }
+  .timeup__answer h2 { margin: 0 0 4px; font-size: 40px; }
+  .timeup__answer p, .timeup__answer .timeup__note { font-size: 19px; }
+  .timeup__cost { min-width: 130px; padding: 8px 14px 10px; gap: 4px; }
+  .timeup__cost strong { font-size: 44px; }
+  .timeup__stamp .rank { min-width: 44px; height: 40px; font-size: 40px; padding-bottom: 4px; }
+  .timeup__go { position: sticky; z-index: 2; bottom: 6px; min-height: 50px; margin-top: 8px; }
+  .timeup__go .btn { padding-block: 7px 10px; }
+  .timeup__postcard { width: 180px; height: 112px; }
+  .timeup__map .pixelmap { width: 210px; }
+  .miniboard { grid-template-columns: repeat(8, 17px); grid-auto-rows: 17px; margin: 8px; }
+  .tiles { gap: 8px; }
+  .tiles span { width: 46px; height: 46px; font-size: 40px; padding-bottom: 4px; }
+
+  /* ----- Results, error pages, settings ----- */
+  .summary__top { flex-wrap: nowrap; justify-content: space-between; gap: 16px 24px; width: min(900px, 100%); margin: 0 auto; padding: 8px 14px; }
+  .summary__score { gap: 18px; }
+  .summary__record { margin-bottom: 8px; font-size: 32px; }
+  .summary__score h1 { font-size: 78px; }
+  .summary__score h1 span { font-size: 28px; }
+  .summary__score p { margin-top: 16px; font-size: 19px; }
+  .rank--big { min-width: 76px; height: 76px; font-size: 74px; }
+  .summary__actions { flex: none; gap: 2px; }
+  .summary__actions .btn { padding: 7px 14px 11px; font-size: 23px; }
+  .summary__actions .btn--huge { font-size: 30px; }
+  .summary__gap { height: max(70px, calc(74svh - 130px)); }
+  .splits table { font-size: 18px; }
+  .splits th { font-size: 17px; }
+  .splits th, .splits td { padding: 6px 4px; }
+  .splits td:first-child { white-space: nowrap; }
+  .splits td .icon { width: 16px; height: 16px; margin-right: 3px; vertical-align: -2px; }
+  .board td:nth-child(3), .board th:nth-child(3) { display: none; }
+  .oops { padding: 4px 20px 14px; }
+  .away { top: 8px; bottom: auto; white-space: nowrap; }
+  .oops__code { font-size: 96px; }
+  .oops__card { margin-top: 14px; padding: 12px 18px 16px; }
+  .oops__card h1 { font-size: 32px; }
+  .oops__actions { margin-top: 10px; }
+  .window { padding: 6px; }
+}
+
+/* ==================== The keyboard is open (utils/phone.js) ==================== */
+@media (max-width: 720px) and (min-height: 501px), (max-width: 539px) {
+  [data-typing] .app:has(.globle, .question) { --head: 50px; }
+  [data-typing] .app:has(.globle, .question) .route, [data-typing] .globle :is(.globle__dials, .world__tools), [data-typing] .eraly:has(.question) :is(.gamebar, .timeline, .steps) { display: none; }
+  [data-typing] .app:has(.question) { height: var(--seen); min-height: 0; }
+  [data-typing] .question { margin-top: 8px; padding-block: 8px 12px; }
+  [data-typing] .globle { --orb: min(92vw, calc((var(--seen) - var(--head) - 112px) / 1.05)); }
+  [data-typing] .globle:has(.world--flat) { --map-h: calc(var(--seen) - var(--head) - 88px); }
+  [data-typing] .world:not(.world--flat) { margin-top: 42px; }
+  [data-typing] .world--flat { padding-top: 10px; }
+  [data-typing] .hunt__list { max-height: calc(var(--seen) - var(--head) - 74px); }
+}
+/* On its side a phone has room for the box and the names under it, and nothing more. */
+@media (max-height: 500px) and (min-width: 540px) {
+  [data-typing] .app:has(.globle, .question) .hud, [data-typing] .globle :is(.globle__dials, .globle__side, .world__tools), [data-typing] .eraly:has(.question) :is(.gamebar, .timeline, .steps) { display: none; }
+  [data-typing] .globle, [data-typing] .globle:has(.world--flat) { display: flex; flex-direction: column; }
+  [data-typing] .globle .hunt { order: -1; }
+  [data-typing] .hunt__list { max-height: calc(var(--seen) - 78px); }
+  [data-typing] .hunt__list button { padding-block: 5px 7px; }
+  [data-typing] .app:has(.question) { height: var(--seen); min-height: 0; }
+  [data-typing] .play:has(.question) { padding-block: 0; }
+  [data-typing] .eraly:has(.question) { grid-template: 'ask dock' var(--seen) / minmax(0, 1fr) minmax(0, 1.1fr); }
+  [data-typing] .question { padding-block: 8px 12px; }
+}
+
+/* The lowest ones on their side. */
+@media (max-height: 345px) and (min-width: 540px) {
+  .timeup { --ch: 122px; --cw: 98px; }
+  .timeup__title { font-size: 48px; }
+  .timeup__word { padding-bottom: 10px; }
+  .timeup__panel { padding-block: 10px 6px; }
+  .timeup__go { margin-top: 5px; }
+  .miniboard { grid-template-columns: repeat(8, 14px); grid-auto-rows: 14px; margin: 6px; }
+  .timeup__postcard { height: 98px; }
+  .timeup__map .pixelmap { width: 180px; }
+  .timeup .ecard p { display: none; }
+
+  .logo { font-size: 66px; }
+  .home__pitch { margin-top: 14px; }
+  .home__title { padding-bottom: 66px; }
+  .purse { top: calc(74svh - 80px); left: calc(50% + 52px); }
+  .home__gap { min-height: 6px; }
+  .btn--huge { font-size: 31px; padding-block: 6px 11px; }
+}
+
+/* The narrowest ones on their side: hearts, fuse and stake do not fit on one line. */
+@media (max-height: 500px) and (min-width: 540px) and (max-width: 740px) {
+  .chess .stake { display: none; }
+}
+
+/* ---------- The narrowest phones ---------- */
+@media (max-width: 374px) {
+  /* The points of each game are enough. The best ones so far have no room next to them. */
+  .splits th:nth-child(4), .splits td:nth-child(4) { display: none; }
+  .board th, .board td { padding-inline: 4px; }
+  .board td:first-child, .board th:first-child { padding-left: 14px; }
+  .board__you { margin-left: 0; }
+  .account { gap: 6px; margin-top: 6px; }
+  .account .input { padding-block: 5px 6px; font-size: 22px; }
+  .account__note { font-size: 18px; }
+}

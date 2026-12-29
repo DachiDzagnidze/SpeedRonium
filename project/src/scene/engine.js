@@ -9,6 +9,7 @@ import { Doom } from './doom';
 import { BREAKS } from './wreckage';
 import { fx, onFx, reducedMotion, stage } from '../effects/fx';
 import { getSettings } from '../utils/settings';
+import { screenSize } from '../utils/phone';
 
 const CONFETTI = ['#ffcf3f', '#ff6259', '#4fd17a', '#58c7f3', '#fdf3dc', '#ff8fab'];
 const HOME_ERA_SECONDS = 7;
@@ -135,12 +136,14 @@ export class Engine {
   }
 
   resize() {
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
+    const { w: vw, h: vh, low } = screenSize();
+    const size = `${vw} ${vh} ${low}`;
+    if (size === this.size) return; // a phone reports every slide of its address bar
+    this.size = size;
     this.scale = Math.max(2, Math.round(Math.min(vh / 225, vw / 230)));
     this.w = Math.ceil(vw / this.scale);
     this.h = Math.ceil(vh / this.scale);
-    this.G = Math.floor(this.h * 0.74);
+    this.G = Math.floor((low / this.scale) * 0.74); // where the hero stands, clear of the browser's bars
     this.canvas.width = this.w;
     this.canvas.height = this.h;
     this.canvas.style.width = `${this.w * this.scale}px`;
@@ -858,15 +861,13 @@ export class Engine {
     }
     this.paint(this.ga, this.doom ?? this.current);
     if (this.previous) {
-      // Dissolve between worlds through an ordered-dither mask.
+      // One world fades into the other.
       this.paint(this.gb, this.previous);
       g.drawImage(this.bufB, 0, 0);
-      this.ga.globalCompositeOperation = 'destination-in';
-      this.ga.fillStyle = dither(this.ga, '#000000', this.mix);
-      this.ga.fillRect(0, 0, w, h);
-      this.ga.globalCompositeOperation = 'source-over';
+      g.globalAlpha = this.mix;
     }
     g.drawImage(this.bufA, 0, 0);
+    g.globalAlpha = 1;
 
     // Evening falls over the landscape as the time runs out. Night scenes only dim a little.
     const shade = Math.round(this.dusk * (this.art(this.current).day ? 1 : 0.4) * 12) / 12;

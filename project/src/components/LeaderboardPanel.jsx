@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Rank } from './ui/ui';
 import { api } from '../utils/api';
+import { usePlayer } from '../utils/player';
 import { formatTime } from '../utils/scoring';
 import { REGIONS } from '../utils/settings';
 
-
-export default function LeaderboardPanel({ refreshKey = 0, defaultRegion = 'Georgia' }) {
+/** `onAccount` opens the account window. */
+export default function LeaderboardPanel({ refreshKey = 0, defaultRegion = 'Georgia', onAccount }) {
+  const player = usePlayer();
   const [scope, setScope] = useState('global');
   const [region, setRegion] = useState(defaultRegion);
   const [entries, setEntries] = useState([]);
@@ -26,7 +28,7 @@ export default function LeaderboardPanel({ refreshKey = 0, defaultRegion = 'Geor
         if (active) setLoading(false);
       });
     return () => { active = false; };
-  }, [scope, region, refreshKey]);
+  }, [scope, region, refreshKey, player?.name]);
 
   return (
     <div className="panel board">
@@ -59,9 +61,9 @@ export default function LeaderboardPanel({ refreshKey = 0, defaultRegion = 'Geor
             </thead>
             <tbody>
               {entries.map((entry, idx) => (
-                <tr key={entry.id} className={idx < 3 ? `place-${idx + 1}` : ''}>
+                <tr key={entry.id} className={`${idx < 3 ? `place-${idx + 1}` : ''} ${entry.playerName === player?.name ? 'is-me' : ''}`}>
                   <td>{idx + 1}</td>
-                  <td>{entry.playerName}</td>
+                  <td>{entry.playerName}{entry.playerName === player?.name && <span className="board__you">you</span>}</td>
                   <td>{entry.region}</td>
                   <td>{formatTime(entry.totalTimeSec)}</td>
                   <td><strong>{entry.totalScore}</strong></td>
@@ -70,6 +72,14 @@ export default function LeaderboardPanel({ refreshKey = 0, defaultRegion = 'Geor
               ))}
             </tbody>
           </table>
+        </div>
+      )}
+
+      {player?.best && <p className="board__me">Your best: {player.best.score}, number {player.best.place} in the world</p>}
+      {player === null && (
+        <div className="board__me">
+          <p>Sign up to get your own name on this board.</p>
+          <button type="button" className="tab" onClick={onAccount}>Sign up or log in</button>
         </div>
       )}
     </div>

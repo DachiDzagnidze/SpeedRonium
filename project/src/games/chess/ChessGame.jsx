@@ -1,13 +1,15 @@
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { Chess } from 'chess.js';
 import ChessPiece from './ChessPiece';
-import { Hearts, NextButton, SkipButton } from '../../components/ui/ui';
+import { Count, Hearts, NextButton, SkipButton } from '../../components/ui/ui';
 import { Fuse, Stake } from '../../components/ui/Tension';
 import { useDanger } from '../../hooks/useDanger';
+import { useInSight } from '../../hooks/useInSight';
 import Wreck from '../../components/ui/Wreck';
 import { burstFrom } from '../../effects/front';
-import { fx } from '../../effects/fx';
+import { fx, reducedMotion } from '../../effects/fx';
 import { api } from '../../utils/api';
+import { everySecond } from '../../utils/clock';
 
 const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 const RANKS = ['8', '7', '6', '5', '4', '3', '2', '1'];
@@ -84,6 +86,13 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip, onSett
   const [elapsed, setElapsed] = useState(0);
   const autoSkippedRef = useRef(false);
   const allPuzzlesDone = Boolean(finished && puzzleIdx + 1 >= puzzles.length);
+
+  // On a phone the result is below the board, so the page goes there, and back up for the next puzzle.
+  const resultRef = useRef(null);
+  useInSight(resultRef, Boolean(finished));
+  useEffect(() => {
+    if (!finished) window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+  }, [finished]);
   const MAX_CHESS_TIME = 100;
 
   useDanger(elapsed, MAX_CHESS_TIME, !allPuzzlesDone);
@@ -92,17 +101,16 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip, onSett
   }, [allPuzzlesDone, onSettled]);
 
   useEffect(() => {
-    if (allPuzzlesDone) return;
-    const id = setInterval(() => setElapsed((t) => Math.min(MAX_CHESS_TIME, t + 1)), 1000);
-    return () => clearInterval(id);
+    if (allPuzzlesDone) return undefined;
+    return everySecond(() => setElapsed((t) => Math.min(MAX_CHESS_TIME, t + 1)));
   }, [allPuzzlesDone]);
 
   // Between two puzzles the clock keeps running, so it can also end on one that was not started yet.
-  const timeUp = useEffectEvent(() => {
+  function skip(timedOut) {
     const next = finished ? puzzles[puzzleIdx + 1] : null;
     const fen = next ? buildInitialFen(next.fen, next.setupMove) : currentFen;
     const start = next ? fen : initialFen;
-    onSkip(true, {
+    onSkip(timedOut, {
       puzzleIndex: next ? puzzleIdx + 1 : puzzleIdx,
       fen,
       step: next ? 0 : step,
@@ -110,7 +118,8 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip, onSett
       total: puzzles.length,
       flip: new Chess(start).turn() === 'b',
     });
-  });
+  }
+  const timeUp = useEffectEvent(() => skip(true));
   useEffect(() => {
     if (allPuzzlesDone || autoSkippedRef.current) return;
     if (elapsed >= MAX_CHESS_TIME) {
@@ -276,12 +285,12 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip, onSett
     <div className="game chess">
       <div className="gamebar">
         <div className="gamebar__meters">
-          <span className="chip">Puzzle {puzzleIdx + 1} of {puzzles.length}</span>
+          <Count what="Puzzle" at={puzzleIdx + 1} of={puzzles.length} />
           <Hearts left={attemptsLeft} max={chessData.maxAttempts || 5} />
           <Fuse label="Clock, −2/sec" left={MAX_CHESS_TIME - elapsed} max={MAX_CHESS_TIME} rate={2} burning={!allPuzzlesDone} />
           {!allPuzzlesDone && <Stake value={bestAverage - elapsed * 2} gain={bestAverage} />}
         </div>
-        {!allPuzzlesDone && <SkipButton onSkip={onSkip} />}
+        {!allPuzzlesDone && <SkipButton onSkip={() => skip(false)} />}
       </div>
 
       <div className="chess__cols">
@@ -371,9 +380,9 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip, onSett
         <div className="chess__side">
           <div className="panel brief">
             <h2>{turn} {activePuzzle.isMate ? 'to move and checkmate' : 'to move'}</h2>
-            <p>{activePuzzle.theme}. Rated {activePuzzle.rating} on Lichess.</p>
-            {totalMoves > 1 && <p>Move {Math.min(step + 1, totalMoves)} of {totalMoves}</p>}
-            {!finished && <p className="brief__status" role="status">{statusMsg || 'Pick a piece, then pick where it goes.'}</p>}
+            <p className="brief__source">{activePuzzle.theme}. Rated {activePuzzle.rating} on Lichess.</p>
+            {totalMoves > 1 && <p className="brief__move">Move {Math.min(step + 1, totalMoves)} of {totalMoves}</p>}
+            {!finished && <p className={`brief__status ${statusMsg ? '' : 'brief__status--idle'}`} role="status">{statusMsg || 'Pick a piece, then pick where it goes.'}</p>}
           </div>
 
           {lastAnalysis && !finished && (
@@ -391,7 +400,7 @@ export default function ChessGame({ runId, chessData, onComplete, onSkip, onSett
           )}
 
           {finished && (
-            <div className={`panel result ${finished.won ? 'result--won' : 'result--lost'}`}>
+            <div ref={resultRef} className={`panel result ${finished.won ? 'result--won' : 'result--lost'}`}>
               <div className="result__row">
                 {!finished.won && <Wreck kind="heart" still className="result__wreck" />}
                 <div>

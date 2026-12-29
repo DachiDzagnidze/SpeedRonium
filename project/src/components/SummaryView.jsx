@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import PixelIcon from './ui/PixelIcon';
 import { Rank } from './ui/ui';
 import { reducedMotion } from '../effects/fx';
 import { burstFrom } from '../effects/front';
-import { api } from '../utils/api';
+import { saveScore, usePlayer } from '../utils/player';
 import { BASE_SCORE, GAME_META, formatTime } from '../utils/scoring';
-import { REGIONS, getSettings, saveSettings } from '../utils/settings';
+import { useSettings } from '../utils/settings';
 import LeaderboardPanel from './LeaderboardPanel';
 
 const VERDICT = {
@@ -50,13 +50,17 @@ function bestLine(outcome, score) {
   return score === best.score ? 'You matched your best score.' : `${best.score - score} points short of your best, ${best.score}.`;
 }
 
-export default function SummaryView({ results, totalScore, totalTimeSec, totalRank, outcome, onPlayAgain }) {
-  const [playerName, setPlayerName] = useState(() => getSettings().name);
-  const [region, setRegion] = useState(() => getSettings().region);
-  const [submittedPos, setSubmittedPos] = useState(null);
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState('');
-  const [refreshKey, setRefreshKey] = useState(0);
+// What became of this run on the leaderboard.
+function savedLine({ score, timeSec }, best, shown) {
+  const counted = score < shown ? ` The server counted ${score} points for this run.` : '';
+  if (score === best.score && timeSec === best.timeSec) return `Score saved. You are number ${best.place} in the world.${counted}`;
+  return `Your best run stays on the board: ${best.score} points, number ${best.place} in the world.${counted}`;
+}
+
+export default function SummaryView({ runId, results, totalScore, totalTimeSec, totalRank, outcome, onPlayAgain, onAccount }) {
+  const player = usePlayer();
+  const { region } = useSettings();
+  const [result, setResult] = useState(null); // null while saving, then { saved: { score, timeSec } } as the server counted them, or { error }
   const shownScore = useCountUp(totalScore);
   const earned = results.reduce((s, r) => s + r.earned, 0);
   const lost = results.reduce((s, r) => s + r.timePenalty, 0);
@@ -73,7 +77,7 @@ export default function SummaryView({ results, totalScore, totalTimeSec, totalRa
   async function copyResult() {
     const games = results.map((r) => `${GAME_META[r.gameId].name} ${r.rank}`).join(', ');
     try {
-      await navigator.clipboard.writeText(`Chrono Trivia: ${totalScore} of 1000, rank ${totalRank}, ${formatTime(totalTimeSec)}\n${games}`);
+      await navigator.clipboard.writeText(`Speedronium: ${totalScore} of 1000, rank ${totalRank}, ${formatTime(totalTimeSec)}\n${games}`);
       setCopied('Copied');
     } catch {
       setCopied('Copy blocked');
@@ -81,25 +85,20 @@ export default function SummaryView({ results, totalScore, totalTimeSec, totalRa
     setTimeout(() => setCopied(''), 1800);
   }
 
-  async function handleSubmitScore(e) {
-    e.preventDefault();
-    if (!playerName.trim() || submitting || submittedPos) return;
-    setSubmitting(true);
-    setError('');
-    try {
-      const gamesMap = {};
-      for (const r of results) gamesMap[r.gameId] = r.rank;
+  const save = useEffectEvent(() => {
+    const games = Object.fromEntries(results.map((r) => [r.gameId, r.rank]));
+    saveScore({ runId, totalScore, totalTimeSec, games }).then(
+      (saved) => setResult({ saved }),
+      (err) => setResult(err.status === 401 ? null : { error: err.message }),
+    );
+  });
 
-      const data = await api('/api/leaderboard', { playerName: playerName.trim(), region, totalScore, totalTimeSec, games: gamesMap });
-      saveSettings({ name: playerName.trim(), region }); // next time they are already filled in
-      setSubmittedPos(data.position);
-      setRefreshKey((k) => k + 1);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setSubmitting(false);
-    }
-  }
+  // A player who is logged in has nothing to do. Anybody else can still log in here, and then it is saved too.
+  const [attempt, setAttempt] = useState(0);
+  const name = player?.name;
+  useEffect(() => {
+    if (name) save();
+  }, [name, attempt]);
 
   return (
     <main className="summary">
@@ -147,36 +146,23 @@ export default function SummaryView({ results, totalScore, totalTimeSec, totalRa
           </table>
           <p className="splits__sum">Start {BASE_SCORE} + won {earned} − lost {lost} = <strong>{totalScore}</strong></p>
 
-          {!submittedPos ? (
-            <form className="sign" onSubmit={handleSubmitScore}>
-              <h3>Sign the leaderboard</h3>
-              <div className="sign__row">
-                <input
-                  type="text"
-                  className="input"
-                  placeholder="Nickname"
-                  aria-label="Nickname"
-                  value={playerName}
-                  maxLength={24}
-                  onChange={(e) => setPlayerName(e.target.value)}
-                />
-                <select className="input" aria-label="Region" value={region} onChange={(e) => setRegion(e.target.value)}>
-                  {REGIONS.map((r) => (
-                    <option key={r} value={r}>{r}</option>
-                  ))}
-                </select>
-                <button className="btn btn--go" type="submit" disabled={submitting || !playerName.trim()}>
-                  {submitting ? 'Saving…' : 'Save score'}
-                </button>
-              </div>
-            </form>
+          {player === null ? (
+            <div className="save">
+              <button className="btn btn--go" type="button" onClick={onAccount}><PixelIcon name="trophy" size={20} /> Save this score</button>
+            </div>
+          ) : result?.error ? (
+            <div className="save">
+              <p className="notice notice--bad" role="alert">{result.error}</p>
+              <button className="btn" type="button" onClick={() => { setResult(null); setAttempt((n) => n + 1); }}><PixelIcon name="again" size={18} /> Save again</button>
+            </div>
+          ) : result && player?.best ? (
+            <p className="notice notice--good" role="status">{savedLine(result.saved, player.best, totalScore)}</p>
           ) : (
-            <p className="notice notice--good" role="status">Score saved. You are number {submittedPos} in the world.</p>
+            <p className="notice" role="status">Saving your score…</p>
           )}
-          {error && <p className="notice notice--bad" role="alert">{error}</p>}
         </div>
 
-        <LeaderboardPanel refreshKey={refreshKey} defaultRegion={region} />
+        <LeaderboardPanel key={region} refreshKey={result?.saved ? 1 : 0} defaultRegion={region} onAccount={onAccount} />
       </section>
     </main>
   );

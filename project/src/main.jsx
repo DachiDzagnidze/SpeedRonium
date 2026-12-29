@@ -1,9 +1,13 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
+import './phone.css'
 import App from './App.jsx'
 import Crash from './components/errors/Crash.jsx'
 import NotFound from './components/errors/NotFound.jsx'
+import { watchKeyboard } from './utils/phone.js'
+
+watchKeyboard()
 
 // Texts of the game cannot be copied or dragged out. The boxes a player types in work as usual.
 const typing = (e) => e.target instanceof Element && e.target.closest('input, textarea')

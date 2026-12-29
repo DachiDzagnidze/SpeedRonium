@@ -6,6 +6,7 @@ import { loadGlobe, prefersFlat } from './globeLoader';
 import { setStage } from '../../effects/fx';
 import { burst } from '../../effects/front';
 
+const ROOM = 1.07; // the handle reaches a little beyond the planet, in radiuses, because fingers are never quite on the spot
 const TURN = { ArrowLeft: [0, -25], ArrowRight: [0, 25], ArrowUp: [18, 0], ArrowDown: [-18, 0] };
 
 /** Keeps a centred tag on the screen: x within the canvas box b, moved in from the edges when needed. */
@@ -20,14 +21,16 @@ const inside = (x, tag, b) => {
  */
 export default function Globe3D({ guesses, countries, colorOf, onLand, onTakeOff, ref }) {
   const canvasRef = useRef(null);
+  const handleRef = useRef(null); // lies over the planet and takes the fingers, so that the page still scrolls beside it
   const spotRef = useRef(null);
   const labelRef = useRef(null);
   const tipRef = useRef(null);
   const globeRef = useRef(null);
   const flatRef = useRef(null);
   const landed = useRef(new Set());
-  const pointer = useRef(null);
-  const fingers = useRef(new Map()); // two of them pinch
+  const pointer = useRef(null); // the mouse over the planet, or what holds it: { x, y, down, moved, pinch }
+  const fingers = useRef(new Map()); // all that hold it, the mouse too; two of them pinch
+  const tapped = useRef(null); // the last tap or click
   const peek = useRef(null); // a country tapped without a mouse: { id, x, y, until }
   const [mode, setMode] = useState(() => (prefersFlat() ? 'flat' : 'loading')); // 'loading' | 'globe' | 'flat' | 'broken'
   const [zoomed, setZoomed] = useState(1);
@@ -79,7 +82,10 @@ export default function Globe3D({ guesses, countries, colorOf, onLand, onTakeOff
         floor: form ? form.getBoundingClientRect().top - b.top : canvas.clientHeight,
       };
       const key = Object.values(next).map(Math.round).join();
-      if (key !== put) engine.resize(next);
+      if (key !== put) {
+        engine.resize(next);
+        for (const [name, v] of Object.entries({ '--x': next.cx, '--y': next.cy, '--r': next.radius * ROOM })) handleRef.current.style.setProperty(name, `${v}px`);
+      }
       put = key;
     };
 
@@ -164,6 +170,8 @@ export default function Globe3D({ guesses, countries, colorOf, onLand, onTakeOff
         if (!gone) setMode('broken');
       });
 
+    const sky = canvas.parentElement;
+    const holding = fingers.current;
     const wheel = (e) => {
       const g = globeRef.current;
       if (!g) return;
@@ -177,12 +185,14 @@ export default function Globe3D({ guesses, countries, colorOf, onLand, onTakeOff
       g.setZoom(next, x, y);
       setZoomed(next);
     };
-    canvas.addEventListener('wheel', wheel, { passive: false });
+    sky.addEventListener('wheel', wheel, { passive: false });
 
     return () => {
       gone = true;
+      holding.clear();
+      pointer.current = null;
       canvas.removeEventListener('webglcontextlost', lost);
-      canvas.removeEventListener('wheel', wheel);
+      sky.removeEventListener('wheel', wheel);
       watch?.disconnect();
       engine?.destroy();
       globeRef.current = null;
@@ -236,21 +246,23 @@ export default function Globe3D({ guesses, countries, colorOf, onLand, onTakeOff
     const [a, b] = [...fingers.current.values()];
     return { wide: Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
   };
+  // Takes hold with the fingers that are on the planet now. While a plane is in the air, onMove tries again.
+  const grip = (t, moved) => {
+    const g = globeRef.current;
+    const two = fingers.current.size > 1;
+    const p = two ? pinch() : [...fingers.current.values()][0];
+    g.grab(p.x, p.y, t);
+    pointer.current = { x: p.x, y: p.y, down: true, moved, pinch: two && { wide: p.wide, zoom: g.zoomTo } };
+  };
   const onDown = (e) => {
     const g = globeRef.current;
     const p = at(e);
-    if (!g || e.button > 0 || !g.spotAt(p.x, p.y)) return;
-    if (e.pointerType === 'touch') fingers.current.set(e.pointerId, p);
-    if (fingers.current.size === 2 && !g.flight) {
-      g.release(0, 0);
-      pointer.current = { ...p, down: true, moved: 99, trail: [p], pinch: { wide: pinch().wide, zoom: g.zoomTo } };
-      return;
-    }
+    if (!g || e.button > 0 || !(fingers.current.size || g.near(p.x, p.y, e.pointerType === 'mouse' ? 1 : ROOM))) return;
+    handleRef.current.setPointerCapture(e.pointerId);
+    fingers.current.set(e.pointerId, p);
     // A click during a flight brings the plane down at once.
     if (g.flight) g.hurry();
-    if (!g.grab()) return;
-    canvasRef.current.setPointerCapture(e.pointerId);
-    pointer.current = { ...p, down: true, moved: 0, trail: [p] };
+    grip(p.t, fingers.current.size > 1 ? 99 : 0);
     setGrabbing(true);
   };
   const onMove = (e) => {
@@ -260,51 +272,54 @@ export default function Globe3D({ guesses, countries, colorOf, onLand, onTakeOff
     const was = pointer.current;
     if (!was?.down) {
       pointer.current = e.pointerType === 'mouse' ? p : null;
-      if (e.pointerType === 'mouse') canvasRef.current.classList.toggle('is-off', !g.spotAt(p.x, p.y));
+      if (e.pointerType === 'mouse') handleRef.current.classList.toggle('is-off', !g.near(p.x, p.y));
       return;
     }
-    if (fingers.current.has(e.pointerId)) fingers.current.set(e.pointerId, p);
+    if (!fingers.current.has(e.pointerId)) return;
+    fingers.current.set(e.pointerId, p);
+    const now = was.pinch ? pinch() : p;
+    pointer.current = { ...was, x: now.x, y: now.y, moved: was.moved + Math.hypot(now.x - was.x, now.y - was.y) };
+    if (!g.held && !g.grab(now.x, now.y, p.t)) return;
+    g.drag(now.x, now.y, p.t);
     if (was.pinch) {
-      if (fingers.current.size < 2) return;
-      const { wide, x, y } = pinch();
-      g.setZoom((was.pinch.zoom * wide) / was.pinch.wide, x, y);
+      g.setZoom((was.pinch.zoom * now.wide) / was.pinch.wide, now.x, now.y);
       setZoomed(g.zoomTo);
-      return;
     }
-    g.drag(p.x - was.x, p.y - was.y);
-    pointer.current = { ...p, down: true, moved: was.moved + Math.hypot(p.x - was.x, p.y - was.y), trail: [...was.trail, p].filter((q) => p.t - q.t < 90) };
   };
   const onUp = (e) => {
     const g = globeRef.current;
     const was = pointer.current;
-    fingers.current.delete(e.pointerId);
-    if (!g || !was?.down) return;
-    if (was.pinch) {
-      // Lifting one finger ends the pinch; the globe stays put until both are gone.
-      if (!fingers.current.size) pointer.current = null;
-      setGrabbing(false);
+    if (!fingers.current.delete(e.pointerId) || !g) return;
+    if (fingers.current.size) {
+      grip(e.timeStamp, 99); // the finger that stays goes on turning
       return;
     }
     const p = at(e);
-    const first = was.trail[0];
-    const dt = Math.max(16, p.t - first.t) / 1000;
-    g.release(...(was.moved > 4 && p.t - was.t < 90 ? [(p.x - first.x) / dt, (p.y - first.y) / dt] : [0, 0]));
-    if (was.moved < 5) {
-      const id = g.pick(p.x, p.y);
-      const hit = guesses.find((v) => v.country.id === id);
-      if (hit) g.look(hit.country.lat, hit.country.lng);
-      else if (id && e.pointerType !== 'mouse') peek.current = { id, x: p.x, y: p.y, until: g.t + 2.4 };
-    }
-    pointer.current = e.pointerType === 'mouse' ? p : null;
+    const mouse = e.pointerType === 'mouse';
+    const tap = e.type === 'pointerup' && was.moved < (mouse ? 5 : 10);
+    g.release(e.type === 'pointerup' && !tap ? p.t : undefined);
+    pointer.current = mouse ? p : null;
     setGrabbing(false);
-  };
-
-  const onDouble = (e) => {
-    const g = globeRef.current;
-    const p = at(e);
-    if (!g || g.flight || !g.spotAt(p.x, p.y)) return;
-    g.setZoom(g.zoomTo * 2, p.x, p.y);
-    setZoomed(g.zoomTo);
+    if (!tap || g.flight) return;
+    const box = document.activeElement;
+    if (!mouse && box?.matches('input')) {
+      box.blur(); // the keyboard goes first
+      return;
+    }
+    // Not every phone has a dblclick, so two quick taps are told apart here.
+    const last = tapped.current;
+    const twice = last && p.t - last.t < 400 && Math.hypot(p.x - last.x, p.y - last.y) < (mouse ? 8 : 40);
+    tapped.current = twice ? null : p;
+    if (twice) {
+      if (!g.spotAt(p.x, p.y)) return;
+      g.setZoom(g.zoomTo * 2, p.x, p.y);
+      setZoomed(g.zoomTo);
+      return;
+    }
+    const id = g.pick(p.x, p.y);
+    const hit = guesses.find((v) => v.country.id === id);
+    if (hit) g.look(hit.country.lat, hit.country.lng);
+    else if (id && !mouse) peek.current = { id, x: p.x, y: p.y, until: g.t + 2.4 };
   };
 
   // Only for this game. The next one starts with the globe again, unless the settings say otherwise.
@@ -316,19 +331,21 @@ export default function Globe3D({ guesses, countries, colorOf, onLand, onTakeOff
   return (
     <div className={`world ${flat ? 'world--flat' : ''} ${grabbing ? 'is-grabbing' : ''} ${zoomed > 1.01 ? 'is-near' : ''}`}>
       {!flat && (
-        <div className="world__sky">
-          <canvas
-            ref={canvasRef}
-            className="world__globe"
+        <div
+          className="world__sky"
+          onPointerDown={onDown}
+          onPointerMove={onMove}
+          onPointerUp={onUp}
+          onPointerCancel={onUp}
+          onPointerLeave={() => { if (!pointer.current?.down) pointer.current = null; }}
+        >
+          <canvas ref={canvasRef} className="world__globe" aria-hidden="true" />
+          <div
+            ref={handleRef}
+            className="world__handle"
             tabIndex={0}
             role="img"
             aria-label="Globe with every country in its own colour. Guesses are coloured by how close they are. Drag it or use the arrow keys to turn it, and plus and minus to zoom."
-            onPointerDown={onDown}
-            onPointerMove={onMove}
-            onPointerUp={onUp}
-            onPointerCancel={onUp}
-            onDoubleClick={onDouble}
-            onPointerLeave={() => { if (!pointer.current?.down) pointer.current = null; }}
             onKeyDown={(e) => {
               if (TURN[e.key]) {
                 e.preventDefault();

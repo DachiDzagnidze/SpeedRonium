@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import PixelIcon from './PixelIcon';
 import Wreck from './Wreck';
+import { useInSight } from '../../hooks/useInSight';
 import { getRankColorClass } from '../../utils/scoring';
 
 export function Rank({ rank, big = false }) {
@@ -29,6 +30,11 @@ export function Meter({ label, value, max, blocks = 10, low = 0.4 }) {
   );
 }
 
+/** How far along a game is: "Question 1 of 3", and only "1 of 3" where room is short. */
+export function Count({ of: total, at, what }) {
+  return <span className="chip"><span className="chip__what">{what}</span> {at} of {total}</span>;
+}
+
 export function Hearts({ left, max }) {
   return (
     <div className="hearts" role="img" aria-label={`${left} of ${max} chances left`}>
@@ -41,7 +47,7 @@ export function Hearts({ left, max }) {
 
 export function SkipButton({ onSkip }) {
   return (
-    <button className="btn btn--skip" type="button" onClick={() => onSkip(false)} title="Skip this game: rank F and −100 points">
+    <button className="btn btn--skip" type="button" onClick={onSkip} title="Skip this game: rank F and −100 points">
       Skip <PixelIcon name="skip" size={15} />
     </button>
   );
@@ -69,8 +75,10 @@ export function NextButton({ children, onClick }) {
 // End-of-game card: what happened, how the points add up, and the way forward.
 // `wreck` puts a broken 'clock' or 'heart' beside a lost game.
 export function ResultCard({ won, title, parts, total, max, gained, wreck, children, next, onNext }) {
+  const ref = useRef(null);
+  useInSight(ref);
   return (
-    <div className={`panel result ${won ? 'result--won' : 'result--lost'}`}>
+    <div ref={ref} className={`panel result ${won ? 'result--won' : 'result--lost'}`}>
       <div className="result__row">
         {wreck && <Wreck kind={wreck} still className="result__wreck" />}
         <div>

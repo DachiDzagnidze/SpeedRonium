@@ -1,6 +1,6 @@
-// Particles that fly in front of the interface: sparks, crumbs of points, coins for the score.
+// What moves in front of the interface: sparks, crumbs of points, coins for the score, and the curtain between two pages.
 import { reducedMotion } from './fx';
-import { bayer } from '../utils/draw';
+import { screenSize } from '../utils/phone';
 
 const PX = 4;
 let canvas = null;
@@ -8,16 +8,20 @@ let g = null;
 let raf = 0;
 let last = 0;
 let parts = [];
-let cover = null; // the blocks that close over the screen between two pages
+let curtain = null;
+let closing = false; // the curtain is on its way
 
 function size() {
   if (!canvas) return;
-  canvas.width = Math.ceil(window.innerWidth / PX);
-  canvas.height = Math.ceil(window.innerHeight / PX);
+  const { w, h } = screenSize();
+  if (canvas.width === Math.ceil(w / PX) && canvas.height === Math.ceil(h / PX)) return; // setting it wipes what is in the air
+  canvas.width = Math.ceil(w / PX);
+  canvas.height = Math.ceil(h / PX);
 }
 
-export function mountFront(el) {
+export function mountFront(el, curtainEl) {
   canvas = el;
+  curtain = curtainEl;
   g = el.getContext('2d');
   size();
   window.addEventListener('resize', size);
@@ -26,8 +30,8 @@ export function mountFront(el) {
     cancelAnimationFrame(raf);
     raf = 0;
     parts = [];
-    cover = null;
     canvas = null;
+    curtain = null;
   };
 }
 
@@ -68,48 +72,41 @@ function tick(now) {
     g.fillRect(Math.round(p.x), Math.round(p.y), s, s);
   }
   parts = parts.filter((p) => p.age < p.life);
-  if (cover) drawCover(dt);
-  if (parts.length || cover) raf = requestAnimationFrame(tick);
+  if (parts.length) raf = requestAnimationFrame(tick);
   else {
     g.clearRect(0, 0, canvas.width, canvas.height);
     raf = 0;
   }
 }
 
-const BLOCK = 8;
-const SHUT = 0.2; // seconds to close
-const OPEN = 0.3; // seconds to open again
+const CLOSE = 260; // ms
+const OPEN = 340;
 
-function drawCover(dt) {
-  cover.age += dt;
-  if (cover.age >= SHUT && cover.then) {
-    cover.then();
-    cover.then = null;
-    cover.age = SHUT; // the new page may take a moment to appear
-  }
-  const closing = cover.age < SHUT;
-  const k = closing ? cover.age / SHUT : (cover.age - SHUT) / OPEN;
-  const cols = Math.ceil(canvas.width / BLOCK);
-  const rows = Math.ceil(canvas.height / BLOCK);
-  g.fillStyle = '#14203c';
-  for (let y = 0; y < rows; y++) {
-    for (let x = 0; x < cols; x++) {
-      // A diagonal front with a ragged edge
-      const turn = ((x / cols + y / rows) / 2) * 0.62 + bayer(x, y) * 0.38;
-      if (closing ? turn <= k : turn > k) g.fillRect(x * BLOCK, y * BLOCK, BLOCK, BLOCK);
-    }
-  }
-  if (k >= 1 && !closing) cover = null;
-}
-
-/** Closes the screen with pixel blocks, runs `then` while nothing can be seen, and opens it again. */
+/**
+ * Draws a curtain over the screen, runs `then` behind it, and draws it away once the new page is there.
+ * The browser moves it by itself, so it stays smooth while the game is busy building that page.
+ */
 export function wipe(then) {
-  if (!canvas || cover || reducedMotion() || document.hidden) {
+  if (!curtain || closing || reducedMotion() || document.hidden) {
     then();
     return;
   }
-  cover = { age: 0, then };
-  wake();
+  const el = curtain;
+  closing = true;
+  el.animate([{ transform: 'translateX(100%)' }, { transform: 'none' }], { duration: CLOSE, easing: 'cubic-bezier(0.5, 0, 0.7, 1)', fill: 'forwards' });
+  setTimeout(() => {
+    closing = false;
+    then();
+    let gone = false;
+    const open = () => {
+      if (gone) return;
+      gone = true;
+      el.animate([{ transform: 'none' }, { transform: 'translateX(-100%)' }], { duration: OPEN, easing: 'cubic-bezier(0.3, 0, 0.3, 1)', fill: 'forwards' });
+    };
+    // Two pictures later the new page is painted. A tab in the background paints none.
+    requestAnimationFrame(() => requestAnimationFrame(open));
+    setTimeout(open, 500);
+  }, CLOSE + 20);
 }
 
 /** Throws little squares from a point given in CSS pixels. */

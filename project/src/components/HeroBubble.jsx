@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { onFx, stage } from '../effects/fx';
+import { isSmall } from '../utils/phone';
 import { useSettings } from '../utils/settings';
 
 const LINES = {
@@ -13,6 +14,12 @@ const DANGER = { 1: 'Umm… the clock!', 2: 'Hurry!', 3: 'No time left!' };
 // Things that can stand in front of the hero, mostly on phones. A bubble without its speaker would only cover them.
 const COVER = '.panel, .ecard, .placard, .line, .dock__row, .kb, .slab, .chess-board-wrap';
 const hidden = ({ x, y }) => !!document.elementFromPoint(x, y + 24)?.closest(COVER);
+// On a small screen the bubble itself can also land on something the player wants to read or tap.
+const covers = (el) => {
+  if (!isSmall()) return false;
+  const b = el.getBoundingClientRect();
+  return [0.05, 0.5, 0.95].some((k) => document.elementFromPoint(b.left + b.width * k, b.top + b.height / 2)?.closest(`${COVER}, button, p, h1, .thermo, .question`));
+};
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
 
 // What the hero says. It follows their head around the scene.
@@ -63,7 +70,7 @@ export default function HeroBubble() {
         el.classList.toggle('bubble--beside', beside);
         el.classList.toggle('bubble--back', back);
         el.classList.toggle('bubble--glass', away);
-        el.style.visibility = (away ? chest.quiet : stage.perch?.talk === 'none' || hidden(stage.hero)) ? 'hidden' : '';
+        el.style.visibility = (away ? chest.quiet || isSmall() : stage.perch?.talk === 'none' || hidden(stage.hero) || covers(el)) ? 'hidden' : '';
       }
       raf = requestAnimationFrame(follow);
     };

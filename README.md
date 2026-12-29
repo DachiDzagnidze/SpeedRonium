@@ -2,7 +2,7 @@
 
 A pixel-art quiz race in the browser. One run is five short games in a shuffled order, played against the clock. The faster and better you play, the more points you get.
 
-**Play it: https://speedronium.onrender.com** (the first visit after a quiet time can take up to a minute, because the free server falls asleep)
+**Play it: https://speedronium-9uuj.onrender.com/** (the first visit after a quiet time can take up to a minute, because the free server falls asleep)
 
 - [How a run works](#how-a-run-works)
 - [The five games](#the-five-games)
